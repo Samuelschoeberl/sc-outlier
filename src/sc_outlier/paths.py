@@ -11,7 +11,13 @@ RESULTS = ROOT / "results"
 ONEK1K_H5AD = RAW / "onek1k/onek1k_cellxgene.h5ad"
 # Imputed genotypes (Zenodo 7619796, CC-BY 4.0, 12.7 GB): MAF >= 1 % only (scripts/00_genotype_check.py)
 ONEK1K_VCF_URL = "https://zenodo.org/records/7619796/files/OneK1K.noGP.vcf.gz?download=1"
+ONEK1K_VCF = RAW / "genotypes/OneK1K.noGP.vcf.gz"
 PSEUDOBULK = DATA / "pseudobulk"
+
+
+def genotype_id(donor):
+    """CELLxGENE donor "A_B" -> VCF sample "OneK1K_B" (checked by expression matching, scripts/03_donor_mapping.py)."""
+    return "OneK1K_" + donor.split("_")[1]
 
 
 def pseudobulk_files():

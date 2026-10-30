@@ -14,7 +14,7 @@ Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression
 
 ## Data
 
-**OneK1K** (Yazar 2022, *Science*): 1,248,980 PBMCs, 981 donors (elderly, European ancestry), 10x 3′ v2, 75 sequencing pools. Open: raw UMI counts on CELLxGENE (4.4 GB h5ad, Azimuth l2 cell-type labels), imputed genotypes on Zenodo 7619796 (CC-BY 4.0). Donor IDs in the h5ad (`691_692`) differ from the VCF's (`OneK1K_1`); the mapping is not resolved yet.
+**OneK1K** (Yazar 2022, *Science*): 1,248,980 PBMCs, 981 donors (elderly, European ancestry), 10x 3′ v2, 75 sequencing pools. Open: raw UMI counts on CELLxGENE (4.4 GB h5ad, Azimuth l2 cell-type labels), imputed genotypes on Zenodo 7619796 (CC-BY 4.0). Donor IDs in the h5ad (`691_692`) differ from the VCF's (`OneK1K_1`): donor `A_B` is VCF sample `OneK1K_B` (see Donor mapping).
 
 **Pseudobulk** (`01_pseudobulk.py`): raw UMIs summed per donor × cell type, doublets dropped: 22,721 groups. Depth differs ~50× between cell types:
 
@@ -84,12 +84,16 @@ Donors with the most clean-data calls in B-cell tests (B memory: 121 calls in on
 
 `00_genotype_check.py` samples 30 byte ranges of the 12.7 GB bgzipped VCF without downloading it: 38,508 records, minimum MAF 0.0100, minimum R² 0.40; 30 % of records at MAF 1–5 %. Rare-variant enrichment (MAF < 1 %, the GTEx outlier papers' standard) is not possible with the open genotypes; TenK10K (WGS, 1,925 donors) is controlled access.
 
+## Donor mapping
+
+`03_donor_mapping.py` matches each donor's CD4 Naive pseudobulk (log-CPM, 6,090 genes) to the eQTL Catalogue's OneK1K CD4 Naive phenotype matrix (Zenodo 7619796, keyed `ind_N` = VCF `OneK1K_N`) by a one-to-one assignment on Pearson r. For all 974 donors with ≥ 20 CD4 Naive cells, the match is the **second** part of the ID (`691_692` → `OneK1K_692`; the first part agrees for only 14 %), with sex agreeing for all of them (median r 0.53 vs 0.25 for the runner-up). All 981 mapped IDs are among the VCF's 1,098 samples. A plain argmax per donor gets 91 %: the rest pile onto one near-average sample. The rule is `paths.genotype_id`.
+
 ## Next steps
 
 1. **Global vs cell-type-specific outliers:** inject the same fold change in all cell types that express the gene; where does bulk catch up?
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
-4. **Genotypes:** map donor IDs to the VCF; test whether outliers are enriched near low-frequency variants and in homozygous carriers.
+4. **Genotypes:** (donor IDs mapped, VCF downloaded to `data/raw/genotypes/`) test whether outliers are enriched near low-frequency variants and in homozygous carriers.
 5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
 
 ## Setup
@@ -110,5 +114,6 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `00_genotype_check.py` | allele-frequency range of the open genotypes, from sampled byte ranges | `results/genotype_check.log` |
 | `01_pseudobulk.py` | donor × cell-type pseudobulk, streamed in chunks of 50k cells, ~2.5 min | `data/pseudobulk/` |
 | `02_bulk_vs_celltype.py` | benchmark 1: injected cell-type outliers, cell-type test vs bulk, clean-data calls, ~12 min | `results/bulk_vs_celltype.csv`, `clean_calls.csv`, `bench/` |
+| `03_donor_mapping.py` | CELLxGENE donor ID → VCF sample ID, by CD4 Naive expression matching; needs the eQTL Catalogue CD4 Naive files from Zenodo 7619796 in `data/raw/genotypes/` | `results/donor_mapping.log`, `data/genotypes/donor_map.parquet` |
 
 Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation and leave-one-out dispersion, BY calls per donor.

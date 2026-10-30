@@ -1,0 +1,4 @@
+974 donors with >= 20 CD4 Naive cells, 981 eQTL Catalogue samples, 6090 genes
+sex agrees 100.0%, median r 0.53 vs runner-up 0.25, r clear of runner-up by > 0.1 for 82.5%
+ind_N equals first ID part 14.0%, second part 100.0%
+0 donors disagree with the rule in paths.genotype_id
