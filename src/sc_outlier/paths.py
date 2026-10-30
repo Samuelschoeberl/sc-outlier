@@ -1,0 +1,20 @@
+"""Project paths. Raw downloads and derived matrices live in data/ (gitignored)."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+RAW = DATA / "raw"
+RESULTS = ROOT / "results"
+
+# OneK1K (Yazar 2022, Science): 1.25 M PBMCs, 981 donors, 10x 3' v2; raw UMI counts in X. CELLxGENE dataset
+# 81d84489-bff9-4fb6-b0ee-78348126eada (sha256 8aacc5bf..., as in theislab/cellink's onek1k.yaml)
+ONEK1K_H5AD = RAW / "onek1k/onek1k_cellxgene.h5ad"
+# Imputed genotypes (Zenodo 7619796, CC-BY 4.0, 12.7 GB): MAF >= 1 % only (scripts/00_genotype_check.py)
+ONEK1K_VCF_URL = "https://zenodo.org/records/7619796/files/OneK1K.noGP.vcf.gz?download=1"
+PSEUDOBULK = DATA / "pseudobulk"
+
+
+def pseudobulk_files():
+    """counts.npz (group x gene, sparse), groups.parquet (donor, cell_type, n_cells, umis), genes.parquet, donors.parquet."""
+    return {k: PSEUDOBULK / f for k, f in
+            [("counts", "counts.npz"), ("groups", "groups.parquet"), ("genes", "genes.parquet"), ("donors", "donors.parquet")]}

@@ -1,0 +1,12 @@
+[project]
+name = "sc-outlier"
+version = "0.1.0"
+description = "Aberrant expression per cell type from single-cell RNA-seq: pseudobulk outliers vs bulk"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

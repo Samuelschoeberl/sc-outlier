@@ -1,0 +1,114 @@
+# sc-outlier
+
+Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression in rare disease*, thesis 1: single-cell RNA-seq). Companion of `~/projects/lr-outlier` (thesis 2, long reads). Topic note: `~/uni/orga/master thesis/Topic - single-cell aberrant expression.md`.
+
+**Question:** RNA-seq diagnostics call aberrant expression per person on bulk tissue (OUTRIDER, DROP). Blood is accessible, but a gene's aberrant expression may sit in one cell type that makes up a few percent of the sample. How much does bulk miss that a per-cell-type test finds, and how does that depend on the cell type's abundance and depth? I found no published method for per-person aberrant expression from single-cell data.
+
+## At a glance (30 Oct 2026)
+
+- **Bulk misses almost all cell-type-specific outliers.** Of outliers injected into one cell type, an OUTRIDER-like test on that cell type's pseudobulk calls **34 %**, the same test on whole-PBMC pseudobulk **4 %**. Bulk adds nothing the cell-type tests miss (0.1 %).
+- **Down-regulation is invisible in bulk** (≤ 0.2 % recall in every cell type, 6–18 % in the cell type). A 4.8-fold up-regulation in one cell type is a 1.13-fold change in bulk.
+- **Bulk only works for abundant cell types:** recall of up-regulations 33 % when the cell type is > 20 % of the donor's UMIs, 0.1 % below 1 %.
+- **Real positive control, unplanned:** donors with the most calls in B-cell tests have 47–83 % B cells (median 9 %) and extreme **κ/λ light-chain restriction** (7 of 8 donors with > 40 % B cells): clonal B-cell expansions *(gen.: probably monoclonal B-cell lymphocytosis / CLL-like, common in this elderly cohort)*. The cell-type tests flag them.
+- **Open genotypes contain no rare variants:** OneK1K's imputed VCF starts at MAF 1 %, so the GTEx-style "outliers are enriched for rare variants" check is limited to low-frequency variants.
+
+## Data
+
+**OneK1K** (Yazar 2022, *Science*): 1,248,980 PBMCs, 981 donors (elderly, European ancestry), 10x 3′ v2, 75 sequencing pools. Open: raw UMI counts on CELLxGENE (4.4 GB h5ad, Azimuth l2 cell-type labels), imputed genotypes on Zenodo 7619796 (CC-BY 4.0). Donor IDs in the h5ad (`691_692`) differ from the VCF's (`OneK1K_1`); the mapping is not resolved yet.
+
+**Pseudobulk** (`01_pseudobulk.py`): raw UMIs summed per donor × cell type, doublets dropped: 22,721 groups. Depth differs ~50× between cell types:
+
+| cell type | donors | median cells / donor | median UMIs / donor |
+|---|---|---|---|
+| CD4 TCM | 981 | 276 | 958 k |
+| NK | 981 | 144 | 341 k |
+| CD14 Mono | 959 | 21 | 85 k |
+| MAIT | 900 | 6 | 20 k |
+| cDC2 | 869 | 4 | 38 k |
+| pDC | 639 | 2 | 11 k |
+
+## Benchmark 1: cell-type test vs bulk (30 Oct 2026)
+
+`02_bulk_vs_celltype.py`. 17 cell types (≥ 500 donors with ≥ 5 cells), genes with ≥ 10 UMIs in ≥ 25 % of donors (366 genes for NK_CD56bright to 6,793 for CD4 TCM; bulk 11,142). 400 outliers injected per cell type (6,800 in total) at z ±{2, 3, 4} of the gene's log2 expression in that cell type, as in lr-outlier and the OUTRIDER paper; the donor's bulk count changes by the same UMIs. Test: NB with rank-q SVD expectation (Gavish-Donoho, q = 30–90) and leave-one-out dispersion, calls BY per donor < 5 %.
+
+| cell type (sorted by share) | median share of donor UMIs | recall, cell-type test | recall, bulk | down: cell type | down: bulk |
+|---|---|---|---|---|---|
+| CD4 TCM | 0.250 | 0.31 | 0.08 | 0.07 | 0.00 |
+| CD4 Naive | 0.211 | 0.40 | 0.12 | 0.14 | 0.00 |
+| NK | 0.084 | 0.31 | 0.07 | 0.06 | 0.00 |
+| CD14 Mono | 0.022 | 0.44 | 0.09 | 0.18 | 0.01 |
+| MAIT | 0.008 | 0.31 | 0.00 | 0.09 | 0.00 |
+| NK_CD56bright | 0.006 | 0.28 | 0.00 | 0.08 | 0.00 |
+
+Full table: `results/bulk_vs_celltype.csv`. By injected level (all cell types):
+
+| z | fold change in cell type | fold change in bulk | recall, cell-type test | recall, bulk |
+|---|---|---|---|---|
+| +4 | 4.8 | 1.13 | **0.87** | 0.16 |
+| +3 | 3.2 | 1.06 | 0.64 | 0.05 |
+| +2 | 2.1 | 1.03 | 0.21 | 0.01 |
+| −2 | 0.44 | 0.99 | 0.03 | 0.00 |
+| −3 | 0.33 | 0.98 | 0.09 | 0.00 |
+| −4 | 0.21 | 0.98 | 0.19 | 0.00 |
+
+Up-regulations by the cell type's share of the donor's UMIs:
+
+| share | n | recall, cell-type test | recall, bulk | fold change in bulk |
+|---|---|---|---|---|
+| ≤ 1 % | 770 | 0.33 | 0.001 | 1.02 |
+| 1–3 % | 1,249 | 0.58 | 0.01 | 1.04 |
+| 3–10 % | 829 | 0.71 | 0.09 | 1.14 |
+| 10–20 % | 308 | 0.67 | 0.21 | 1.30 |
+| > 20 % | 300 | 0.73 | 0.33 | 1.56 |
+
+- The injections are cell-type-specific by construction, so bulk dilution is expected; the benchmark quantifies it. A variant acting in all cell types would be easier for bulk (not tested yet).
+- **Down-regulation is hard for every test** at pseudobulk depth: a 5-fold drop is called in 19 % of cases in the cell type. In the rare cell types few genes pass the filter, so most of the transcriptome is not tested there.
+- **Calibration on clean data** (`results/clean_calls.csv`): 0.05–0.5 calls per donor per cell type (mean), 1.3 in bulk; 1.7–5.4× too many p < 1e-4, like lr-outlier's NB. The B-cell tests have the largest excess, driven by the clonal donors below.
+
+### Clonal B-cell donors
+
+Donors with the most clean-data calls in B-cell tests (B memory: 121 calls in one donor; bulk: 101):
+
+| donor | B-cell share of PBMCs | log2 κ / λ in B cells |
+|---|---|---|
+| 226_227 | 0.76 | 5.26 |
+| 793_794 | 0.83 | −6.04 |
+| 702_703 | 0.63 | 2.87 |
+| 433_434 | 0.47 | 4.23 |
+| 781_782 | 0.46 | −1.86 |
+| population | median 0.09 | median 0.42 (1st–99th pct −1.26 to 2.74) |
+
+7 of the 8 donors with > 40 % B cells have |robust z| > 4 for κ / λ. These are real aberrant samples, not noise: an expanded clone uses one light chain. For rare-disease use they are both a positive control (the method finds a real per-person abnormality) and a confounder (one clone dominates a donor's B-cell pseudobulk and its call list). DROP's answer for bulk is to flag such samples.
+
+## Genotype check
+
+`00_genotype_check.py` samples 30 byte ranges of the 12.7 GB bgzipped VCF without downloading it: 38,508 records, minimum MAF 0.0100, minimum R² 0.40; 30 % of records at MAF 1–5 %. Rare-variant enrichment (MAF < 1 %, the GTEx outlier papers' standard) is not possible with the open genotypes; TenK10K (WGS, 1,925 donors) is controlled access.
+
+## Next steps
+
+1. **Global vs cell-type-specific outliers:** inject the same fold change in all cell types that express the gene; where does bulk catch up?
+2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
+3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
+4. **Genotypes:** map donor IDs to the VCF; test whether outliers are enriched near low-frequency variants and in homozygous carriers.
+5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
+
+## Setup
+
+Intel Mac, CPU only, 16 GB RAM. Python 3.11.
+
+```bash
+python3.11 -m venv .venv && .venv/bin/pip install -r requirements.in && .venv/bin/pip install -e .
+mkdir -p data/raw/onek1k
+curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.cziscience.com/81d84489-bff9-4fb6-b0ee-78348126eada.h5ad
+# sha256 8aacc5bf8d0e4e155ced3910c938e50c68c55cdb7ddea177cf7f91d1bf10bd96
+```
+
+## Pipeline
+
+| Script | What | Output |
+|---|---|---|
+| `00_genotype_check.py` | allele-frequency range of the open genotypes, from sampled byte ranges | `results/genotype_check.log` |
+| `01_pseudobulk.py` | donor × cell-type pseudobulk, streamed in chunks of 50k cells, ~2.5 min | `data/pseudobulk/` |
+| `02_bulk_vs_celltype.py` | benchmark 1: injected cell-type outliers, cell-type test vs bulk, clean-data calls, ~12 min | `results/bulk_vs_celltype.csv`, `clean_calls.csv`, `bench/` |
+
+Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation and leave-one-out dispersion, BY calls per donor.
