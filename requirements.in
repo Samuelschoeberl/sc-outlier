@@ -7,3 +7,4 @@ matplotlib
 statsmodels
 anndata
 h5py
+cyvcf2

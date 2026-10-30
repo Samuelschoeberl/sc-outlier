@@ -1,0 +1,40 @@
+CD4 TCM: q = 68, 6,710 with p < 0.001, 314 calls, 30 s
+CD4 Naive: q = 84, 5,692 with p < 0.001, 285 calls, 27 s
+CD8 TEM: q = 70, 4,454 with p < 0.001, 334 calls, 22 s
+NK: q = 71, 4,711 with p < 0.001, 236 calls, 23 s
+B naive: q = 52, 1,953 with p < 0.001, 417 calls, 9 s
+CD4 TEM: q = 51, 1,138 with p < 0.001, 77 calls, 5 s
+Treg: q = 43, 726 with p < 0.001, 46 calls, 3 s
+B memory: q = 57, 1,361 with p < 0.001, 298 calls, 5 s
+B intermediate: q = 58, 1,345 with p < 0.001, 474 calls, 4 s
+CD8 Naive: q = 46, 1,499 with p < 0.001, 104 calls, 9 s
+CD8 TCM: q = 46, 606 with p < 0.001, 89 calls, 3 s
+gdT: q = 45, 639 with p < 0.001, 70 calls, 3 s
+CD14 Mono: q = 47, 1,629 with p < 0.001, 91 calls, 9 s
+CD4 CTL: q = 47, 526 with p < 0.001, 60 calls, 2 s
+CD16 Mono: q = 46, 1,118 with p < 0.001, 59 calls, 5 s
+NK_CD56bright: q = 30, 277 with p < 0.001, 30 calls, 1 s
+MAIT: q = 39, 350 with p < 0.001, 69 calls, 1 s
+bulk: q = 90, 14,511 with p < 0.001, 1,283 calls, 53 s
+
+4,336 calls (BY < 5 %) in 3,116 (gene, donor) pairs; 25% under-expression
+                   n  under
+cell_type                  
+B intermediate   474   0.13
+B memory         298   0.18
+B naive          417   0.21
+CD14 Mono         91   0.19
+CD16 Mono         59   0.29
+CD4 CTL           60   0.13
+CD4 Naive        285   0.35
+CD4 TCM          314   0.36
+CD4 TEM           77   0.43
+CD8 Naive        104   0.46
+CD8 TCM           89   0.29
+CD8 TEM          334   0.25
+MAIT              69   0.23
+NK               236   0.30
+NK_CD56bright     30   0.33
+Treg              46   0.41
+bulk            1283   0.22
+gdT               70   0.24

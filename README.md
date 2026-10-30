@@ -88,12 +88,28 @@ Donors with the most clean-data calls in B-cell tests (B memory: 121 calls in on
 
 `03_donor_mapping.py` matches each donor's CD4 Naive pseudobulk (log-CPM, 6,090 genes) to the eQTL Catalogue's OneK1K CD4 Naive phenotype matrix (Zenodo 7619796, keyed `ind_N` = VCF `OneK1K_N`) by a one-to-one assignment on Pearson r. For all 974 donors with ≥ 20 CD4 Naive cells, the match is the **second** part of the ID (`691_692` → `OneK1K_692`; the first part agrees for only 14 %), with sex agreeing for all of them (median r 0.53 vs 0.25 for the runner-up). All 981 mapped IDs are among the VCF's 1,098 samples. A plain argmax per donor gets 91 %: the rest pile onto one near-average sample. The rule is `paths.genotype_id`.
 
+## Genotypes: outliers carry low-frequency variants near their gene
+
+`04_outlier_table.py` re-runs the real-data NB tests of benchmark 1 with direction (identical p-values): 4,336 calls (BY < 5 %) in 3,116 (gene, donor) pairs, 25 % under-expression. `05_genotype_enrichment.py` counts each donor's minor alleles per MAF bin within gene body ± 10 kb (imputation R² ≥ 0.6, autosomal genes; IG / TR genes and 31 (cell type, donor) pairs with > 50 outliers dropped) and compares outlier donors with the same gene's non-outlier donors (observed / expected, 95 % bootstrap CI). With MAF ≥ 1 %, every donor carries some 1–5 % variant near most genes, so a GTEx-style carrier yes / no would saturate.
+
+| Calls (BY < 5 %), cell types pooled | n | MAF 1–5 % | 5–10 % | 10–25 % | 25–50 % |
+|---|---|---|---|---|---|
+| minor alleles, all | 1,143 | **1.45** (1.18–1.75) | 1.15 (0.97–1.35) | 1.21 (1.12–1.29) | 0.98 (0.94–1.02) |
+| minor alleles, under-expression | 220 | **1.97** (1.19–2.96) | 1.14 (0.83–1.52) | 1.53 (1.09–2.02) | 1.09 (0.93–1.28) |
+| homozygous minor, all | 1,143 | **5.2** (1.6–10.8) | 2.7 (1.3–5.0) | 2.0 (1.6–2.5) | 1.27 (1.12–1.42) |
+| homozygous minor, under-expression | 220 | **23** (3.6–56) | 4.0 (1.8–7.0) | 4.1 (2.5–5.9) | 1.8 (1.3–2.4) |
+| control: another gene's window | 1,143 | 0.92 (0.80–1.06) | 1.00 (0.87–1.13) | 1.07 (0.99–1.14) | 1.00 (0.96–1.04) |
+
+The enrichment rises as allele frequency falls, is strongest for under-expression and for homozygous carriers, holds for bulk calls and at looser cut-offs (p < 1e-3: 12,532 bulk outliers, minor alleles 1–5 % 1.34, homozygous 4.4), and vanishes when outliers are paired with another gene. The pattern matches GTEx's rare-variant result one frequency band up. Not yet separated: rare causal variants tagged by 1–5 % haplotypes vs plain low-frequency cis-eQTLs (homozygous carriers of a strong eQTL look like outliers). Full table: `results/genotype_enrichment.csv`.
+
+**Second somatic signal: loss of Y.** The most recurrent calls are Y genes (DDX3Y 55 donors, RPS4Y1 52, USP9Y 52, EIF1AY 36, UTY 19), which looks like mosaic loss of chromosome Y in this elderly cohort's men (not checked against sex and direction yet). With the clonal B-cell donors, a second per-person abnormality the method finds that is not germline. X and Y genes are left out of the genotype test (male X genotypes read as homozygous).
+
 ## Next steps
 
 1. **Global vs cell-type-specific outliers:** inject the same fold change in all cell types that express the gene; where does bulk catch up?
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
-4. **Genotypes:** (donor IDs mapped, VCF downloaded to `data/raw/genotypes/`) test whether outliers are enriched near low-frequency variants and in homozygous carriers.
+4. **Genotypes:** enrichment shown (above). Next: remove known OneK1K cis-eQTLs (eQTL Catalogue summary statistics) and see what enrichment is left; check the loss-of-Y calls against sex.
 5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
 
 ## Setup
@@ -115,5 +131,7 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `01_pseudobulk.py` | donor × cell-type pseudobulk, streamed in chunks of 50k cells, ~2.5 min | `data/pseudobulk/` |
 | `02_bulk_vs_celltype.py` | benchmark 1: injected cell-type outliers, cell-type test vs bulk, clean-data calls, ~12 min | `results/bulk_vs_celltype.csv`, `clean_calls.csv`, `bench/` |
 | `03_donor_mapping.py` | CELLxGENE donor ID → VCF sample ID, by CD4 Naive expression matching; needs the eQTL Catalogue CD4 Naive files from Zenodo 7619796 in `data/raw/genotypes/` | `results/donor_mapping.log`, `data/genotypes/donor_map.parquet` |
+| `04_outlier_table.py` | real-data outliers (p < 1e-3) with direction per cell type and bulk, ~3 min | `data/outliers/outliers.parquet`, `tested.parquet` |
+| `05_genotype_enrichment.py` | minor alleles near outlier genes vs non-outlier donors, by MAF bin; first run reads 9,326 gene windows from the 12.7 GB VCF (~13 min, cached) | `results/genotype_enrichment.csv`, `results/logs/05_genotype_enrichment.log` |
 
 Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation and leave-one-out dispersion, BY calls per donor.

@@ -28,12 +28,13 @@ def nb_logpmf(k, theta, mu):
             + theta * np.log(theta / (theta + mu)) + k * np.log(mu / (theta + mu)))
 
 
-def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40)):
+def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=False):
     """OUTRIDER-like test: k ~ NB(mean = size factor * expected, size theta) per gene.
 
     Expected level: log normalised counts denoised by a rank-q SVD (Gavish-Donoho rank, at most n_donors / 3;
     q = 0 -> the gene's mean). theta: ML over a grid, leave-one-out (the tested donor's own term is removed
-    from the likelihood). Returns (two-sided p-values, q used).
+    from the likelihood). Returns (two-sided p-values, q used), plus with direction=True the sign of the
+    count's deviation from its expectation (-1 under, +1 over).
     """
     sf = size_factors(X)
     L = np.log((X + 1) / sf)
@@ -53,7 +54,8 @@ def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40)):
         best_ll[better], theta[better] = ll[better], t
     pr = theta / (theta + mu)
     lo, hi = stats.nbinom.cdf(X, theta, pr), stats.nbinom.sf(X - 1, theta, pr)
-    return np.minimum(1, 2 * np.minimum(lo, hi)), q
+    P = np.minimum(1, 2 * np.minimum(lo, hi))
+    return (P, q, np.sign(X - mu)) if direction else (P, q)
 
 
 def robust_z(X):
