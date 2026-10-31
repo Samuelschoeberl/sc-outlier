@@ -1,0 +1,60 @@
+50,000 / 1,248,980 cells, 5 s
+100,000 / 1,248,980 cells, 9 s
+150,000 / 1,248,980 cells, 14 s
+200,000 / 1,248,980 cells, 19 s
+250,000 / 1,248,980 cells, 23 s
+300,000 / 1,248,980 cells, 28 s
+350,000 / 1,248,980 cells, 33 s
+400,000 / 1,248,980 cells, 37 s
+450,000 / 1,248,980 cells, 41 s
+500,000 / 1,248,980 cells, 45 s
+550,000 / 1,248,980 cells, 48 s
+600,000 / 1,248,980 cells, 51 s
+650,000 / 1,248,980 cells, 54 s
+700,000 / 1,248,980 cells, 58 s
+750,000 / 1,248,980 cells, 62 s
+800,000 / 1,248,980 cells, 66 s
+850,000 / 1,248,980 cells, 69 s
+900,000 / 1,248,980 cells, 73 s
+950,000 / 1,248,980 cells, 77 s
+1,000,000 / 1,248,980 cells, 81 s
+1,050,000 / 1,248,980 cells, 84 s
+1,100,000 / 1,248,980 cells, 88 s
+1,150,000 / 1,248,980 cells, 91 s
+1,200,000 / 1,248,980 cells, 95 s
+1,248,980 / 1,248,980 cells, 98 s
+B intermediate: 427 calls, 75% remain without their top cell
+B memory: 288 calls, 67% remain without their top cell
+B naive: 376 calls, 71% remain without their top cell
+CD14 Mono: 69 calls, 49% remain without their top cell
+CD16 Mono: 45 calls, 49% remain without their top cell
+CD4 CTL: 39 calls, 44% remain without their top cell
+CD4 Naive: 243 calls, 82% remain without their top cell
+CD4 TCM: 291 calls, 82% remain without their top cell
+CD4 TEM: 73 calls, 60% remain without their top cell
+CD8 Naive: 102 calls, 64% remain without their top cell
+CD8 TCM: 75 calls, 55% remain without their top cell
+CD8 TEM: 241 calls, 73% remain without their top cell
+MAIT: 55 calls, 38% remain without their top cell
+NK: 199 calls, 70% remain without their top cell
+NK_CD56bright: 26 calls, 42% remain without their top cell
+Treg: 45 calls, 47% remain without their top cell
+gdT: 49 calls, 57% remain without their top cell
+
+Calls by the top cell's share of the count
+                     calls  remain
+dir   share_bin                   
+over  (-0.001, 0.1]   1476    0.69
+      (0.1, 0.25]      181    0.26
+      (0.25, 0.5]       79    0.05
+      (0.5, 0.9]        91    0.00
+      (0.9, 1.0]        39    0.00
+under (-0.001, 0.1]    626    1.00
+      (0.1, 0.25]      129    1.00
+      (0.25, 0.5]       17    1.00
+      (0.5, 0.9]         3    0.67
+      (0.9, 1.0]         2    1.00
+
+131 of 2643 cell-type calls (5%) have > 50 % of the count in one cell and are not called without it; their genes: {'IGKC': 13, 'IGHA1': 11, 'S100A8': 5, 'IGHM': 5, 'HBB': 4, 'CST3': 4, 'S100A9': 4, 'GAPDH': 4, 'HMGB2': 4, 'IGLC2': 3, 'H4C3': 3, 'IGHG2': 3, 'GNLY': 3, 'MT1X': 3, 'IGHG1': 3}
+by cell type: {'B memory': 24, 'NK': 15, 'CD4 TCM': 13, 'B intermediate': 13, 'B naive': 13, 'CD14 Mono': 13, 'CD4 Naive': 9, 'CD16 Mono': 8, 'CD8 Naive': 6, 'CD8 TEM': 5, 'MAIT': 4, 'CD4 TEM': 2, 'Treg': 2, 'gdT': 1, 'CD8 TCM': 1, 'CD4 CTL': 1, 'NK_CD56bright': 1}
+top cells of these calls: median UMIs 8378 (all cells 2947), median Azimuth score 0.66 (all cells 0.85)

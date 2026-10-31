@@ -1,0 +1,49 @@
+ambient Y in women 26.6 CPM (men 893); female cells with Y >= 3: 14,047 observed, 206 under Poisson
+male-like female cells: 10,234 of 731,132 (1.40%), 46% of women's Y UMIs
+donors with > 10 % male-like cells: male-like cells have 1.12x the UMIs of their donor x cell type, XIST 0.017 per 1k UMIs (other cells 0.154, men 0.019)
+other female donors: male-like cells have 1.68x the UMIs of their donor x cell type, XIST 0.082 per 1k UMIs (other cells 0.174, men 0.019)
+
+Male-like share per female donor: {'count': 565.0, 'mean': 0.0133, 'std': 0.0237, 'min': 0.0, '50%': 0.0076, '90%': 0.0229, '99%': 0.1047, 'max': 0.3065}
+        donors  celltype_calls_median  celltype_calls_mean  bulk_calls_mean
+share                                                                      
+< 2 %      499                    1.0                 2.72             1.22
+2-5 %       38                    0.0                 3.66             1.63
+5-10 %      21                    0.0                 8.48             4.43
+> 10 %       7                    0.0                 5.71             8.00
+Spearman male-like share vs cell-type calls -0.01, vs bulk calls -0.01
+        pool  cells  male_like    y_cpm  xist_cpm  celltype_calls  bulk_calls
+donor                                                                        
+403_404   35   1419      0.190  561.106    85.688               0           0
+576_577   49   1905      0.126  302.852   306.130               0           0
+780_781   29    707      0.120  250.003   118.681               0           0
+781_782   29   2256      0.204  412.796    77.457              38          56
+823_824   10   1987      0.103  208.289   115.282               0           0
+825_826   10   1950      0.108  195.917   125.991               0           0
+869_870   19   1070      0.307  693.097    46.964               2           0
+
+ambient rho (upper bound) per pool: median 0.067, range 0.042-0.155
+                   pools    25%    50%    75%  umis_per_cell
+cell_type                                                   
+CD4 Proliferating    2.0  0.058  0.107  0.156      14197.931
+CD4 CTL             54.0  0.068  0.100  0.134       2785.681
+Platelet             4.0  0.074  0.095  0.111       3518.667
+NK                  75.0  0.075  0.091  0.112       2490.446
+CD4 TEM             74.0  0.060  0.085  0.113       3235.064
+CD8 TEM             75.0  0.068  0.084  0.102       2800.709
+gdT                 58.0  0.050  0.076  0.095       2862.007
+CD14 Mono           62.0  0.051  0.074  0.096       3945.746
+CD4 TCM             75.0  0.056  0.069  0.087       3624.771
+CD8 TCM             66.0  0.046  0.067  0.086       4016.385
+Treg                74.0  0.048  0.065  0.086       2608.463
+NK_CD56bright       28.0  0.037  0.062  0.095       3155.896
+B intermediate      74.0  0.046  0.061  0.083       3690.842
+B memory            75.0  0.042  0.059  0.078       3769.500
+CD4 Naive           75.0  0.046  0.059  0.076       3598.664
+B naive             75.0  0.050  0.058  0.084       2834.837
+MAIT                37.0  0.050  0.057  0.084       3301.468
+CD8 Naive           75.0  0.046  0.056  0.074       3956.930
+Plasmablast         58.0  0.029  0.055  0.076      15168.249
+cDC2                41.0  0.042  0.053  0.072       9095.787
+CD16 Mono           56.0  0.036  0.048  0.070       5130.905
+HSPC                 8.0  0.026  0.043  0.064       8423.097
+pDC                  3.0  0.011  0.022  0.027       5116.901

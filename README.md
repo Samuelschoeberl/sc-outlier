@@ -12,6 +12,7 @@ Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression
 - **Bulk only works for abundant cell types:** recall of up-regulations 33 % when the cell type is > 20 % of the donor's UMIs, 0.1 % below 1 %.
 - **Real positive control, unplanned:** donors with the most calls in B-cell tests have 47–83 % B cells (median 9 %) and extreme **κ/λ light-chain restriction** (7 of 8 donors with > 40 % B cells): clonal B-cell expansions *(gen.: probably monoclonal B-cell lymphocytosis / CLL-like, common in this elderly cohort)*. The cell-type tests flag them.
 - **Y-gene calls in women were an artifact, not loss of Y:** ambient RNA from the pool's male donors plus a too-low floor on the test's expected count. Fixed: it removed 10 % of real-data calls (Y genes, XIST in men, HLA genes) and no injected outliers.
+- **Ambient RNA and other donors' cells hardly drive calls; single cells do.** Ambient RNA is ≤ 7 % per pool (median); 7 women carry 10–31 % male cells, yet contaminated donors get no more calls. Instead, 5 % of cell-type calls rest on one cell (a plasma cell labelled T cell, a monocyte doublet, a cycling cell) and vanish without it.
 - **Open genotypes contain no rare variants:** OneK1K's imputed VCF starts at MAF 1 %, so the GTEx-style "outliers are enriched for rare variants" check is limited to low-frequency variants.
 
 ## Data
@@ -151,9 +152,32 @@ The 1–5 % and homozygous signals are mostly carriers of known low-frequency eQ
 
 X and Y genes are left out of the genotype tests: male X genotypes read as homozygous, and sex-chromosome calls track sex (see Y genes in women).
 
+## Foreign RNA and single cells (31 Oct 2026)
+
+The h5ad holds called cells only, no empty droplets, so SoupX / CellBender cannot run. The sex genes measure foreign RNA instead: OneK1K pools ~13 donors per 10x lane, and Y transcripts in a woman's cells can only come from the pool's men. `08_cell_markers.py` extracts per-cell counts of the sex genes and some cell-type markers; `09_ambient.py` tests each female cell's Y UMIs against Poisson(UMIs × ambient rate). XIST is too sparse per cell (~0.5 UMIs in a female cell) to do the same in men.
+
+- **Ambient RNA is not uniform: 1.4 % of female cells are male-like.** 14,047 female cells have ≥ 3 Y UMIs where uniform ambient RNA predicts 206. The 10,234 flagged cells (P < 1e-4) carry 46 % of women's Y UMIs. In most donors they are doublets of two donors: 1.7× the UMIs of the donor's other cells of that type, half the XIST. Doublets between two women or two men are invisible this way, so the doublet rate between donors is about twice this.
+- **Seven women carry 10–31 % whole male cells** (normal UMIs, no XIST, male Y level): 869_870 (31 %), 781_782, 403_404, 576_577, 780_781, 823_824, 825_826; three of them in pool 29, two in pool 10. This looks like sample contamination or misassigned cells, not doublets.
+- **Foreign cells hardly drive calls:** the male-like share per woman does not correlate with her calls (Spearman −0.01), and five of the seven contaminated donors have no call at all (781_782's 38 are its B-cell clone). A 10–30 % admixture of another person's PBMCs shifts most genes too little for the NB test.
+- **Ambient upper bound:** in the non-flagged cells, Y per UMI relative to the pool average gives a contamination of 6.7 % (median pool; range 4.2–15.5 %), 5–10 % by cell type (highest in CD4 CTL and NK, lowest in cell types with many UMIs per cell). It includes doublets with a small male share. Full tables: `results/ambient_donors.csv`, `results/ambient_cell_types.csv`.
+
+**Calls driven by one cell.** A pseudobulk count is a sum over cells, so one mislabelled cell can make it an outlier. Of the 15 immunoglobulin calls (panel genes) in T, NK or monocyte tests, 14 have 79–99 % of the count in one JCHAIN-positive cell (the 15th 73 % in two): a plasma cell labelled as T cell, not RNA from pool-mates. `10_top_cell.py` measures, for all 2,643 calls of the cell-type tests, the share of the count in the top cell, and re-runs the test with the called count minus that cell:
+
+| over-expression calls, top cell's share | calls | still called without the top cell |
+|---|---|---|
+| ≤ 10 % | 1,476 | 0.69 |
+| 10–25 % | 181 | 0.26 |
+| 25–50 % | 79 | 0.05 |
+| > 50 % | 130 | 0.00 |
+
+- **131 of 2,643 cell-type calls (5 %) rest on one cell** (> 50 % of the count, not called without it), in every cell type: immunoglobulins (plasma cells labelled T / NK / monocyte, or inside B memory: IGKC 13, IGHA1 11, IGHM 5, IGHG1 / 2 6), monocyte and erythrocyte doublets (S100A8 / 9 9, CST3 4, HBB 4), and cycling cells in a resting population (HMGB2 4, H4C3 3, GAPDH 4). The top cells have 2.8× the median UMIs and a lower Azimuth score (0.66 vs 0.85).
+- Under-expression barely depends on single cells: 776 of 777 calls survive.
+- Only the called count loses its top cell, while the other donors keep theirs, so the survival rates of low-share calls are conservative; > 50 % is unaffected by that.
+- Bulk RNA-seq cannot have this artifact. A single-cell outlier method has to check that the excess is spread over cells. Full table: `results/top_cell_calls.csv`.
+
 ## Next steps
 
-1. **Ambient RNA:** model each pool's ambient profile (pool as a covariate, or SoupX / CellBender before pseudobulk). Y genes in women and XIST in men measure it for free.
+1. **Calls robust to single cells:** trimmed pseudobulk (drop each group's top cell from every count, or cap each cell's share) re-run through benchmarks 1–2 to see what recall it costs, or a cell-level check of each call (is the excess spread over cells). Ambient RNA (≤ 7 %) and other donors' cells do not drive calls, so no ambient correction for now; flag donors with > 10 % foreign cells in QC (7 donors).
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
 4. **Genotypes:** the enrichment is mostly known eQTLs (above). Next: genotype-aware expectation in the NB test (known lead-eQTL dosages as covariates) and how many calls it removes; ask about TenK10K WGS access for rare variants.
@@ -182,5 +206,8 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `05_genotype_enrichment.py` | minor alleles near outlier genes vs non-outlier donors, by MAF bin; first run reads 9,326 gene windows from the 12.7 GB VCF (~13 min, cached; later runs read only genes not in the cache) | `results/genotype_enrichment.csv`, `results/logs/05_genotype_enrichment.log` |
 | `06_eqtl_adjusted.py` | the 05 statistic in genes without known OneK1K eQTLs, and matched on lead-eQTL genotypes; needs the eQTL Catalogue r7 credible sets QTD000606–629 in `data/raw/eqtl/`, ~5 min | `results/eqtl_adjusted.csv`, `results/logs/06_eqtl_adjusted.log` |
 | `07_global_outliers.py` | benchmark 2: one-cell-type, lineage and global injections (fold changes), cell-type tests pooled per donor vs bulk; needs `results/bench/` from 02, ~5 min | `results/global_vs_celltype.csv`, `global_clean_calls.csv`, `bench_global/`, `results/logs/07_global_outliers.log` |
+| `08_cell_markers.py` | per-cell counts of the sex genes and some cell-type markers, streamed, ~1 min | `data/ambient/cells.parquet` |
+| `09_ambient.py` | male-like female cells (doublets, misassigned cells), foreign-cell share per donor vs calls, ambient fraction per pool and cell type | `results/ambient_donors.csv`, `ambient_cell_types.csv`, `results/logs/09_ambient.log` |
+| `10_top_cell.py` | share of each cell-type call in its top cell, and the call without it; streams the h5ad, ~5 min | `results/top_cell_calls.csv`, `results/logs/10_top_cell.log` |
 
 Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation (at least 0.1 × size factor) and leave-one-out dispersion, BY calls per donor; pooled BY across cell-type tests per donor.
