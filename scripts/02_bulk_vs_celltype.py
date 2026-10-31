@@ -15,12 +15,13 @@ per cell type and on bulk; calls are BY per donor < 5 %:
   injected  recall of the injected cells in their cell type's test and in the bulk test
 
 With --trim the cell-type tests use the leave-top-cell-out pseudobulk (methods.trim_top_cell, top cells from
-scripts/11_top_cell_matrix.py; same genes as without), bulk is unchanged, and outputs get _trim. With --ranks
-each test uses the SVD rank chosen in scripts/12_rank_selection.py instead of Gavish-Donoho; outputs get _ranks.
+scripts/11_top_cell_matrix.py; same genes as without), bulk is unchanged, and outputs get _trim. Cell-type
+tests use the SVD rank chosen in scripts/12_rank_selection.py (paths.svd_ranks; bulk: Gavish-Donoho); with --gd
+every test uses Gavish-Donoho and outputs get _gd.
 
 Writes results/bench/<mode>_<cell type>.parquet (p-values), results/bench/truth.parquet,
 results/bulk_vs_celltype.csv (recall per cell type), results/clean_calls.csv.
-Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400] [--trim] [--ranks]
+Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400] [--trim] [--gd]
 """
 import argparse
 import time
@@ -30,7 +31,7 @@ import pandas as pd
 from scipy import sparse
 
 from sc_outlier.methods import calls_by, nb_expression, size_factors, trim_top_cell
-from sc_outlier.paths import RESULTS, pseudobulk_files
+from sc_outlier.paths import RESULTS, pseudobulk_files, svd_ranks
 
 p = argparse.ArgumentParser()
 p.add_argument("--seed", type=int, default=0)
@@ -38,10 +39,10 @@ p.add_argument("--per-type", type=int, default=400)
 p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 p.add_argument("--trim", action="store_true")
-p.add_argument("--ranks", action="store_true")
+p.add_argument("--gd", action="store_true")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-SUF = "_trim" * args.trim + "_ranks" * args.ranks
+SUF = "_trim" * args.trim + "_gd" * args.gd
 OUT = RESULTS / f"bench{SUF}"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -106,7 +107,7 @@ truth.to_parquet(OUT / "truth.parquet")
 
 
 # --- tests ---------------------------------------------------------------------------------------
-Q = pd.read_csv(RESULTS / "rank_selection.csv").query("best").set_index("test").q.to_dict() if args.ranks else {}
+Q = {} if args.gd else svd_ranks()
 
 
 def run(name, X, gene_ix, donor_ids, mode):

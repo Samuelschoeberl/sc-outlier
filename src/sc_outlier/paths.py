@@ -1,6 +1,8 @@
 """Project paths. Raw downloads and derived matrices live in data/ (gitignored)."""
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
@@ -18,6 +20,16 @@ PSEUDOBULK = DATA / "pseudobulk"
 def genotype_id(donor):
     """CELLxGENE donor "A_B" -> VCF sample "OneK1K_B" (checked by expression matching, scripts/03_donor_mapping.py)."""
     return "OneK1K_" + donor.split("_")[1]
+
+
+def svd_ranks():
+    """SVD rank per cell-type test, chosen by recovery of injected outliers (scripts/12_rank_selection.py).
+
+    Bulk is not in the dict: it keeps the Gavish-Donoho rank (nb_expression's q="auto"), as the lower rank gained
+    no recall there and made more calls.
+    """
+    r = pd.read_csv(RESULTS / "rank_selection.csv")
+    return r[r.best & (r.test != "bulk")].drop_duplicates("test").set_index("test").q.to_dict()
 
 
 def pseudobulk_files():

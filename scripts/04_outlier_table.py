@@ -6,8 +6,9 @@ the whole-PBMC bulk test. The p-values must equal results/bench/clean_<cell type
 Writes data/outliers/outliers.parquet (cell_type, gene, gene_name, donor, p, p_by, direction; p < --keep-p) and
 data/outliers/tested.parquet (cell_type, gene, n_donors): the tested (cell type, gene) pairs, whose donors are the
 columns of the matching bench parquet. With --trim the cell-type tests use the leave-top-cell-out pseudobulk as
-in 02 --trim (checked against results/bench_trim/), and the files are outliers_trim / tested_trim.
-Usage: python scripts/04_outlier_table.py [--keep-p 1e-3] [--trim]
+in 02 --trim (checked against results/bench_trim/), and the files are outliers_trim / tested_trim. SVD ranks as in
+02 (paths.svd_ranks); --gd: Gavish-Donoho everywhere, files get _gd.
+Usage: python scripts/04_outlier_table.py [--keep-p 1e-3] [--trim] [--gd]
 """
 import argparse
 import time
@@ -18,15 +19,17 @@ from scipy import sparse
 from statsmodels.stats.multitest import multipletests
 
 from sc_outlier.methods import nb_expression, trim_top_cell
-from sc_outlier.paths import DATA, RESULTS, pseudobulk_files
+from sc_outlier.paths import DATA, RESULTS, pseudobulk_files, svd_ranks
 
 p = argparse.ArgumentParser()
 p.add_argument("--keep-p", type=float, default=1e-3)
 p.add_argument("--trim", action="store_true")
+p.add_argument("--gd", action="store_true")
 p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 args = p.parse_args()
-SUF = "_trim" if args.trim else ""
+SUF = "_trim" * args.trim + "_gd" * args.gd
+Q = {} if args.gd else svd_ranks()
 OUT = DATA / "outliers"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -64,7 +67,7 @@ mats["bulk"] = (B[keep_b], np.flatnonzero(keep_b), donors)
 rows, tested = [], []
 for t, (X, gene_ix, donor_ids) in mats.items():
     t0 = time.time()
-    P, q, sign = nb_expression(X, direction=True)
+    P, q, sign = nb_expression(X, q=Q.get(t, "auto"), direction=True)
     ref = pd.read_parquet(RESULTS / f"bench{SUF}" / f"clean_{t.replace(' ', '_')}.parquet")
     assert np.allclose(ref.to_numpy(), P, rtol=1e-6, atol=1e-12), f"{t}: p-values differ from benchmark 1"
     P_by = np.column_stack([multipletests(P[:, j], method="fdr_by")[1] for j in range(P.shape[1])])

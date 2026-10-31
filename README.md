@@ -6,13 +6,14 @@ Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression
 
 ## At a glance (31 Oct 2026)
 
-- **Bulk misses almost all cell-type-specific outliers.** Of outliers injected into one cell type, an OUTRIDER-like test on that cell type's pseudobulk calls **34 %**, the same test on whole-PBMC pseudobulk **4 %**. Bulk adds nothing the cell-type tests miss (0.1 %).
-- **Global effects reverse it.** With the same fold change in every cell type (a cis-acting germline variant), bulk calls **94 %** of up- and **88 %** of down-regulations, the cell-type tests (pooled per donor) 90 % and 68 %. Effects confined to one lineage sit in between and follow the lineage's share of UMIs. The two are complementary: a diagnostic would run both.
-- **Down-regulation is invisible in bulk** (≤ 0.2 % recall in every cell type, 6–18 % in the cell type). A 4.8-fold up-regulation in one cell type is a 1.13-fold change in bulk.
+- **Bulk misses almost all cell-type-specific outliers.** Of outliers injected into one cell type, an OUTRIDER-like test on that cell type's pseudobulk calls **36 %**, the same test on whole-PBMC pseudobulk **4 %**. Bulk adds nothing the cell-type tests miss (< 0.1 %).
+- **Global effects reverse it.** With the same fold change in every cell type (a cis-acting germline variant), bulk calls **94 %** of up- and **88 %** of down-regulations, the cell-type tests (pooled per donor) 91 % and 68 %. Effects confined to one lineage sit in between and follow the lineage's share of UMIs. The two are complementary: a diagnostic would run both.
+- **Down-regulation is invisible in bulk** (≤ 0.2 % recall in every cell type, 7–18 % in the cell type). A 4.8-fold up-regulation in one cell type is a 1.13-fold change in bulk.
 - **Bulk only works for abundant cell types:** recall of up-regulations 33 % when the cell type is > 20 % of the donor's UMIs, 0.1 % below 1 %.
 - **Real positive control, unplanned:** donors with the most calls in B-cell tests have 47–83 % B cells (median 9 %) and extreme **κ/λ light-chain restriction** (7 of 8 donors with > 40 % B cells): clonal B-cell expansions *(gen.: probably monoclonal B-cell lymphocytosis / CLL-like, common in this elderly cohort)*. The cell-type tests flag them.
 - **Y-gene calls in women were an artifact, not loss of Y:** ambient RNA from the pool's male donors plus a too-low floor on the test's expected count. Fixed: it removed 10 % of real-data calls (Y genes, XIST in men, HLA genes) and no injected outliers.
-- **Ambient RNA and other donors' cells hardly drive calls; single cells do.** Ambient RNA is ≤ 7 % per pool (median); 7 women carry 10–31 % male cells, yet contaminated donors get no more calls. Instead, 5 % of cell-type calls rest on one cell (a plasma cell labelled T cell, a monocyte doublet, a cycling cell) and vanish without it. A filter after the test removes them for ≤ 1 point of recall; testing a pseudobulk without each donor's top cell costs 5 points and reshuffles the other calls.
+- **Ambient RNA and other donors' cells hardly drive calls; single cells do.** Ambient RNA is ≤ 7 % per pool (median); 7 women carry 10–31 % male cells, yet contaminated donors get no more calls. Instead, 6 % of cell-type calls rest on one cell (a plasma cell labelled T cell, a monocyte doublet, a cycling cell) and vanish without it. A filter after the test removes them for ~1 point of recall; testing a pseudobulk without each donor's top cell costs 5 points and reshuffles the other calls.
+- **The SVD rank matters:** chosen by recovery of injected outliers (10–30) instead of Gavish–Donoho (31–80), the cell-type tests gain 2 points of recall at the same number of false calls, but call more carriers of common eQTLs (HLA-DQA1 / -DQB1), and only 63 % of calls hold at neighbouring ranks.
 - **Open genotypes contain no rare variants:** OneK1K's imputed VCF starts at MAF 1 %, so the GTEx-style "outliers are enriched for rare variants" check is limited to low-frequency variants.
 
 ## Data
@@ -32,45 +33,45 @@ Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression
 
 ## Benchmark 1: cell-type test vs bulk (30 Oct 2026)
 
-`02_bulk_vs_celltype.py`. 17 cell types (≥ 500 donors with ≥ 5 cells), genes with ≥ 10 UMIs in ≥ 25 % of donors (366 genes for NK_CD56bright to 6,793 for CD4 TCM; bulk 11,142). 400 outliers injected per cell type (6,800 in total) at z ±{2, 3, 4} of the gene's log2 expression in that cell type, as in lr-outlier and the OUTRIDER paper; the donor's bulk count changes by the same UMIs. Test: NB with rank-q SVD expectation (Gavish-Donoho, q = 30–90) and leave-one-out dispersion, calls BY per donor < 5 %.
+`02_bulk_vs_celltype.py`. 17 cell types (≥ 500 donors with ≥ 5 cells), genes with ≥ 10 UMIs in ≥ 25 % of donors (366 genes for NK_CD56bright to 6,793 for CD4 TCM; bulk 11,142). 400 outliers injected per cell type (6,800 in total) at z ±{2, 3, 4} of the gene's log2 expression in that cell type, as in lr-outlier and the OUTRIDER paper; the donor's bulk count changes by the same UMIs. Test: NB with rank-q SVD expectation (q = 10–45 chosen by injected-outlier recovery in the cell types, see SVD rank; Gavish–Donoho q = 90 in bulk) and leave-one-out dispersion, calls BY per donor < 5 %.
 
 | cell type (sorted by share) | median share of donor UMIs | recall, cell-type test | recall, bulk | down: cell type | down: bulk |
 |---|---|---|---|---|---|
 | CD4 TCM | 0.250 | 0.31 | 0.08 | 0.07 | 0.00 |
-| CD4 Naive | 0.211 | 0.40 | 0.12 | 0.14 | 0.00 |
-| NK | 0.084 | 0.31 | 0.07 | 0.06 | 0.00 |
-| CD14 Mono | 0.022 | 0.44 | 0.09 | 0.17 | 0.01 |
-| MAIT | 0.008 | 0.31 | 0.00 | 0.09 | 0.00 |
-| NK_CD56bright | 0.006 | 0.28 | 0.00 | 0.08 | 0.00 |
+| CD4 Naive | 0.211 | 0.42 | 0.12 | 0.15 | 0.00 |
+| NK | 0.084 | 0.34 | 0.07 | 0.07 | 0.00 |
+| CD14 Mono | 0.022 | 0.45 | 0.09 | 0.17 | 0.01 |
+| MAIT | 0.008 | 0.34 | 0.00 | 0.08 | 0.00 |
+| NK_CD56bright | 0.006 | 0.31 | 0.00 | 0.07 | 0.00 |
 
 Full table: `results/bulk_vs_celltype.csv`. By injected level (all cell types):
 
 | z | fold change in cell type | fold change in bulk | recall, cell-type test | recall, bulk |
 |---|---|---|---|---|
-| +4 | 4.8 | 1.13 | **0.87** | 0.16 |
-| +3 | 3.2 | 1.06 | 0.64 | 0.05 |
-| +2 | 2.1 | 1.03 | 0.21 | 0.01 |
+| +4 | 4.8 | 1.13 | **0.93** | 0.16 |
+| +3 | 3.2 | 1.06 | 0.70 | 0.05 |
+| +2 | 2.1 | 1.03 | 0.23 | 0.01 |
 | −2 | 0.44 | 0.99 | 0.03 | 0.00 |
 | −3 | 0.33 | 0.98 | 0.09 | 0.00 |
-| −4 | 0.21 | 0.98 | 0.18 | 0.00 |
+| −4 | 0.21 | 0.98 | 0.19 | 0.00 |
 
 Up-regulations by the cell type's share of the donor's UMIs:
 
 | share | n | recall, cell-type test | recall, bulk | fold change in bulk |
 |---|---|---|---|---|
-| ≤ 1 % | 770 | 0.33 | 0.001 | 1.02 |
-| 1–3 % | 1,249 | 0.58 | 0.01 | 1.04 |
-| 3–10 % | 829 | 0.71 | 0.09 | 1.14 |
-| 10–20 % | 308 | 0.67 | 0.21 | 1.30 |
-| > 20 % | 300 | 0.73 | 0.33 | 1.56 |
+| ≤ 1 % | 770 | 0.43 | 0.001 | 1.02 |
+| 1–3 % | 1,249 | 0.61 | 0.01 | 1.04 |
+| 3–10 % | 829 | 0.73 | 0.09 | 1.14 |
+| 10–20 % | 308 | 0.71 | 0.21 | 1.30 |
+| > 20 % | 300 | 0.72 | 0.33 | 1.56 |
 
 - The injections are cell-type-specific by construction, so bulk dilution is expected; the benchmark quantifies it. A variant acting in all cell types is easier for bulk (benchmark 2).
-- **Down-regulation is hard for every test** at pseudobulk depth: a 5-fold drop is called in 18 % of cases in the cell type. In the rare cell types few genes pass the filter, so most of the transcriptome is not tested there.
-- **Calibration on clean data** (`results/clean_calls.csv`): 0.04–0.46 calls per donor per cell type (mean), 1.3 in bulk; 1.7–5.0× too many p < 1e-4, like lr-outlier's NB. The B-cell tests have the largest excess, driven by the clonal donors below.
+- **Down-regulation is hard for every test** at pseudobulk depth: a 5-fold drop is called in 19 % of cases in the cell type. In the rare cell types few genes pass the filter, so most of the transcriptome is not tested there.
+- **Calibration on clean data** (`results/clean_calls.csv`): 0.04–0.39 calls per donor per cell type (mean), 1.3 in bulk; 1.7–5.0× too many p < 1e-4, like lr-outlier's NB. The B-cell tests have the largest excess, driven by the clonal donors below.
 
 ### Clonal B-cell donors
 
-Donors with the most clean-data calls in B-cell tests (B memory: 121 calls in one donor; bulk: 99):
+Donors with the most clean-data calls in B-cell tests (B memory: 109 calls in one donor; bulk: 99):
 
 | donor | B-cell share of PBMCs | log2 κ / λ in B cells |
 |---|---|---|
@@ -95,25 +96,25 @@ Before the fix, the most recurrent calls were Y genes (BY < 5 %: RPS4Y1 63 donor
 
 | scope | cell-type tests changed (median) | direction | seed cell type | any cell type, pooled | bulk |
 |---|---|---|---|---|---|
-| one | 1 | up | 0.57 | 0.55 | 0.07 |
+| one | 1 | up | 0.59 | 0.57 | 0.07 |
 | | | down | 0.16 | 0.13 | 0.005 |
-| lineage | 3 | up | 0.56 | 0.81 | 0.60 |
-| | | down | 0.15 | 0.46 | 0.34 |
-| all | 12 | up | 0.53 | 0.90 | **0.94** |
+| lineage | 3 | up | 0.59 | 0.81 | 0.60 |
+| | | down | 0.16 | 0.46 | 0.34 |
+| all | 12 | up | 0.54 | 0.91 | **0.94** |
 | | | down | 0.17 | 0.68 | **0.88** |
 
 By fold change, pooled / bulk:
 
 | f | 0.2 | 0.33 | 0.5 | 2 | 3 | 5 |
 |---|---|---|---|---|---|---|
-| one | 0.20 / 0.01 | 0.11 / 0.00 | 0.09 / 0.00 | 0.23 / 0.01 | 0.58 / 0.05 | 0.80 / 0.16 |
-| lineage | 0.63 / 0.46 | 0.47 / 0.38 | 0.27 / 0.19 | 0.60 / 0.41 | 0.86 / 0.61 | 0.96 / 0.75 |
-| all | 0.81 / 0.95 | 0.70 / 0.90 | 0.49 / 0.77 | 0.80 / 0.86 | 0.93 / 0.98 | 0.99 / 0.99 |
+| one | 0.21 / 0.01 | 0.11 / 0.00 | 0.08 / 0.00 | 0.26 / 0.01 | 0.60 / 0.05 | 0.83 / 0.16 |
+| lineage | 0.64 / 0.46 | 0.47 / 0.38 | 0.28 / 0.19 | 0.57 / 0.41 | 0.88 / 0.61 | 0.98 / 0.75 |
+| all | 0.84 / 0.95 | 0.71 / 0.90 | 0.46 / 0.77 | 0.81 / 0.86 | 0.94 / 0.98 | 0.99 / 0.99 |
 
 - **Bulk wins for global down-regulation** (0.88 vs 0.68): summing all cell types gives more depth than any one of them, and the seed cell type alone calls 0.17. For up-regulation the two are close.
-- **Bulk follows the affected share of UMIs.** Up-regulations in the T lineage (71 % of a donor's UMIs) are called by bulk as often as by the cell-type tests (0.87 vs 0.90); in the B, NK or myeloid lineage (9–11 %) bulk calls 19–28 %, the cell-type tests 63–80 %.
-- **Complementary:** bulk calls 12 % of the global outliers the pooled cell-type tests miss; the cell-type tests call 30 % (one) and 19 % (lineage) that bulk misses.
-- **The gene filter limits the cell-type tests:** for global outliers in genes tested in ≤ 3 cell types, pooled recall is 0.06 (down) / 0.50 (up) against bulk's 0.26 / 0.69 (next step 2).
+- **Bulk follows the affected share of UMIs.** Up-regulations in the T lineage (71 % of a donor's UMIs) are called by bulk as often as by the cell-type tests (0.87 vs 0.90); in the B, NK or myeloid lineage (9–11 %) bulk calls 19–28 %, the cell-type tests 62–85 %.
+- **Complementary:** bulk calls 12 % of the global outliers the pooled cell-type tests miss; the cell-type tests call 31 % (one) and 20 % (lineage) that bulk misses.
+- **The gene filter limits the cell-type tests:** for global outliers in genes tested in ≤ 3 cell types, pooled recall is 0.06 (down) / 0.48 (up) against bulk's 0.26 / 0.69 (next step 2).
 
 Full table: `results/global_vs_celltype.csv`; calibration: `results/global_clean_calls.csv`.
 
@@ -127,28 +128,30 @@ Full table: `results/global_vs_celltype.csv`; calibration: `results/global_clean
 
 ## Genotypes: outliers carry low-frequency variants near their gene
 
-`04_outlier_table.py` re-runs the real-data NB tests of benchmark 1 with direction (identical p-values): 3,887 calls (BY < 5 %) in 2,699 (gene, donor) pairs, 27 % under-expression. `05_genotype_enrichment.py` counts each donor's minor alleles per MAF bin within gene body ± 10 kb (imputation R² ≥ 0.6, autosomal genes; IG / TR genes and 30 (cell type, donor) pairs with > 50 outliers dropped) and compares outlier donors with the same gene's non-outlier donors (observed / expected, 95 % bootstrap CI). With MAF ≥ 1 %, every donor carries some 1–5 % variant near most genes, so a GTEx-style carrier yes / no would saturate.
+`04_outlier_table.py` re-runs the real-data NB tests of benchmark 1 with direction (identical p-values): 3,878 calls (BY < 5 %) in 2,624 (gene, donor) pairs, 27 % under-expression. `05_genotype_enrichment.py` counts each donor's minor alleles per MAF bin within gene body ± 10 kb (imputation R² ≥ 0.6, autosomal genes; IG / TR genes and 26 (cell type, donor) pairs with > 50 outliers dropped) and compares outlier donors with the same gene's non-outlier donors (observed / expected, 95 % bootstrap CI). With MAF ≥ 1 %, every donor carries some 1–5 % variant near most genes, so a GTEx-style carrier yes / no would saturate.
 
 | Calls (BY < 5 %), cell types pooled | n | MAF 1–5 % | 5–10 % | 10–25 % | 25–50 % |
 |---|---|---|---|---|---|
-| minor alleles, all | 1,041 | **1.65** (1.34–1.98) | 1.23 (1.03–1.46) | 1.25 (1.13–1.37) | 1.01 (0.97–1.06) |
-| minor alleles, under-expression | 217 | **1.99** (1.17–3.03) | 1.15 (0.81–1.54) | 1.53 (1.12–2.00) | 1.09 (0.93–1.26) |
-| homozygous minor, all | 1,041 | **6.8** (1.9–13.6) | 2.7 (1.1–5.1) | 2.1 (1.6–2.6) | 1.28 (1.11–1.45) |
-| homozygous minor, under-expression | 217 | **24** (3.7–53) | 4.1 (1.9–7.3) | 4.1 (2.6–6.0) | 1.8 (1.3–2.4) |
-| control: another gene's window | 1,041 | 1.16 (0.97–1.38) | 1.09 (0.95–1.25) | 1.01 (0.93–1.09) | 0.99 (0.95–1.03) |
+| minor alleles, all | 1,185 | **1.82** (1.44–2.22) | 1.16 (0.99–1.33) | 1.15 (1.07–1.22) | 0.98 (0.94–1.01) |
+| minor alleles, under-expression | 211 | **2.05** (1.21–3.01) | 1.13 (0.79–1.50) | 1.36 (1.07–1.67) | 1.05 (0.93–1.21) |
+| homozygous minor, all | 1,185 | **8.4** (2.3–16.0) | 2.2 (1.3–3.4) | 1.8 (1.4–2.2) | 1.19 (1.05–1.34) |
+| homozygous minor, under-expression | 211 | **24** (3.5–56) | 3.6 (1.3–6.5) | 3.8 (2.3–5.6) | 1.7 (1.2–2.2) |
+| control: another gene's window | 1,185 | 0.83 (0.71–0.97) | 0.86 (0.75–0.98) | 0.94 (0.86–1.02) | 1.00 (0.97–1.04) |
 
-The enrichment rises as allele frequency falls, is strongest for under-expression and for homozygous carriers, holds for bulk calls and at looser cut-offs (p < 1e-3: 12,548 bulk outliers, minor alleles 1–5 % 1.34, homozygous 4.4), and is not significant when outliers are paired with another gene. The pattern matches GTEx's rare-variant result one frequency band up. Full table: `results/genotype_enrichment.csv`.
+The enrichment rises as allele frequency falls, is strongest for under-expression and for homozygous carriers, holds for bulk calls and at looser cut-offs (p < 1e-3: 12,548 bulk outliers, minor alleles 1–5 % 1.34, homozygous 4.4), and is absent when outliers are paired with another gene. That control moves between 0.83 and 1.16 at 1–5 % across re-runs, more than its CI says: the CI covers the bootstrap over outliers, not the one random draw of genes. The pattern matches GTEx's rare-variant result one frequency band up. Full table: `results/genotype_enrichment.csv`.
 
 **Known eQTLs explain most of it.** `06_eqtl_adjusted.py` uses the eQTL Catalogue's SuSiE credible sets for OneK1K (r7, 24 cell types, 17,500 credible sets in 5,113 genes; 47 % of outlier rows are in these genes) in two ways: (A) outliers in genes without any known eQTL, (B) for eQTL genes, the expectation from non-outlier donors with the same genotype at the gene's (up to 3) lead variants. Calls, cell types pooled:
 
 | | n | MAF 1–5 % | 10–25 % | homozygous 1–5 % |
 |---|---|---|---|---|
-| eQTL genes, unmatched | 601 | 2.00 (1.50–2.58) | 1.29 (1.15–1.45) | 9.2 (2.3–20.0) |
-| eQTL genes, genotype-matched | 561 | 1.34 (1.06–1.66) | 1.16 (1.05–1.31) | 0.31 (0.07–0.64) |
-| genes without known eQTL | 440 | 1.02 (0.75–1.39) | 1.12 (0.97–1.29) | 2.4 (0.07–6.5) |
-| under-expression, eQTL genes, unmatched → matched | 125 → 102 | 2.57 → 1.28 | 1.54 → 1.35 | 36 → 0.76 |
+| eQTL genes, unmatched | 646 | 2.39 (1.78–2.97) | 1.18 (1.09–1.27) | 14 (4.0–29.7) |
+| eQTL genes, genotype-matched | 597 | 1.57 (1.16–2.00) | 1.03 (0.96–1.10) | 0.29 (0.05–0.62) |
+| genes without known eQTL | 539 | 0.99 (0.82–1.18) | 1.07 (0.98–1.18) | 0.49 (0.04–1.31) |
+| under-expression, eQTL genes, unmatched → matched | 117 → 93 | 2.62 → 0.93 | 1.30 → 1.06 | 36 → 0.35 |
 
-The 1–5 % and homozygous signals are mostly carriers of known low-frequency eQTLs, not evidence for rare causal variants. What survives is small: 1.34 at 1–5 % and 1.16 at 10–25 % after genotype matching, 1.12 at 10–25 % in genes without a known eQTL (secondary or unmapped eQTLs are the simplest explanation), and 1.23 (1.13–1.32) at 1–5 % for bulk outliers (p < 1e-3) in genes without a known cell-type eQTL. Matching on lead genotypes can over-correct (homozygous 1–5 % falls below 1). Two consequences: the GTEx-style rare-variant validation needs WGS (TenK10K, controlled access), and an outlier test should know the donor's eQTL genotypes, or homozygous carriers of strong eQTLs get called (a thesis angle). Full table: `results/eqtl_adjusted.csv`.
+The 1–5 % and homozygous signals are mostly carriers of known low-frequency eQTLs, not evidence for rare causal variants. What survives is small: 1.57 (1.16–2.00) at 1–5 % in eQTL genes after matching on up to 3 lead variants (none for under-expression, 0.93; secondary eQTLs are the simplest explanation), nothing at 10–25 % (1.03 matched, 1.07 without a known eQTL), and 1.23 (1.13–1.32) at 1–5 % for bulk outliers (p < 1e-3) in genes without a known cell-type eQTL. Matching on lead genotypes can over-correct (homozygous 1–5 % falls below 1). Two consequences: the GTEx-style rare-variant validation needs WGS (TenK10K, controlled access), and an outlier test should know the donor's eQTL genotypes, or homozygous carriers of strong eQTLs get called (a thesis angle). Full table: `results/eqtl_adjusted.csv`.
+
+**The SVD rank moves this signal.** At the selected ranks (SVD rank section) the eQTL-driven part is larger than at Gavish–Donoho ranks: unmatched eQTL genes 2.00 → 2.39 at 1–5 %, homozygous 9 → 14, all calls 1.65 → 1.82; HLA-DQA1 is called in 9 → 17 donors and HLA-DQB1 in 4 → 16. A lower rank absorbs less genotype-driven variation, so more carriers of common eQTLs are called.
 
 X and Y genes are left out of the genotype tests: male X genotypes read as homozygous, and sex-chromosome calls track sex (see Y genes in women).
 
@@ -158,20 +161,20 @@ The h5ad holds called cells only, no empty droplets, so SoupX / CellBender canno
 
 - **Ambient RNA is not uniform: 1.4 % of female cells are male-like.** 14,047 female cells have ≥ 3 Y UMIs where uniform ambient RNA predicts 206. The 10,234 flagged cells (P < 1e-4) carry 46 % of women's Y UMIs. In most donors they are doublets of two donors: 1.7× the UMIs of the donor's other cells of that type, half the XIST. Doublets between two women or two men are invisible this way, so the doublet rate between donors is about twice this.
 - **Seven women carry 10–31 % whole male cells** (normal UMIs, no XIST, male Y level): 869_870 (31 %), 781_782, 403_404, 576_577, 780_781, 823_824, 825_826; three of them in pool 29, two in pool 10. This looks like sample contamination or misassigned cells, not doublets.
-- **Foreign cells hardly drive calls:** the male-like share per woman does not correlate with her calls (Spearman −0.01), and five of the seven contaminated donors have no call at all (781_782's 38 are its B-cell clone). A 10–30 % admixture of another person's PBMCs shifts most genes too little for the NB test.
+- **Foreign cells hardly drive calls:** the male-like share per woman does not correlate with her calls (Spearman −0.05), and the six contaminated donors other than 781_782 have 0–2 calls each (781_782's 33 are its B-cell clone). A 10–30 % admixture of another person's PBMCs shifts most genes too little for the NB test.
 - **Ambient upper bound:** in the non-flagged cells, Y per UMI relative to the pool average gives a contamination of 6.7 % (median pool; range 4.2–15.5 %), 5–10 % by cell type (highest in CD4 CTL and NK, lowest in cell types with many UMIs per cell). It includes doublets with a small male share. Full tables: `results/ambient_donors.csv`, `results/ambient_cell_types.csv`.
 
-**Calls driven by one cell.** A pseudobulk count is a sum over cells, so one mislabelled cell can make it an outlier. Of the 15 immunoglobulin calls (panel genes) in T, NK or monocyte tests, 14 have 79–99 % of the count in one JCHAIN-positive cell (the 15th 73 % in two): a plasma cell labelled as T cell, not RNA from pool-mates. `10_top_cell.py` measures, for all 2,643 calls of the cell-type tests, the share of the count in the top cell, and re-runs the test with the called count minus that cell:
+**Calls driven by one cell.** A pseudobulk count is a sum over cells, so one mislabelled cell can make it an outlier. At Gavish–Donoho ranks, of the 15 immunoglobulin calls (panel genes) in T, NK or monocyte tests, 14 have 79–99 % of the count in one JCHAIN-positive cell (the 15th 73 % in two): a plasma cell labelled as T cell, not RNA from pool-mates. `10_top_cell.py` measures, for all 2,634 calls of the cell-type tests, the share of the count in the top cell, and re-runs the test with the called count minus that cell:
 
 | over-expression calls, top cell's share | calls | still called without the top cell |
 |---|---|---|
-| ≤ 10 % | 1,476 | 0.69 |
-| 10–25 % | 181 | 0.26 |
-| 25–50 % | 79 | 0.05 |
-| > 50 % | 130 | 0.00 |
+| ≤ 10 % | 1,358 | 0.71 |
+| 10–25 % | 244 | 0.26 |
+| 25–50 % | 97 | 0.04 |
+| > 50 % | 171 | 0.03 |
 
-- **131 of 2,643 cell-type calls (5 %) rest on one cell** (> 50 % of the count, not called without it), in every cell type: immunoglobulins (plasma cells labelled T / NK / monocyte, or inside B memory: IGKC 13, IGHA1 11, IGHM 5, IGHG1 / 2 6), monocyte and erythrocyte doublets (S100A8 / 9 9, CST3 4, HBB 4), and cycling cells in a resting population (HMGB2 4, H4C3 3, GAPDH 4). The top cells have 2.8× the median UMIs and a lower Azimuth score (0.66 vs 0.85).
-- Under-expression barely depends on single cells: 776 of 777 calls survive.
+- **167 of 2,634 cell-type calls (6 %) rest on one cell** (> 50 % of the count, not called without it), in every cell type: immunoglobulins (plasma cells labelled T / NK / monocyte, or inside B memory: IGKC 15, IGHA1 14, IGHM 9, IGLC1 / 3 7), monocyte and erythrocyte doublets (S100A8 / 9 10, CST3 4, CD74 4, HBB 3), cycling cells in a resting population (HMGB2 4, GAPDH 6), and cytotoxic or activated cells (GNLY 6, CRIP1 6). The top cells have 2.7× the median UMIs and a lower Azimuth score (0.66 vs 0.85). At Gavish–Donoho ranks it was 131 (5 %).
+- Under-expression barely depends on single cells: 760 of 764 calls survive.
 - Only the called count loses its top cell, while the other donors keep theirs, so the survival rates of low-share calls are conservative; > 50 % is unaffected by that.
 - Bulk RNA-seq cannot have this artifact. A single-cell outlier method has to check that the excess is spread over cells. Full table: `results/top_cell_calls.csv`.
 
@@ -179,14 +182,14 @@ The h5ad holds called cells only, no empty droplets, so SoupX / CellBender canno
 
 Two ways to stop single cells from making calls, compared on the real calls and on benchmarks 1–2 (same genes; injected effects scale every cell, so the top cell scales with them):
 
-- **Trimmed pseudobulk** (`11_top_cell_matrix.py` stores each group's largest single-cell count; 02 / 04 / 07 `--trim` test counts minus it): removes 130 of the 131 single-cell calls, but 678 other calls are lost and 453 new ones appear (2,643 → 2,288 cell-type calls), although the lost calls had a median of 4 % of their count in the top cell. Subtracting each donor's top cell is noise of its own: with the SVD rank fixed at its untrimmed value, the churn is the same. Recall drops from 0.342 to 0.289 in benchmark 1, in every cell type (CD4 TCM 0.31 → 0.24, where the top cell is 3 % of a donor's UMIs), and by 1–6 points in benchmark 2. The top cell is a large part of a rare cell type's pseudobulk (median 40 % of UMIs with 6 cells per donor).
-- **Filter after the test** (`10_top_cell.py`, column `single_cell`): drop a call when its top cell holds > 50 % of the count and it is not called without that cell. This removes the 131 single-cell calls and nothing else, and costs at most 0.8 points of benchmark 1's recall (0.342 → 0.334; 54 of 1,987 injected up-regulation calls, 1 of 336 down). That is an upper bound: proportional scaling keeps a donor's top-cell share, while a real up-regulation spreads over cells. **Adopted.**
+- **Trimmed pseudobulk** (`11_top_cell_matrix.py` stores each group's largest single-cell count; 02 / 04 / 07 `--trim --gd` test counts minus it, at Gavish–Donoho ranks): removes 130 of the 131 single-cell calls, but 678 other calls are lost and 453 new ones appear (2,643 → 2,288 cell-type calls), although the lost calls had a median of 4 % of their count in the top cell. Subtracting each donor's top cell is noise of its own: with the SVD rank fixed at its untrimmed value, the churn is the same. Recall drops from 0.342 to 0.289 in benchmark 1, in every cell type (CD4 TCM 0.31 → 0.24, where the top cell is 3 % of a donor's UMIs), and by 1–6 points in benchmark 2. The top cell is a large part of a rare cell type's pseudobulk (median 40 % of UMIs with 6 cells per donor).
+- **Filter after the test** (`10_top_cell.py`, column `single_cell`): drop a call when its top cell holds > 50 % of the count and it is not called without that cell. This removes the single-cell calls and nothing else, and costs at most 1.1 points of benchmark 1's recall at the selected ranks (0.364 → 0.353; 76 of 2,131 injected up-regulation calls, 1 of 344 down; at Gavish–Donoho ranks 0.8). That is an upper bound: proportional scaling keeps a donor's top-cell share, while a real up-regulation spreads over cells. **Adopted.**
 
 **Calls depend on the SVD rank.** The Gavish–Donoho rank moves with small changes to the matrix (trimming: CD4 TCM 68 → 86, CD14 Mono 47 → 32), and re-running the untrimmed test at the other rank alone swaps 9 % (CD4 TCM), 13 % (CD14 Mono) and 22 % (B intermediate) of the calls. Borderline calls are not stable; OUTRIDER picks the rank by how well injected outliers are recovered instead.
 
 ## SVD rank (31 Oct 2026)
 
-`12_rank_selection.py` picks each test's rank as OUTRIDER's `findEncodingDim` does: a separate set of injected outliers (seed 1, 0.1 % of entries, |z| ~ lognormal(log 3, log 1.6), random sign), the NB test at q ∈ {2, 5, …, 200}, and the area under the precision-recall curve (AUPRC) of the injected entries. Benchmark 1 (seed 0) is the held-out check (`02 --ranks`), but it uses the same injection model, so it is not fully independent.
+`12_rank_selection.py` picks each test's rank as OUTRIDER's `findEncodingDim` does: a separate set of injected outliers (seed 1, 0.1 % of entries, |z| ~ lognormal(log 3, log 1.6), random sign), the NB test at q ∈ {2, 5, …, 200}, and the area under the precision-recall curve (AUPRC) of the injected entries. Benchmark 1 (seed 0) is the held-out check (02 at these ranks against `02 --gd`), but it uses the same injection model, so it is not fully independent.
 
 | test | Gavish–Donoho q | AUPRC | best q | AUPRC | benchmark 1 recall, GD → best q |
 |---|---|---|---|---|---|
@@ -205,13 +208,14 @@ Full grid: `results/rank_selection.csv`.
 - **Gavish–Donoho overshoots in every test.** The best rank is 20–30 in the large cell types and 10 in the rare ones (≤ 16 cells per donor), against Gavish–Donoho's 31–80. The AUPRC curve is flat between 10 and 30 and falls beyond (CD4 CTL: 0.48 at 10, 0.39 at 80).
 - **Held out, the chosen ranks gain 2 points of recall** (benchmark 1: 0.342 → 0.364), mostly in up-regulation in the rare cell types (CD8 TCM 0.44 → 0.55, MAIT 0.54 → 0.62, gdT 0.59 → 0.66), at the same number of clean-data calls (2.86 per donor over the 17 cell-type tests). For bulk the lower rank gains nothing and calls more (1.27 → 1.70 per donor): bulk keeps Gavish–Donoho.
 - **Calls are not stable across nearby ranks** (`13_rank_stability.py`): the call set at the best rank and at its grid neighbours overlap with a Jaccard index of 0.37–0.85 (CD4 TCM 0.75 / 0.82, B intermediate 0.43 / 0.51). 63 % of the 2,634 calls are also made at both neighbouring ranks. These stable calls are the strong ones (median p 8e-8 vs 4e-6), so the instability sits at the call threshold, not in the ranking. A call that holds at neighbouring ranks is more trustworthy than one that depends on the exact rank. Full table: `results/rank_stability.csv`.
+- **Adopted** for the cell-type tests (`paths.svd_ranks`; bulk keeps Gavish–Donoho): all results in this README are at these ranks unless marked. The real-data cell-type calls go from 2,643 to 2,634, but the two call sets share only 58 % (Jaccard). The cost is more calls driven by common eQTLs (genotype section).
 
 ## Next steps
 
-1. **Adopt the selected ranks** for the cell-type tests (bulk keeps Gavish–Donoho), re-run 02 and 04–07, 10 with them, and consider requiring calls to hold at neighbouring ranks. The single-cell filter (above) stays; flag donors with > 10 % foreign cells in QC (7 donors). Ambient RNA (≤ 7 %) does not drive calls, so no ambient correction.
+1. **Genotype-aware expectation:** the lower ranks call more carriers of common eQTLs (HLA-DQA1 / -DQB1, homozygous 1–5 % 14×). Put known lead-eQTL dosages into the expectation as covariates and count the calls it removes; then require calls to hold at neighbouring ranks (63 % do). Keep the single-cell filter and flag donors with > 10 % foreign cells in QC (7 donors); ambient RNA (≤ 7 %) needs no correction.
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
-4. **Genotypes:** the enrichment is mostly known eQTLs (above). Next: genotype-aware expectation in the NB test (known lead-eQTL dosages as covariates) and how many calls it removes; ask about TenK10K WGS access for rare variants.
+4. **Rare variants:** the open genotypes start at MAF 1 % and the enrichment is mostly known eQTLs; ask about TenK10K WGS access for the GTEx-style rare-variant check.
 5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
 
 ## Setup
@@ -243,7 +247,7 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `11_top_cell_matrix.py` | largest single-cell count per donor × cell-type group and gene, streamed, ~4 min | `data/pseudobulk/top_cell.npz` |
 | `12_rank_selection.py` | SVD rank per test by AUPRC of a separate set of injected outliers, q grid 2–200, ~40 min | `results/rank_selection.csv`, `results/logs/12_rank_selection.log` |
 | `13_rank_stability.py` | real-data calls at the selected rank vs its grid neighbours and Gavish–Donoho, ~12 min | `results/rank_stability.csv`, `results/logs/13_rank_stability.log` |
-| 02 `--ranks` | benchmark 1 at the ranks from 12 | `*_ranks` files, `results/logs/02_bulk_vs_celltype_ranks.log` |
-| 02 / 04 / 07 `--trim` | the same tests on counts minus their top cell (comparison only, not adopted) | `*_trim` files next to the untrimmed ones, `results/logs/*_trim.log` |
+| 02 / 04 / 07 `--gd` | the same tests at Gavish–Donoho ranks everywhere (comparison) | `*_gd` files next to the default ones |
+| 02 / 04 / 07 `--trim --gd` | the same tests on counts minus their top cell, at Gavish–Donoho ranks (comparison only, not adopted) | `*_trim_gd` files, `results/logs/*_trim_gd.log` |
 
-Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation (at least 0.1 × size factor) and leave-one-out dispersion, BY calls per donor; pooled BY across cell-type tests per donor.
+Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation (rank per cell type from 12, Gavish–Donoho in bulk; at least 0.1 × size factor) and leave-one-out dispersion, BY calls per donor; pooled BY across cell-type tests per donor.

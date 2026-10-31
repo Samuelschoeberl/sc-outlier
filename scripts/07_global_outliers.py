@@ -16,11 +16,12 @@ Recall per injection, calls BY < 5 %:
   bulk     the whole-PBMC test
 The calibration of pooled vs separate calls is read from benchmark 1's clean p-values (results/bench/clean_*).
 
-With --trim the cell-type tests use the leave-top-cell-out pseudobulk as in 02 --trim; outputs get _trim.
+With --trim the cell-type tests use the leave-top-cell-out pseudobulk as in 02 --trim; outputs get _trim. SVD ranks
+as in 02 (paths.svd_ranks); --gd: Gavish-Donoho everywhere, outputs get _gd.
 
 Writes results/bench_global/truth.parquet, results/global_vs_celltype.csv (recall by scope and fold change),
 results/global_clean_calls.csv. Needs results/bench/ from 02 (results/bench_trim/ with --trim).
-Usage: python scripts/07_global_outliers.py [--seed 0] [--per-scope 1200] [--trim]
+Usage: python scripts/07_global_outliers.py [--seed 0] [--per-scope 1200] [--trim] [--gd]
 """
 import argparse
 import time
@@ -30,7 +31,7 @@ import pandas as pd
 from scipy import sparse
 
 from sc_outlier.methods import calls_by, calls_by_pooled, nb_expression, trim_top_cell
-from sc_outlier.paths import RESULTS, pseudobulk_files
+from sc_outlier.paths import RESULTS, pseudobulk_files, svd_ranks
 
 p = argparse.ArgumentParser()
 p.add_argument("--seed", type=int, default=0)
@@ -38,9 +39,11 @@ p.add_argument("--per-scope", type=int, default=1200)
 p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 p.add_argument("--trim", action="store_true")
+p.add_argument("--gd", action="store_true")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-SUF = "_trim" if args.trim else ""
+SUF = "_trim" * args.trim + "_gd" * args.gd
+Q = {} if args.gd else svd_ranks()
 OUT = RESULTS / f"bench_global{SUF}"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -134,7 +137,7 @@ print(f"{len(truth):,} injections; cell-type tests changed per injection (median
 # --- tests -----------------------------------------------------------------------------------------
 def run(name, X):
     t0 = time.time()
-    P, q = nb_expression(X)
+    P, q = nb_expression(X, q=Q.get(name, "auto"))
     print(f"{name}: q = {q}, {time.time() - t0:.0f} s", flush=True)
     return P
 

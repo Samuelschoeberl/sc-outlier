@@ -12,6 +12,7 @@ instead (02 / 04 / 07 --trim) costs 5 and reshuffles the other calls.
 
 Writes results/top_cell_calls.csv (one row per call: total, top cell share, top cell metadata, p and call without
 it, single_cell). Needs data/outliers/outliers.parquet (04) and the h5ad.
+SVD ranks as in 02 (paths.svd_ranks).
 Usage: python scripts/10_top_cell.py
 """
 import time
@@ -23,7 +24,7 @@ import pandas as pd
 from scipy import sparse
 
 from sc_outlier.methods import calls_by, nb_expression
-from sc_outlier.paths import DATA, ONEK1K_H5AD, RESULTS, pseudobulk_files
+from sc_outlier.paths import DATA, ONEK1K_H5AD, RESULTS, pseudobulk_files, svd_ranks
 
 CHUNK = 50_000
 
@@ -83,7 +84,7 @@ for t, ct in calls.groupby("cell_type"):
     j = ct.donor.map(d_ix).to_numpy()
     assert np.array_equal(X[i, j], ct.total.to_numpy()), t
     X[i, j] -= ct.top.to_numpy()
-    P, _ = nb_expression(X)
+    P, _ = nb_expression(X, q=svd_ranks()[t])
     calls.loc[ct.index, "p_wo_top"] = P[i, j]
     calls.loc[ct.index, "called_wo_top"] = calls_by(P)[i, j]
     print(f"{t}: {len(ct)} calls, {calls.loc[ct.index, 'called_wo_top'].mean():.0%} remain without their top cell", flush=True)
