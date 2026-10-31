@@ -10,7 +10,8 @@ cell type, same labels as here), in data/raw/eqtl/. Lead variant = highest PIP p
 
 Same outlier sets, filters, windows (cache of scripts/05) and bootstrap as scripts/05. Writes
 results/eqtl_adjusted.csv.
-Usage: python scripts/06_eqtl_adjusted.py [--max-leads 3] [--min-stratum 10]
+--suffix runs on the calls of 04 with that suffix (e.g. _eqtl) and writes results/eqtl_adjusted<suffix>.csv.
+Usage: python scripts/06_eqtl_adjusted.py [--max-leads 3] [--min-stratum 10] [--suffix _eqtl]
 """
 import argparse
 
@@ -27,13 +28,14 @@ p.add_argument("--min-stratum", type=int, default=10)
 p.add_argument("--max-per-donor", type=int, default=50)
 p.add_argument("--boot", type=int, default=1000)
 p.add_argument("--seed", type=int, default=0)
+p.add_argument("--suffix", default="")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
 BIN_NAMES = ["1-5%", "5-10%", "10-25%", "25-50%"]
 IG_TR = r"^(IG[HKL][VJCD]|TR[ABDG][VJC])"
 
-out = pd.read_parquet(DATA / "outliers/outliers.parquet")
-tested = pd.read_parquet(DATA / "outliers/tested.parquet")
+out = pd.read_parquet(DATA / f"outliers/outliers{args.suffix}.parquet")
+tested = pd.read_parquet(DATA / f"outliers/tested{args.suffix}.parquet")
 donors = np.array(sorted(pd.read_parquet(DATA / "pseudobulk/donors.parquet").donor))
 d_ix = {d: j for j, d in enumerate(donors)}
 genes = pd.read_parquet(DATA / "pseudobulk/genes.parquet")
@@ -69,7 +71,7 @@ def lead_variants(t, g):
 
 
 # --- outlier sets (as scripts/05) ------------------------------------------------------------------
-tested_donors = {t: np.array([d_ix[d] for d in pq.read_schema(RESULTS / "bench" / f"clean_{t.replace(' ', '_')}.parquet").names
+tested_donors = {t: np.array([d_ix[d] for d in pq.read_schema(RESULTS / f"bench{args.suffix}" / f"clean_{t.replace(' ', '_')}.parquet").names
                               if d in d_ix]) for t in tested.cell_type.unique()}
 noisy = out.groupby(["cell_type", "donor"]).size()
 noisy = set(noisy[noisy > args.max_per_donor].index)
@@ -142,7 +144,7 @@ for tier, mask in tiers.items():
                         res.append(dict(tier=tier, scope=scope, direction=direction, analysis=analysis, n=n,
                                         stat=stat, maf=name, ratio=r[b], lo=lo[b], hi=hi[b]))
 res = pd.DataFrame(res)
-res.to_csv(RESULTS / "eqtl_adjusted.csv", index=False)
+res.to_csv(RESULTS / f"eqtl_adjusted{args.suffix}.csv", index=False)
 fmt = res.assign(v=res.ratio.map("{:.2f}".format) + " (" + res.lo.map("{:.2f}".format) + "-" + res.hi.map("{:.2f}".format) + ")")
 for stat in fmt.stat.unique():
     for scope in ["cell types", "bulk"]:

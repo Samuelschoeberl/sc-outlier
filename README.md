@@ -14,6 +14,7 @@ Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression
 - **Y-gene calls in women were an artifact, not loss of Y:** ambient RNA from the pool's male donors plus a too-low floor on the test's expected count. Fixed: it removed 10 % of real-data calls (Y genes, XIST in men, HLA genes) and no injected outliers.
 - **Ambient RNA and other donors' cells hardly drive calls; single cells do.** Ambient RNA is ≤ 7 % per pool (median); 7 women carry 10–31 % male cells, yet contaminated donors get no more calls. Instead, 6 % of cell-type calls rest on one cell (a plasma cell labelled T cell, a monocyte doublet, a cycling cell) and vanish without it. A filter after the test removes them for ~1 point of recall; testing a pseudobulk without each donor's top cell costs 5 points and reshuffles the other calls.
 - **The SVD rank matters:** chosen by recovery of injected outliers (10–30) instead of Gavish–Donoho (31–80), the cell-type tests gain 2 points of recall at the same number of false calls, but call more carriers of common eQTLs (HLA-DQA1 / -DQB1), and only 63 % of calls hold at neighbouring ranks.
+- **Lead-eQTL genotypes in the expectation remove most of the common-variant calls** (homozygous carriers at MAF 1–5 % 8.4× → 1.6×) at no recall cost, but create calls where a donor's expression contradicts its imputed genotype (RPS26: 1 → 54). Not adopted yet.
 - **Open genotypes contain no rare variants:** OneK1K's imputed VCF starts at MAF 1 %, so the GTEx-style "outliers are enriched for rare variants" check is limited to low-frequency variants.
 
 ## Data
@@ -210,9 +211,29 @@ Full grid: `results/rank_selection.csv`.
 - **Calls are not stable across nearby ranks** (`13_rank_stability.py`): the call set at the best rank and at its grid neighbours overlap with a Jaccard index of 0.37–0.85 (CD4 TCM 0.75 / 0.82, B intermediate 0.43 / 0.51). 63 % of the 2,634 calls are also made at both neighbouring ranks. These stable calls are the strong ones (median p 8e-8 vs 4e-6), so the instability sits at the call threshold, not in the ranking. A call that holds at neighbouring ranks is more trustworthy than one that depends on the exact rank. Full table: `results/rank_stability.csv`.
 - **Adopted** for the cell-type tests (`paths.svd_ranks`; bulk keeps Gavish–Donoho): all results in this README are at these ranks unless marked. The real-data cell-type calls go from 2,643 to 2,634, but the two call sets share only 58 % (Jaccard). The cost is more calls driven by common eQTLs (genotype section).
 
+## Genotype-aware expectation (31 Oct 2026)
+
+`14_eqtl_leads.py` gives every tested (cell type, gene) up to 3 lead eQTL variants from the OneK1K credible sets: the cell type's own by p-value, then those of the other cell types (a rare cell type's own eQTL map has little power: MAIT has 30 tested genes with an own credible set, 265 with any). 18,791 of 48,617 tested pairs get covariates, from 8,958 lead variants (hard calls, all in the VCF). `nb_expression(cis=…)` regresses each such gene's centred log expression on the donors' genotypes (additive, least squares), fits the SVD to the residual and adds the genotype effect back to the expectation, so a carrier is compared with its genotype group. Evaluated with 02 / 04 `--eqtl` and 05 / 06 `--suffix _eqtl`:
+
+| | without genotypes | with genotypes |
+|---|---|---|
+| benchmark 1 recall, cell-type tests | 0.364 | 0.375 |
+| clean-data calls per donor, 17 cell-type tests / bulk | 2.86 / 1.27 | 2.88 / 1.47 |
+| real calls, cell-type tests / bulk | 2,634 / 1,244 | 2,666 / 1,438 |
+| calls: minor alleles at MAF 1–5 % (05) | 1.82 (1.44–2.22) | 1.18 (0.97–1.42) |
+| calls: homozygous minor at MAF 1–5 % | 8.4 (2.3–16.0) | 1.6 (0.3–3.7) |
+| calls, under-expression: homozygous minor at 1–5 % | 24 (3.5–56) | 3.9 (0.1–10.9) |
+| calls in eQTL genes: homozygous minor at 1–5 % (06) | 14 (4.0–29.7) | 2.2 (0.2–5.9) |
+| bulk outliers (p < 1e-3): minor alleles / homozygous at 1–5 % | 1.34 / 4.4 | 1.17 / 2.5 |
+
+- **It removes most of the common-eQTL signal at no cost in recall.** The enrichment of calls for low-frequency variants is no longer significant, and benchmark 1 gains a point. Lost calls are mostly in genes with covariates (73 %): GAS5 105, RPS18 52, PLP2 32, HLA-DQA1 18, HLA-DQB1 14 (HLA-DQA1 22 → 5 calls). Bulk calls more on clean data (1.27 → 1.47 per donor).
+- **It makes calls of its own where genotype and expression disagree.** RPS26 (5,400 / 3,000 / 470 CPM for 0 / 1 / 2 ALT alleles at its lead) goes from 1 call to 54: over-expression in 15 donors imputed homozygous ALT (dosage 1.93–1.99 in 7 of the 9 checked) whose expression is at the heterozygous or reference level (2,200–5,200 CPM). These donors fit their genotypes elsewhere (below), so the disagreement is local: the lead tags the causal haplotype imperfectly, or the donor carries something that undoes the eQTL. Imputed genotypes cannot tell which. New calls are 79 % in genes with covariates (RPS26 54, RPS18 48, SNHG5 19).
+- **No donor is clearly a sample swap** (`15_genotype_mismatch.py`): per donor, the mean squared standardised residual of expression given genotype over the 200 strongest eQTL genes (median 0.93; a wrong genotype should give ~1.7–3). The highest scores are specific to one cell type (88_88 8.6, 49_49 8.0, 264_265 6.0, all in CD4 Naive; ≤ 1.9 in CD4 TCM and NK), not a swap. Only 814_815 is consistently high (2.4–2.9 in all three cell types): a candidate. Full table: `results/genotype_mismatch.csv`.
+- **Not adopted yet.** It trades common-eQTL false calls for genotype-discordant ones. Options: adopt it and report calls only the genotype-aware test makes (genotype-discordant) separately, or require a call in both tests.
+
 ## Next steps
 
-1. **Genotype-aware expectation:** the lower ranks call more carriers of common eQTLs (HLA-DQA1 / -DQB1, homozygous 1–5 % 14×). Put known lead-eQTL dosages into the expectation as covariates and count the calls it removes; then require calls to hold at neighbouring ranks (63 % do). Keep the single-cell filter and flag donors with > 10 % foreign cells in QC (7 donors); ambient RNA (≤ 7 %) needs no correction.
+1. **Decide on the genotype-aware expectation** (above): adopt it with genotype-discordant calls reported separately, or require calls in both tests; for strongly non-additive eQTLs (RPS26) a genotype-group encoding instead of additive dosages. Then require calls to hold at neighbouring ranks (63 % do). Keep the single-cell filter and flag donors with > 10 % foreign cells in QC (7 donors); ambient RNA (≤ 7 %) needs no correction.
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
 4. **Rare variants:** the open genotypes start at MAF 1 % and the enrichment is mostly known eQTLs; ask about TenK10K WGS access for the GTEx-style rare-variant check.
@@ -247,6 +268,9 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `11_top_cell_matrix.py` | largest single-cell count per donor × cell-type group and gene, streamed, ~4 min | `data/pseudobulk/top_cell.npz` |
 | `12_rank_selection.py` | SVD rank per test by AUPRC of a separate set of injected outliers, q grid 2–200, ~40 min | `results/rank_selection.csv`, `results/logs/12_rank_selection.log` |
 | `13_rank_stability.py` | real-data calls at the selected rank vs its grid neighbours and Gavish–Donoho, ~12 min | `results/rank_stability.csv`, `results/logs/13_rank_stability.log` |
+| `14_eqtl_leads.py` | up to 3 lead-eQTL variants per tested (cell type, gene) and their genotypes, ~1 min | `data/genotypes/eqtl_leads.parquet`, `eqtl_dosages.npz` |
+| `15_genotype_mismatch.py` | per-donor agreement of expression with genotypes over the 200 strongest eQTL genes, 3 cell types | `results/genotype_mismatch.csv`, `results/logs/15_genotype_mismatch.log` |
+| 02 / 04 `--eqtl`, 05 / 06 `--suffix _eqtl` | the tests with lead-eQTL genotypes in the expectation, and the genotype analyses of their calls (comparison, not adopted yet) | `*_eqtl` files |
 | 02 / 04 / 07 `--gd` | the same tests at Gavish–Donoho ranks everywhere (comparison) | `*_gd` files next to the default ones |
 | 02 / 04 / 07 `--trim --gd` | the same tests on counts minus their top cell, at Gavish–Donoho ranks (comparison only, not adopted) | `*_trim_gd` files, `results/logs/*_trim_gd.log` |
 

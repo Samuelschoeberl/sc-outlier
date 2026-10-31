@@ -1,0 +1,27 @@
+18,791 of 48,617 tested (cell type, gene) pairs have a credible set; 8,958 lead variants
+  0 / 8,958 variants, 0 s
+  2,000 / 8,958 variants, 3 s
+  4,000 / 8,958 variants, 6 s
+  6,000 / 8,958 variants, 9 s
+  8,000 / 8,958 variants, 13 s
+8,958 of 8,958 lead variants in the VCF
+                genes  own_cell_type  leads_mean
+cell_type                                       
+B intermediate    456            107        2.27
+B memory          525            120        2.23
+B naive           799            233        2.18
+CD14 Mono         906            150        2.14
+CD16 Mono         717            128        2.16
+CD4 CTL           373             37        2.27
+CD4 Naive        2205           1323        2.09
+CD4 TCM          2451           1856        2.09
+CD4 TEM           560            112        2.25
+CD8 Naive         864            187        2.19
+CD8 TCM           352             57        2.27
+CD8 TEM          1819            785        2.11
+MAIT              265             30        2.29
+NK               1877           1015        2.10
+NK_CD56bright     193             31        2.34
+Treg              366             72        2.27
+bulk             3694              0        2.02
+gdT               369             47        2.30

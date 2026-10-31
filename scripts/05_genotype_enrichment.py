@@ -14,7 +14,8 @@ per gene, donor and direction, its smallest p) or bulk. Dropped: IG / TR genes (
 (cell type, donor) pairs with > --max-per-donor outliers at p < 1e-3 (clones, global outliers).
 
 Writes results/genotype_enrichment.csv.
-Usage: python scripts/05_genotype_enrichment.py [--min-r2 0.6] [--max-per-donor 50]
+--suffix runs on the calls of 04 with that suffix (e.g. _eqtl) and writes results/genotype_enrichment<suffix>.csv.
+Usage: python scripts/05_genotype_enrichment.py [--min-r2 0.6] [--max-per-donor 50] [--suffix _eqtl]
 """
 import argparse
 import time
@@ -32,6 +33,7 @@ p.add_argument("--max-per-donor", type=int, default=50)
 p.add_argument("--flank", type=int, default=10_000)
 p.add_argument("--boot", type=int, default=1000)
 p.add_argument("--seed", type=int, default=0)
+p.add_argument("--suffix", default="")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
 BINS = [0.01, 0.05, 0.10, 0.25, 0.5]
@@ -39,8 +41,8 @@ BIN_NAMES = ["1-5%", "5-10%", "10-25%", "25-50%"]
 CACHE = DATA / "genotypes" / f"windows_r2{args.min_r2}_flank{args.flank}.npz"
 IG_TR = r"^(IG[HKL][VJCD]|TR[ABDG][VJC])"
 
-out = pd.read_parquet(DATA / "outliers/outliers.parquet")
-tested = pd.read_parquet(DATA / "outliers/tested.parquet")
+out = pd.read_parquet(DATA / f"outliers/outliers{args.suffix}.parquet")
+tested = pd.read_parquet(DATA / f"outliers/tested{args.suffix}.parquet")
 donors = np.array(sorted(pd.read_parquet(DATA / "pseudobulk/donors.parquet").donor))
 d_ix = {d: j for j, d in enumerate(donors)}
 genes = pd.read_parquet(DATA / "pseudobulk/genes.parquet")
@@ -107,7 +109,7 @@ print(f"{has.sum():,} of {len(gene_ix):,} outlier genes with an autosomal window
       + ", ".join(f"{n} {int(np.median(n_var[has, b]))}" for b, n in enumerate(BIN_NAMES)))
 
 # --- outlier sets ----------------------------------------------------------------------------------
-tested_donors = {t: np.array([d_ix[d] for d in pq.read_schema(RESULTS / "bench" / f"clean_{t.replace(' ', '_')}.parquet").names
+tested_donors = {t: np.array([d_ix[d] for d in pq.read_schema(RESULTS / f"bench{args.suffix}" / f"clean_{t.replace(' ', '_')}.parquet").names
                               if d in d_ix]) for t in tested.cell_type.unique()}
 noisy = out.groupby(["cell_type", "donor"]).size()
 noisy = set(noisy[noisy > args.max_per_donor].index)
@@ -157,7 +159,7 @@ for tier, mask in tiers.items():
                     res.append(dict(tier=tier, scope=scope, direction=direction, n=len(od), stat=stat, maf=name,
                                     ratio=r[b], lo=lo[b], hi=hi[b]))
 res = pd.DataFrame(res)
-res.to_csv(RESULTS / "genotype_enrichment.csv", index=False)
+res.to_csv(RESULTS / f"genotype_enrichment{args.suffix}.csv", index=False)
 fmt = res.assign(v=res.ratio.map("{:.2f}".format) + " (" + res.lo.map("{:.2f}".format) + "-" + res.hi.map("{:.2f}".format) + ")")
 for stat in fmt.stat.unique():
     print(f"\nobserved / expected, {stat}:")
