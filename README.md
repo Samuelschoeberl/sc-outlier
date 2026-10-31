@@ -184,9 +184,31 @@ Two ways to stop single cells from making calls, compared on the real calls and 
 
 **Calls depend on the SVD rank.** The Gavish–Donoho rank moves with small changes to the matrix (trimming: CD4 TCM 68 → 86, CD14 Mono 47 → 32), and re-running the untrimmed test at the other rank alone swaps 9 % (CD4 TCM), 13 % (CD14 Mono) and 22 % (B intermediate) of the calls. Borderline calls are not stable; OUTRIDER picks the rank by how well injected outliers are recovered instead.
 
+## SVD rank (31 Oct 2026)
+
+`12_rank_selection.py` picks each test's rank as OUTRIDER's `findEncodingDim` does: a separate set of injected outliers (seed 1, 0.1 % of entries, |z| ~ lognormal(log 3, log 1.6), random sign), the NB test at q ∈ {2, 5, …, 200}, and the area under the precision-recall curve (AUPRC) of the injected entries. Benchmark 1 (seed 0) is the held-out check (`02 --ranks`), but it uses the same injection model, so it is not fully independent.
+
+| test | Gavish–Donoho q | AUPRC | best q | AUPRC | benchmark 1 recall, GD → best q |
+|---|---|---|---|---|---|
+| CD4 TCM | 65 | 0.489 | 30 | 0.507 | 0.31 → 0.31 |
+| CD4 Naive | 80 | 0.526 | 20 | 0.557 | 0.40 → 0.42 |
+| CD8 TEM | 66 | 0.532 | 20 | 0.556 | 0.34 → 0.36 |
+| B intermediate | 56 | 0.394 | 20 | 0.426 | 0.34 → 0.39 |
+| CD14 Mono | 44 | 0.531 | 20 | 0.545 | 0.44 → 0.45 |
+| CD8 TCM | 44 | 0.398 | 10 | 0.442 | 0.26 → 0.32 |
+| MAIT | 39 | 0.414 | 10 | 0.468 | 0.31 → 0.34 |
+| NK_CD56bright | 31 | 0.342 | 10 | 0.382 | 0.28 → 0.31 |
+| bulk | 88 | 0.285 | 60 | 0.290 | 0.038 → 0.039 |
+
+Full grid: `results/rank_selection.csv`.
+
+- **Gavish–Donoho overshoots in every test.** The best rank is 20–30 in the large cell types and 10 in the rare ones (≤ 16 cells per donor), against Gavish–Donoho's 31–80. The AUPRC curve is flat between 10 and 30 and falls beyond (CD4 CTL: 0.48 at 10, 0.39 at 80).
+- **Held out, the chosen ranks gain 2 points of recall** (benchmark 1: 0.342 → 0.364), mostly in up-regulation in the rare cell types (CD8 TCM 0.44 → 0.55, MAIT 0.54 → 0.62, gdT 0.59 → 0.66), at the same number of clean-data calls (2.86 per donor over the 17 cell-type tests). For bulk the lower rank gains nothing and calls more (1.27 → 1.70 per donor): bulk keeps Gavish–Donoho.
+- **Calls are not stable across nearby ranks** (`13_rank_stability.py`): the call set at the best rank and at its grid neighbours overlap with a Jaccard index of 0.37–0.85 (CD4 TCM 0.75 / 0.82, B intermediate 0.43 / 0.51). 63 % of the 2,634 calls are also made at both neighbouring ranks. These stable calls are the strong ones (median p 8e-8 vs 4e-6), so the instability sits at the call threshold, not in the ranking. A call that holds at neighbouring ranks is more trustworthy than one that depends on the exact rank. Full table: `results/rank_stability.csv`.
+
 ## Next steps
 
-1. **SVD rank:** choose q by recovery of injected outliers (as OUTRIDER does) instead of Gavish–Donoho, and report how stable the calls are across nearby q. The single-cell filter (above) stays; flag donors with > 10 % foreign cells in QC (7 donors). Ambient RNA (≤ 7 %) does not drive calls, so no ambient correction.
+1. **Adopt the selected ranks** for the cell-type tests (bulk keeps Gavish–Donoho), re-run 02 and 04–07, 10 with them, and consider requiring calls to hold at neighbouring ranks. The single-cell filter (above) stays; flag donors with > 10 % foreign cells in QC (7 donors). Ambient RNA (≤ 7 %) does not drive calls, so no ambient correction.
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
 4. **Genotypes:** the enrichment is mostly known eQTLs (above). Next: genotype-aware expectation in the NB test (known lead-eQTL dosages as covariates) and how many calls it removes; ask about TenK10K WGS access for rare variants.
@@ -219,6 +241,9 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `09_ambient.py` | male-like female cells (doublets, misassigned cells), foreign-cell share per donor vs calls, ambient fraction per pool and cell type | `results/ambient_donors.csv`, `ambient_cell_types.csv`, `results/logs/09_ambient.log` |
 | `10_top_cell.py` | share of each cell-type call in its top cell, the call without it, and the single-cell filter (`single_cell`); streams the h5ad, ~4 min | `results/top_cell_calls.csv`, `results/logs/10_top_cell.log` |
 | `11_top_cell_matrix.py` | largest single-cell count per donor × cell-type group and gene, streamed, ~4 min | `data/pseudobulk/top_cell.npz` |
+| `12_rank_selection.py` | SVD rank per test by AUPRC of a separate set of injected outliers, q grid 2–200, ~40 min | `results/rank_selection.csv`, `results/logs/12_rank_selection.log` |
+| `13_rank_stability.py` | real-data calls at the selected rank vs its grid neighbours and Gavish–Donoho, ~12 min | `results/rank_stability.csv`, `results/logs/13_rank_stability.log` |
+| 02 `--ranks` | benchmark 1 at the ranks from 12 | `*_ranks` files, `results/logs/02_bulk_vs_celltype_ranks.log` |
 | 02 / 04 / 07 `--trim` | the same tests on counts minus their top cell (comparison only, not adopted) | `*_trim` files next to the untrimmed ones, `results/logs/*_trim.log` |
 
 Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation (at least 0.1 × size factor) and leave-one-out dispersion, BY calls per donor; pooled BY across cell-type tests per donor.

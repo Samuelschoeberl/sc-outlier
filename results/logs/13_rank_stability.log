@@ -1,0 +1,38 @@
+CD4 TCM: q 30, 312 calls, Jaccard 20: 0.75, 45: 0.81, GD 68: 0.73; stable 81%
+CD4 Naive: q 20, 246 calls, Jaccard 10: 0.56, 30: 0.83, GD 84: 0.70; stable 73%
+CD8 TEM: q 20, 269 calls, Jaccard 10: 0.51, 30: 0.69, GD 70: 0.54; stable 55%
+NK: q 30, 185 calls, Jaccard 20: 0.68, 45: 0.78, GD 71: 0.71; stable 80%
+B naive: q 20, 381 calls, Jaccard 10: 0.47, 30: 0.69, GD 52: 0.58; stable 61%
+CD4 TEM: q 45, 67 calls, Jaccard 30: 0.71, 60: 0.78, GD 51: 0.84; stable 81%
+Treg: q 30, 48 calls, Jaccard 20: 0.69, 45: 0.77, GD 43: 0.79; stable 75%
+B memory: q 30, 294 calls, Jaccard 20: 0.64, 45: 0.62, GD 57: 0.56; stable 60%
+B intermediate: q 20, 345 calls, Jaccard 10: 0.43, 30: 0.51, GD 58: 0.38; stable 43%
+CD8 Naive: q 20, 95 calls, Jaccard 10: 0.68, 30: 0.85, GD 46: 0.79; stable 83%
+CD8 TCM: q 10, 68 calls, Jaccard 5: 0.60, 20: 0.49, GD 46: 0.44; stable 57%
+gdT: q 10, 55 calls, Jaccard 5: 0.37, 20: 0.55, GD 45: 0.44; stable 47%
+CD14 Mono: q 20, 88 calls, Jaccard 10: 0.47, 30: 0.66, GD 47: 0.64; stable 55%
+CD4 CTL: q 10, 39 calls, Jaccard 5: 0.45, 20: 0.49, GD 47: 0.37; stable 54%
+CD16 Mono: q 20, 57 calls, Jaccard 10: 0.41, 30: 0.66, GD 46: 0.55; stable 49%
+NK_CD56bright: q 10, 25 calls, Jaccard 5: 0.48, 20: 0.47, GD 30: 0.42; stable 56%
+MAIT: q 10, 60 calls, Jaccard 5: 0.49, 20: 0.45, GD 39: 0.32; stable 47%
+
+          test  q_best  calls  q_lower  jaccard_lower  q_higher  jaccard_higher  q_gd  calls_gd  jaccard_gd  stable  median_p_stable  median_p_unstable
+       CD4 TCM      30    312       20          0.748        45           0.815    68       291       0.733   0.808              0.0                0.0
+     CD4 Naive      20    246       10          0.558        30           0.831    84       243       0.704   0.732              0.0                0.0
+       CD8 TEM      20    269       10          0.515        30           0.692    70       241       0.541   0.546              0.0                0.0
+            NK      30    185       20          0.682        45           0.782    71       199       0.707   0.800              0.0                0.0
+       B naive      20    381       10          0.466        30           0.691    52       376       0.584   0.609              0.0                0.0
+       CD4 TEM      45     67       30          0.706        60           0.779    51        73       0.842   0.806              0.0                0.0
+          Treg      30     48       20          0.690        45           0.774    43        45       0.788   0.750              0.0                0.0
+      B memory      30    294       20          0.642        45           0.622    57       288       0.565   0.595              0.0                0.0
+B intermediate      20    345       10          0.429        30           0.507    58       427       0.384   0.435              0.0                0.0
+     CD8 Naive      20     95       10          0.675        30           0.851    46       102       0.791   0.832              0.0                0.0
+       CD8 TCM      10     68        5          0.600        20           0.489    46        75       0.444   0.574              0.0                0.0
+           gdT      10     55        5          0.373        20           0.547    45        49       0.444   0.473              0.0                0.0
+     CD14 Mono      20     88       10          0.475        30           0.656    47        69       0.635   0.545              0.0                0.0
+       CD4 CTL      10     39        5          0.453        20           0.491    47        39       0.368   0.538              0.0                0.0
+     CD16 Mono      20     57       10          0.412        30           0.656    46        45       0.545   0.491              0.0                0.0
+ NK_CD56bright      10     25        5          0.485        20           0.474    30        26       0.417   0.560              0.0                0.0
+          MAIT      10     60        5          0.489        20           0.453    39        55       0.322   0.467              0.0                0.0
+
+all cell types: 2,634 calls at q_best, 63% also called at both neighbouring ranks

@@ -15,11 +15,12 @@ per cell type and on bulk; calls are BY per donor < 5 %:
   injected  recall of the injected cells in their cell type's test and in the bulk test
 
 With --trim the cell-type tests use the leave-top-cell-out pseudobulk (methods.trim_top_cell, top cells from
-scripts/11_top_cell_matrix.py; same genes as without), bulk is unchanged, and outputs get _trim.
+scripts/11_top_cell_matrix.py; same genes as without), bulk is unchanged, and outputs get _trim. With --ranks
+each test uses the SVD rank chosen in scripts/12_rank_selection.py instead of Gavish-Donoho; outputs get _ranks.
 
 Writes results/bench/<mode>_<cell type>.parquet (p-values), results/bench/truth.parquet,
 results/bulk_vs_celltype.csv (recall per cell type), results/clean_calls.csv.
-Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400] [--trim]
+Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400] [--trim] [--ranks]
 """
 import argparse
 import time
@@ -37,9 +38,10 @@ p.add_argument("--per-type", type=int, default=400)
 p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 p.add_argument("--trim", action="store_true")
+p.add_argument("--ranks", action="store_true")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-SUF = "_trim" if args.trim else ""
+SUF = "_trim" * args.trim + "_ranks" * args.ranks
 OUT = RESULTS / f"bench{SUF}"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -104,9 +106,12 @@ truth.to_parquet(OUT / "truth.parquet")
 
 
 # --- tests ---------------------------------------------------------------------------------------
+Q = pd.read_csv(RESULTS / "rank_selection.csv").query("best").set_index("test").q.to_dict() if args.ranks else {}
+
+
 def run(name, X, gene_ix, donor_ids, mode):
     t0 = time.time()
-    P, q = nb_expression(X)
+    P, q = nb_expression(X, q=Q.get(name, "auto"))
     pd.DataFrame(P, index=gene_ix, columns=donor_ids).to_parquet(OUT / f"{mode}_{name.replace(' ', '_')}.parquet")
     calls = calls_by(P)
     print(f"{mode} {name}: q = {q}, {time.time() - t0:.0f} s, median calls / donor {np.median(calls.sum(axis=0)):.0f}",
