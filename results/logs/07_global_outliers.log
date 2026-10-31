@@ -1,22 +1,22 @@
 3,600 injections; cell-type tests changed per injection (median): one 1, lineage 3, all 12
-CD4 TCM: q = 67, 27 s
-CD4 Naive: q = 83, 26 s
-CD8 TEM: q = 68, 21 s
-NK: q = 70, 20 s
+CD4 TCM: q = 67, 29 s
+CD4 Naive: q = 83, 25 s
+CD8 TEM: q = 68, 20 s
+NK: q = 70, 22 s
 B naive: q = 50, 8 s
 CD4 TEM: q = 49, 5 s
 Treg: q = 39, 3 s
-B memory: q = 55, 5 s
-B intermediate: q = 56, 4 s
-CD8 Naive: q = 45, 8 s
+B memory: q = 55, 6 s
+B intermediate: q = 56, 6 s
+CD8 Naive: q = 45, 9 s
 CD8 TCM: q = 42, 2 s
-gdT: q = 43, 2 s
+gdT: q = 43, 3 s
 CD14 Mono: q = 46, 8 s
 CD4 CTL: q = 43, 2 s
 CD16 Mono: q = 45, 5 s
 NK_CD56bright: q = 29, 1 s
 MAIT: q = 36, 1 s
-bulk: q = 90, 42 s
+bulk: q = 90, 43 s
 
 Recall by scope and fold change
                   called_seed  called_any  called_pooled  called_bulk  bulk_fc_median    n
@@ -25,11 +25,11 @@ one     0.200000        0.238       0.243          0.203        0.010           
 lineage 0.200000        0.242       0.644          0.629        0.464           0.539  194
 all     0.200000        0.251       0.834          0.814        0.945           0.200  199
 one     0.333333        0.124       0.124          0.109        0.000           0.983  193
-lineage 0.333333        0.168       0.485          0.465        0.381           0.625  202
-all     0.333333        0.168       0.730          0.703        0.903           0.333  185
+lineage 0.333333        0.168       0.485          0.465        0.376           0.625  202
+all     0.333333        0.168       0.724          0.703        0.903           0.333  185
 one     0.500000        0.107       0.107          0.093        0.004           0.987  225
 lineage 0.500000        0.051       0.305          0.274        0.193           0.724  197
-all     0.500000        0.069       0.506          0.488        0.769           0.499  160
+all     0.500000        0.069       0.506          0.481        0.769           0.499  160
 one     2.000000        0.272       0.272          0.234        0.005           1.022  184
 lineage 2.000000        0.312       0.630          0.598        0.413           1.549  189
 all     2.000000        0.244       0.813          0.796        0.862           1.998  225
@@ -75,5 +75,5 @@ one     (0.0, 0.01]         0.454       0.454          0.426        0.007
 
 Calibration on clean data (17 cell-type tests per donor)
                    rule  calls_mean  calls_median  donors_with_call
-0  separate BY per test        3.11           1.0              0.60
-1   pooled BY per donor        1.78           0.0              0.41
+0  separate BY per test        2.69           1.0              0.53
+1   pooled BY per donor        1.56           0.0              0.35

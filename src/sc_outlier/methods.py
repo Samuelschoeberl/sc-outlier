@@ -28,13 +28,15 @@ def nb_logpmf(k, theta, mu):
             + theta * np.log(theta / (theta + mu)) + k * np.log(mu / (theta + mu)))
 
 
-def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=False):
+def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=False, floor=0.1):
     """OUTRIDER-like test: k ~ NB(mean = size factor * expected, size theta) per gene.
 
     Expected level: log normalised counts denoised by a rank-q SVD (Gavish-Donoho rank, at most n_donors / 3;
-    q = 0 -> the gene's mean). theta: ML over a grid, leave-one-out (the tested donor's own term is removed
-    from the likelihood). Returns (two-sided p-values, q used), plus with direction=True the sign of the
-    count's deviation from its expectation (-1 under, +1 over).
+    q = 0 -> the gene's mean), at least floor * size factor counts: with the +1 pseudocount the log-scale fit
+    does not resolve expectations below about one count, and a near-zero expectation turns 2-4 ambient UMIs
+    into p < 1e-6 (Y genes in women; floors 0.1-1 give the same calls). theta: ML over a grid, leave-one-out
+    (the tested donor's own term is removed from the likelihood). Returns (two-sided p-values, q used), plus
+    with direction=True the sign of the count's deviation from its expectation (-1 under, +1 over).
     """
     sf = size_factors(X)
     L = np.log((X + 1) / sf)
@@ -44,7 +46,7 @@ def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=Fals
     if q == "auto":
         q = min(gavish_donoho_rank(s, C.shape), X.shape[1] // 3)
     mu = sf * np.exp(row + (U[:, :q] * s[:q]) @ Vt[:q]) if q > 0 else sf * np.exp(row)
-    mu = np.maximum(mu - sf, 1e-3)  # undo the +1 pseudocount on the count scale
+    mu = np.maximum(mu - sf, floor * sf)  # undo the +1 pseudocount on the count scale
     best_ll = np.full(X.shape, -np.inf)
     theta = np.empty(X.shape)
     for t in theta_grid:

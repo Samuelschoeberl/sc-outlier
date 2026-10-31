@@ -85,15 +85,23 @@ def load_windows(gene_ix):
 
 
 gene_ix = np.sort(out.gene.unique())
-if CACHE.exists():
-    z = np.load(CACHE)
-    assert np.array_equal(z["gene_ix"], gene_ix), "outlier genes changed; delete the cache"
-    counts, hom, n_var, has = z["counts"], z["hom"], z["n_var"], z["has"]
+KEYS = ["counts", "hom", "n_var", "has"]
+if CACHE.exists():  # the cache keeps every gene read so far; read only the outlier genes it lacks
+    z = dict(np.load(CACHE))
+    new = np.setdiff1d(gene_ix, z["gene_ix"])
+    if len(new):
+        print(f"reading {len(new):,} gene windows not in the cache", flush=True)
+        both = np.concatenate([z["gene_ix"], new])
+        order = np.argsort(both)
+        z = dict(gene_ix=both[order], **{k: np.concatenate([z[k], a])[order] for k, a in zip(KEYS, load_windows(new))})
+        np.savez_compressed(CACHE, **z)
 else:
-    counts, hom, n_var, has = load_windows(gene_ix)
-    np.savez_compressed(CACHE, gene_ix=gene_ix, counts=counts, hom=hom, n_var=n_var, has=has)
+    z = dict(gene_ix=gene_ix, **dict(zip(KEYS, load_windows(gene_ix))))
+    np.savez_compressed(CACHE, **z)
+rows = np.searchsorted(z["gene_ix"], gene_ix)  # back to the outlier genes (the shuffle control draws from them)
+counts, hom, n_var, has = (z[k][rows] for k in KEYS)
 g_row = {g: k for k, g in enumerate(gene_ix)}
-# chrX is in the VCF, but male hemizygous genotypes read as homozygous and X / Y outliers track sex (XIST, loss of Y)
+# chrX is in the VCF, but male hemizygous genotypes read as homozygous and X / Y outliers track sex (XIST, Y genes)
 has &= meta.chromosome.reindex(genes.gene_id.to_numpy()[gene_ix]).isin([str(c) for c in range(1, 23)]).to_numpy()
 print(f"{has.sum():,} of {len(gene_ix):,} outlier genes with an autosomal window; median variants per window "
       + ", ".join(f"{n} {int(np.median(n_var[has, b]))}" for b, n in enumerate(BIN_NAMES)))
