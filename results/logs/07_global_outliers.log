@@ -1,0 +1,79 @@
+3,600 injections; cell-type tests changed per injection (median): one 1, lineage 3, all 12
+CD4 TCM: q = 67, 27 s
+CD4 Naive: q = 83, 26 s
+CD8 TEM: q = 68, 21 s
+NK: q = 70, 20 s
+B naive: q = 50, 8 s
+CD4 TEM: q = 49, 5 s
+Treg: q = 39, 3 s
+B memory: q = 55, 5 s
+B intermediate: q = 56, 4 s
+CD8 Naive: q = 45, 8 s
+CD8 TCM: q = 42, 2 s
+gdT: q = 43, 2 s
+CD14 Mono: q = 46, 8 s
+CD4 CTL: q = 43, 2 s
+CD16 Mono: q = 45, 5 s
+NK_CD56bright: q = 29, 1 s
+MAIT: q = 36, 1 s
+bulk: q = 90, 42 s
+
+Recall by scope and fold change
+                  called_seed  called_any  called_pooled  called_bulk  bulk_fc_median    n
+scope   fc                                                                                
+one     0.200000        0.238       0.243          0.203        0.010           0.984  202
+lineage 0.200000        0.242       0.644          0.629        0.464           0.539  194
+all     0.200000        0.251       0.834          0.814        0.945           0.200  199
+one     0.333333        0.124       0.124          0.109        0.000           0.983  193
+lineage 0.333333        0.168       0.485          0.465        0.381           0.625  202
+all     0.333333        0.168       0.730          0.703        0.903           0.333  185
+one     0.500000        0.107       0.107          0.093        0.004           0.987  225
+lineage 0.500000        0.051       0.305          0.274        0.193           0.724  197
+all     0.500000        0.069       0.506          0.488        0.769           0.499  160
+one     2.000000        0.272       0.272          0.234        0.005           1.022  184
+lineage 2.000000        0.312       0.630          0.598        0.413           1.549  189
+all     2.000000        0.244       0.813          0.796        0.862           1.998  225
+one     3.000000        0.606       0.606          0.576        0.051           1.053  198
+lineage 3.000000        0.532       0.881          0.862        0.610           2.150  218
+all     3.000000        0.570       0.933          0.933        0.982           2.996  223
+one     5.000000        0.818       0.818          0.803        0.162           1.098  198
+lineage 5.000000        0.815       0.975          0.960        0.750           3.002  200
+all     5.000000        0.798       0.986          0.986        0.990           4.993  208
+
+Up-regulations, recall by lineage of the seed
+                 called_seed  called_any  called_pooled  called_bulk  scope_share
+scope   lineage                                                                  
+one     T              0.597       0.597          0.567        0.091        0.075
+        B              0.519       0.519          0.509        0.038        0.031
+        myeloid        0.533       0.533          0.493        0.067        0.033
+        NK             0.580       0.580          0.551        0.058        0.047
+lineage myeloid        0.608       0.734          0.696        0.278        0.085
+        T              0.542       0.914          0.902        0.870        0.710
+        B              0.474       0.672          0.629        0.190        0.108
+        NK             0.723       0.815          0.800        0.231        0.111
+all     myeloid        0.506       0.911          0.911        0.987        1.000
+        T              0.523       0.907          0.897        0.946        1.000
+        NK             0.545       0.831          0.831        0.896        1.000
+        B              0.562       0.964          0.964        0.938        1.000
+
+Up-regulations, recall by the scope's share of the donor's UMIs
+                      called_seed  called_any  called_pooled  called_bulk
+scope   scope_share                                                      
+all     (0.5, 1.0]          0.530       0.909          0.902        0.944
+lineage (0.0, 0.01]         0.333       0.333          0.333        0.000
+        (0.01, 0.03]        0.400       0.467          0.467        0.000
+        (0.03, 0.1]         0.492       0.651          0.595        0.111
+        (0.1, 0.2]          0.667       0.848          0.828        0.364
+        (0.2, 0.5]          0.733       0.833          0.800        0.567
+        (0.5, 1.0]          0.542       0.919          0.910        0.880
+one     (0.0, 0.01]         0.454       0.454          0.426        0.007
+        (0.01, 0.03]        0.558       0.558          0.515        0.010
+        (0.03, 0.1]         0.642       0.642          0.628        0.058
+        (0.1, 0.2]          0.625       0.625          0.604        0.292
+        (0.2, 0.5]          0.723       0.723          0.723        0.362
+        (0.5, 1.0]          1.000       1.000          1.000        1.000
+
+Calibration on clean data (17 cell-type tests per donor)
+                   rule  calls_mean  calls_median  donors_with_call
+0  separate BY per test        3.11           1.0              0.60
+1   pooled BY per donor        1.78           0.0              0.41

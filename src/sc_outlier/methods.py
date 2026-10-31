@@ -73,3 +73,25 @@ def calls_by(P, fdr=0.05):
     for j in range(P.shape[1]):
         out[:, j] = multipletests(P[:, j], method="fdr_by")[1] < fdr
     return out
+
+
+def calls_by_pooled(tests, fdr=0.05):
+    """BY per donor over all of a donor's tests at once: {name: (P gene x donor, donor ids)} -> {name: calls}.
+
+    The fair version of "called in any cell type": one multiple-testing family per donor across cell types, as
+    calls_by is one family per donor within one test.
+    """
+    cols = {}
+    for name, (P, donor_ids) in tests.items():
+        for j, d in enumerate(donor_ids):
+            cols.setdefault(d, []).append((name, j))
+    out = {name: np.zeros(P.shape, bool) for name, (P, _) in tests.items()}
+    for parts in cols.values():
+        p = np.concatenate([tests[name][0][:, j] for name, j in parts])
+        q = multipletests(p, method="fdr_by")[1] < fdr
+        k = 0
+        for name, j in parts:
+            n = tests[name][0].shape[0]
+            out[name][:, j] = q[k:k + n]
+            k += n
+    return out

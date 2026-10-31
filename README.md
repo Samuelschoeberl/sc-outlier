@@ -4,12 +4,14 @@ Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression
 
 **Question:** RNA-seq diagnostics call aberrant expression per person on bulk tissue (OUTRIDER, DROP). Blood is accessible, but a gene's aberrant expression may sit in one cell type that makes up a few percent of the sample. How much does bulk miss that a per-cell-type test finds, and how does that depend on the cell type's abundance and depth? I found no published method for per-person aberrant expression from single-cell data.
 
-## At a glance (30 Oct 2026)
+## At a glance (31 Oct 2026)
 
 - **Bulk misses almost all cell-type-specific outliers.** Of outliers injected into one cell type, an OUTRIDER-like test on that cell type's pseudobulk calls **34 %**, the same test on whole-PBMC pseudobulk **4 %**. Bulk adds nothing the cell-type tests miss (0.1 %).
+- **Global effects reverse it.** With the same fold change in every cell type (a cis-acting germline variant), bulk calls **94 %** of up- and **88 %** of down-regulations, the cell-type tests (pooled per donor) 90 % and 68 %. Effects confined to one lineage sit in between and follow the lineage's share of UMIs. The two are complementary: a diagnostic would run both.
 - **Down-regulation is invisible in bulk** (≤ 0.2 % recall in every cell type, 6–18 % in the cell type). A 4.8-fold up-regulation in one cell type is a 1.13-fold change in bulk.
 - **Bulk only works for abundant cell types:** recall of up-regulations 33 % when the cell type is > 20 % of the donor's UMIs, 0.1 % below 1 %.
 - **Real positive control, unplanned:** donors with the most calls in B-cell tests have 47–83 % B cells (median 9 %) and extreme **κ/λ light-chain restriction** (7 of 8 donors with > 40 % B cells): clonal B-cell expansions *(gen.: probably monoclonal B-cell lymphocytosis / CLL-like, common in this elderly cohort)*. The cell-type tests flag them.
+- **Y-gene calls in women are an artifact, not loss of Y:** ambient RNA from the pool's male donors plus a floor on the test's expected count. The same floor drives 3–25 % of real-data calls per cell type (not fixed yet).
 - **Open genotypes contain no rare variants:** OneK1K's imputed VCF starts at MAF 1 %, so the GTEx-style "outliers are enriched for rare variants" check is limited to low-frequency variants.
 
 ## Data
@@ -61,7 +63,7 @@ Up-regulations by the cell type's share of the donor's UMIs:
 | 10–20 % | 308 | 0.67 | 0.21 | 1.30 |
 | > 20 % | 300 | 0.73 | 0.33 | 1.56 |
 
-- The injections are cell-type-specific by construction, so bulk dilution is expected; the benchmark quantifies it. A variant acting in all cell types would be easier for bulk (not tested yet).
+- The injections are cell-type-specific by construction, so bulk dilution is expected; the benchmark quantifies it. A variant acting in all cell types is easier for bulk (benchmark 2).
 - **Down-regulation is hard for every test** at pseudobulk depth: a 5-fold drop is called in 19 % of cases in the cell type. In the rare cell types few genes pass the filter, so most of the transcriptome is not tested there.
 - **Calibration on clean data** (`results/clean_calls.csv`): 0.05–0.5 calls per donor per cell type (mean), 1.3 in bulk; 1.7–5.4× too many p < 1e-4, like lr-outlier's NB. The B-cell tests have the largest excess, driven by the clonal donors below.
 
@@ -79,6 +81,34 @@ Donors with the most clean-data calls in B-cell tests (B memory: 121 calls in on
 | population | median 0.09 | median 0.42 (1st–99th pct −1.26 to 2.74) |
 
 7 of the 8 donors with > 40 % B cells have |robust z| > 4 for κ / λ. These are real aberrant samples, not noise: an expanded clone uses one light chain. For rare-disease use they are both a positive control (the method finds a real per-person abnormality) and a confounder (one clone dominates a donor's B-cell pseudobulk and its call list). DROP's answer for bulk is to flag such samples.
+
+## Benchmark 2: lineage and global outliers (31 Oct 2026)
+
+`07_global_outliers.py`. Same cell types, gene filter and tests as benchmark 1. 3,600 injections: a seed (tested cell type, gene, donor) whose count is multiplied by f ∈ {0.2, 0.33, 0.5, 2, 3, 5} in the seed cell type only (*one*), in every cell type of its lineage (T, NK / ILC, B, myeloid; *lineage*), or in every cell type of the donor (*all*), tested or not; bulk changes by the sum. The fold change acts on the donor's own counts so that it is the same in every cell type (benchmark 1 used each cell type's z-scores). *Pooled*: called in any cell-type test, with one BY family per donor over all 17 tests (`methods.calls_by_pooled`). On clean data it gives 1.8 calls per donor (mean) against 3.1 for separate BY per test, and costs 0–4 points of recall.
+
+| scope | cell-type tests changed (median) | direction | seed cell type | any cell type, pooled | bulk |
+|---|---|---|---|---|---|
+| one | 1 | up | 0.57 | 0.55 | 0.07 |
+| | | down | 0.16 | 0.13 | 0.005 |
+| lineage | 3 | up | 0.56 | 0.81 | 0.60 |
+| | | down | 0.15 | 0.46 | 0.35 |
+| all | 12 | up | 0.53 | 0.90 | **0.94** |
+| | | down | 0.17 | 0.68 | **0.88** |
+
+By fold change, pooled / bulk:
+
+| f | 0.2 | 0.33 | 0.5 | 2 | 3 | 5 |
+|---|---|---|---|---|---|---|
+| one | 0.20 / 0.01 | 0.11 / 0.00 | 0.09 / 0.00 | 0.23 / 0.01 | 0.58 / 0.05 | 0.80 / 0.16 |
+| lineage | 0.63 / 0.46 | 0.47 / 0.38 | 0.27 / 0.19 | 0.60 / 0.41 | 0.86 / 0.61 | 0.96 / 0.75 |
+| all | 0.81 / 0.95 | 0.70 / 0.90 | 0.49 / 0.77 | 0.80 / 0.86 | 0.93 / 0.98 | 0.99 / 0.99 |
+
+- **Bulk wins for global down-regulation** (0.88 vs 0.68): summing all cell types gives more depth than any one of them, and the seed cell type alone calls 0.17. For up-regulation the two are close.
+- **Bulk follows the affected share of UMIs.** Up-regulations in the T lineage (71 % of a donor's UMIs) are called by bulk as often as by the cell-type tests (0.87 vs 0.90); in the B, NK or myeloid lineage (9–11 %) bulk calls 19–28 %, the cell-type tests 63–80 %.
+- **Complementary:** bulk calls 12 % of the global outliers the pooled cell-type tests miss; the cell-type tests call 30 % (one) and 19 % (lineage) that bulk misses.
+- **The gene filter limits the cell-type tests:** for global outliers in genes tested in ≤ 3 cell types, pooled recall is 0.06 (down) / 0.50 (up) against bulk's 0.27 / 0.69 (next step 2).
+
+Full table: `results/global_vs_celltype.csv`; calibration: `results/global_clean_calls.csv`.
 
 ## Genotype check
 
@@ -113,14 +143,14 @@ The enrichment rises as allele frequency falls, is strongest for under-expressio
 
 The 1–5 % and homozygous signals are carriers of known low-frequency eQTLs, not evidence for rare causal variants. What survives is small: ~1.1–1.2 in the 10–25 % bin in both analyses (secondary or unmapped eQTLs are the simplest explanation), and 1.23 (1.13–1.33) at 1–5 % for bulk outliers (p < 1e-3) in genes without a known cell-type eQTL. Matching on lead genotypes can over-correct (homozygous 1–5 % falls below 1). Two consequences: the GTEx-style rare-variant validation needs WGS (TenK10K, controlled access), and an outlier test should know the donor's eQTL genotypes, or homozygous carriers of strong eQTLs get called (a thesis angle). Full table: `results/eqtl_adjusted.csv`.
 
-**Second somatic signal: loss of Y.** The most recurrent calls are Y genes (DDX3Y 55 donors, RPS4Y1 52, USP9Y 52, EIF1AY 36, UTY 19), which looks like mosaic loss of chromosome Y in this elderly cohort's men (not checked against sex and direction yet). With the clonal B-cell donors, a second per-person abnormality the method finds that is not germline. X and Y genes are left out of the genotype test (male X genotypes read as homozygous).
+**Y genes in women: ambient RNA and a floor on the expectation, not loss of Y.** The most recurrent calls are Y genes (BY < 5 %: RPS4Y1 63 donors, DDX3Y 57, USP9Y 53, EIF1AY 36, UTY 20), and 242 of the 243 calls are over-expression in donors labelled female. The labels are right (XIST median 177 CPM in women, 15 in men; Y genes 897 CPM in men). Women carry ~43 CPM of Y transcripts, rising with their pool's share of men (Spearman 0.62): ambient RNA or doublets from the male donors of the same 10x lane. The calls come from the model on top of that. In CD8 TEM every Y-gene call is a woman with 2–4 UMIs whose expectation sits at the 1e-3 floor of `nb_expression` (SVD fit at or below the +1 pseudocount), giving p 1e-6 to 1e-13. The called women have *less* Y than the rest (26 vs 43 CPM; pools with few men), which the SVD fits as zero. The same floor carries 25 % of real-data calls in CD8 TEM, 22 % in CD14 Mono, 7 % in CD4 TCM and 3 % in B memory, also in genes where some donors have almost no expression (HLA-DQA1, TMEM176A / B: strong eQTLs). Not fixed yet: it inflates benchmark 1's clean-data calibration and may feed part of the homozygous-eQTL signal of 05–06 (X and Y genes are already left out there; male X genotypes read as homozygous). Ambient RNA per pool is a confounder of its own for per-donor calls.
 
 ## Next steps
 
-1. **Global vs cell-type-specific outliers:** inject the same fold change in all cell types that express the gene; where does bulk catch up?
+1. **Expectation floor:** replace the 1e-3 floor in `nb_expression` (e.g. keep the SVD fit on the count scale without subtracting the pseudocount below the gene's ambient level), re-run 02 and 04–07, and see how many calls and how much of the eQTL signal remain. Ambient RNA per pool: pool as a covariate, or SoupX / CellBender before pseudobulk.
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
-4. **Genotypes:** the enrichment is mostly known eQTLs (above). Next: genotype-aware expectation in the NB test (known lead-eQTL dosages as covariates) and how many calls it removes; check the loss-of-Y calls against sex; ask about TenK10K WGS access for rare variants.
+4. **Genotypes:** the enrichment is mostly known eQTLs (above). Next: genotype-aware expectation in the NB test (known lead-eQTL dosages as covariates) and how many calls it removes; ask about TenK10K WGS access for rare variants.
 5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
 
 ## Setup
@@ -145,5 +175,6 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `04_outlier_table.py` | real-data outliers (p < 1e-3) with direction per cell type and bulk, ~3 min | `data/outliers/outliers.parquet`, `tested.parquet` |
 | `05_genotype_enrichment.py` | minor alleles near outlier genes vs non-outlier donors, by MAF bin; first run reads 9,326 gene windows from the 12.7 GB VCF (~13 min, cached) | `results/genotype_enrichment.csv`, `results/logs/05_genotype_enrichment.log` |
 | `06_eqtl_adjusted.py` | the 05 statistic in genes without known OneK1K eQTLs, and matched on lead-eQTL genotypes; needs the eQTL Catalogue r7 credible sets QTD000606–629 in `data/raw/eqtl/`, ~5 min | `results/eqtl_adjusted.csv`, `results/logs/06_eqtl_adjusted.log` |
+| `07_global_outliers.py` | benchmark 2: one-cell-type, lineage and global injections (fold changes), cell-type tests pooled per donor vs bulk; needs `results/bench/` from 02, ~5 min | `results/global_vs_celltype.csv`, `global_clean_calls.csv`, `bench_global/`, `results/logs/07_global_outliers.log` |
 
-Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation and leave-one-out dispersion, BY calls per donor.
+Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation and leave-one-out dispersion, BY calls per donor; pooled BY across cell-type tests per donor.
