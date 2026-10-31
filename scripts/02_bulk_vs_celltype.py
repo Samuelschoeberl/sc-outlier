@@ -18,7 +18,9 @@ With --trim the cell-type tests use the leave-top-cell-out pseudobulk (methods.t
 scripts/11_top_cell_matrix.py; same genes as without), bulk is unchanged, and outputs get _trim. Cell-type
 tests use the SVD rank chosen in scripts/12_rank_selection.py (paths.svd_ranks; bulk: Gavish-Donoho); with --gd
 every test uses Gavish-Donoho and outputs get _gd. The expectation includes the donors' lead-eQTL genotypes
-(methods.nb_expression's cis, scripts/14_eqtl_leads.py); --no-eqtl leaves them out, outputs get _noeqtl.
+(methods.nb_expression's cis, scripts/14_eqtl_leads.py); --no-eqtl leaves them out, outputs get _noeqtl. In
+injected mode a cell-type call is also checked at the neighbouring SVD ranks (paths.neighbour_ranks): recall of
+calls that hold at both (rank-stable, as 04's rank_stable).
 
 Writes results/bench/<mode>_<cell type>.parquet (p-values), results/bench/truth.parquet,
 results/bulk_vs_celltype.csv (recall per cell type), results/clean_calls.csv.
@@ -33,7 +35,7 @@ from scipy import sparse
 
 from sc_outlier.genotypes import cis_covariates
 from sc_outlier.methods import calls_by, nb_expression, size_factors, trim_top_cell
-from sc_outlier.paths import RESULTS, pseudobulk_files, svd_ranks
+from sc_outlier.paths import RESULTS, neighbour_ranks, pseudobulk_files, svd_ranks
 
 p = argparse.ArgumentParser()
 p.add_argument("--seed", type=int, default=0)
@@ -115,12 +117,17 @@ Q = {} if args.gd else svd_ranks()
 
 def run(name, X, gene_ix, donor_ids, mode):
     t0 = time.time()
-    P, q = nb_expression(X, q=Q.get(name, "auto"), cis=cis_covariates(name, gene_ix, donor_ids) if not args.no_eqtl else None)
+    cis = cis_covariates(name, gene_ix, donor_ids) if not args.no_eqtl else None
+    P, q = nb_expression(X, q=Q.get(name, "auto"), cis=cis)
     pd.DataFrame(P, index=gene_ix, columns=donor_ids).to_parquet(OUT / f"{mode}_{name.replace(' ', '_')}.parquet")
     calls = calls_by(P)
+    stable = calls.copy()
+    if mode == "injected" and name in Q:
+        for qn in neighbour_ranks(Q[name]):
+            stable &= calls_by(nb_expression(X, q=qn, cis=cis)[0])
     print(f"{mode} {name}: q = {q}, {time.time() - t0:.0f} s, median calls / donor {np.median(calls.sum(axis=0)):.0f}",
           flush=True)
-    return P, calls
+    return P, calls, stable
 
 
 keep_b = gene_filter(B)
@@ -135,7 +142,7 @@ for mode in ["clean", "injected"]:
     Bm = B if mode == "clean" else Binj
     res["bulk"] = run("bulk", Bm[keep_b], np.flatnonzero(keep_b), np.array(donors), mode)
     if mode == "clean":
-        for t, (P, calls) in res.items():
+        for t, (P, calls, _) in res.items():
             per = calls.sum(axis=0)
             clean_rows.append(dict(test=t, donors=calls.shape[1], genes=calls.shape[0], calls_median=np.median(per),
                                    calls_mean=per.mean(), calls_max=per.max(),
@@ -145,10 +152,10 @@ for mode in ["clean", "injected"]:
     for r in truth.itertuples():
         m = mats[r.cell_type]
         i, j = np.searchsorted(m["genes"], r.gene), np.flatnonzero(m["donors"] == r.donor)[0]
-        P, calls = res[r.cell_type]
-        Pb, callsb = res["bulk"]
+        P, calls, stable = res[r.cell_type]
+        Pb, callsb, _ = res["bulk"]
         bi = b_row.get(r.gene)
-        rec.append(dict(p_type=P[i, j], called_type=calls[i, j],
+        rec.append(dict(p_type=P[i, j], called_type=calls[i, j], called_type_stable=stable[i, j],
                         p_bulk=np.nan if bi is None else Pb[bi, d_ix[r.donor]],
                         called_bulk=False if bi is None else callsb[bi, d_ix[r.donor]]))
 
@@ -157,7 +164,8 @@ truth.to_parquet(OUT / "truth.parquet")
 pd.DataFrame(clean_rows).to_csv(RESULTS / f"clean_calls{SUF}.csv", index=False)
 
 summ = truth.assign(direction=np.where(truth.z > 0, "up", "down")).groupby("cell_type").agg(
-    share_median=("type_share", "median"), recall_type=("called_type", "mean"), recall_bulk=("called_bulk", "mean"),
+    share_median=("type_share", "median"), recall_type=("called_type", "mean"),
+    recall_type_stable=("called_type_stable", "mean"), recall_bulk=("called_bulk", "mean"),
     up_type=("called_type", lambda s: s[truth.loc[s.index, "z"] > 0].mean()),
     up_bulk=("called_bulk", lambda s: s[truth.loc[s.index, "z"] > 0].mean()),
     down_type=("called_type", lambda s: s[truth.loc[s.index, "z"] < 0].mean()),

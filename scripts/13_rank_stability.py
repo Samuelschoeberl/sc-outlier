@@ -12,9 +12,7 @@ import pandas as pd
 from scipy import sparse
 
 from sc_outlier.methods import calls_by, nb_expression
-from sc_outlier.paths import RESULTS, pseudobulk_files
-
-GRID = [2, 5, 10, 20, 30, 45, 60, 80, 100, 130, 160, 200]
+from sc_outlier.paths import RESULTS, neighbour_ranks, pseudobulk_files
 
 f = pseudobulk_files()
 C = sparse.load_npz(f["counts"]).tocsr()
@@ -31,8 +29,7 @@ rows = []
 for t, qb in best.drop("bulk").items():
     X = C[ok[ok.cell_type == t].index.to_numpy()].toarray().T.astype(np.float64)
     X = X[(X >= 10).mean(axis=1) >= 0.25]
-    k = GRID.index(qb)
-    lo, hi = GRID[max(k - 1, 0)], GRID[min(k + 1, len(GRID) - 1)]
+    lo, hi = neighbour_ranks(qb)
     P, _ = nb_expression(X, q=qb)
     cb = calls_by(P)
     c_lo, c_hi = calls_by(nb_expression(X, q=lo)[0]), calls_by(nb_expression(X, q=hi)[0])

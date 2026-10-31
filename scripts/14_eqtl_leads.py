@@ -4,12 +4,11 @@ Known eQTLs as in scripts/06_eqtl_adjusted.py: eQTL Catalogue r7 SuSiE credible 
 highest PIP per credible set. Per tested (cell type, gene) of data/outliers/tested.parquet, up to --max-leads
 leads: those of that cell type's credible sets by p-value, then those of the other cell types (most cis-eQTLs are
 shared, and a rare cell type's own eQTL map has little power; MAIT has 30 tested genes with an own credible set).
-Bulk: all cell types by p-value. Genotypes are hard calls
-(0 / 1 / 2 ALT alleles) of all 981 donors, read once per variant; leads not in the VCF (MAF < 1 % or not imputed)
-are dropped.
+Bulk: all cell types by p-value. Genotypes of all 981 donors, read once per variant, as hard calls (0 / 1 / 2 ALT
+alleles) and imputed dosages (DS); leads not in the VCF (MAF < 1 % or not imputed) are dropped.
 
 Writes data/genotypes/eqtl_leads.parquet (test, gene, variants) and data/genotypes/eqtl_dosages.npz (variants,
-genotypes: variant x donor int8, donors in sorted order as in the pseudobulk).
+genotypes: variant x donor int8 hard calls, dosages: float32, donors in sorted order as in the pseudobulk).
 Usage: python scripts/14_eqtl_leads.py [--max-leads 3]
 """
 import argparse
@@ -50,12 +49,13 @@ print(f"{(tested.variants.str.len() > 0).sum():,} of {len(tested):,} tested (cel
 vcf = cyvcf2.VCF(str(ONEK1K_VCF), gts012=True)
 vcf.set_samples([genotype_id(d) for d in donors])
 order = np.argsort([list(map(genotype_id, donors)).index(s) for s in vcf.samples])
-geno, t0 = {}, time.time()
+geno, dos, t0 = {}, {}, time.time()
 for k, v in enumerate(need):
     chrom, pos = v.split("_")[:2]
     for rec in vcf(f"{chrom.removeprefix('chr')}:{pos}-{pos}"):
         if rec.ID == v:
             geno[v] = np.where(rec.gt_types[order] == 3, 0, rec.gt_types[order]).astype(np.int8)
+            dos[v] = rec.format("DS")[order, 0].astype(np.float32)
     if k % 2000 == 0:
         print(f"  {k:,} / {len(need):,} variants, {time.time() - t0:.0f} s", flush=True)
 print(f"{len(geno):,} of {len(need):,} lead variants in the VCF")
@@ -65,6 +65,6 @@ out = tested[tested.variants.str.len() > 0][["cell_type", "gene", "variants"]].r
 out.to_parquet(DATA / "genotypes/eqtl_leads.parquet")
 names = sorted(geno)
 np.savez_compressed(DATA / "genotypes/eqtl_dosages.npz", variants=np.array(names), donors=donors,
-                    genotypes=np.stack([geno[v] for v in names]))
+                    genotypes=np.stack([geno[v] for v in names]), dosages=np.stack([dos[v] for v in names]))
 print(tested[tested.variants.str.len() > 0].assign(n=lambda d: d.variants.str.len()).groupby("cell_type")
       .agg(genes=("gene", "size"), own_cell_type=("own", "sum"), leads_mean=("n", "mean")).round(2).to_string())

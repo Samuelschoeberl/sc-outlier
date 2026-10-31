@@ -1,0 +1,47 @@
+CD4 TCM: hard calls: 335 calls, 38 discordant, AUPRC 0.507; dosages: 326 calls, 28 discordant, AUPRC 0.508; dosages, LD-pruned: 337 calls, 32 discordant, AUPRC 0.508; dosages, LD-pruned, heterozygote term: 352 calls, 47 discordant, AUPRC 0.507 (254 s)
+CD4 Naive: hard calls: 283 calls, 37 discordant, AUPRC 0.560; dosages: 271 calls, 24 discordant, AUPRC 0.562; dosages, LD-pruned: 272 calls, 22 discordant, AUPRC 0.561; dosages, LD-pruned, heterozygote term: 301 calls, 53 discordant, AUPRC 0.559 (228 s)
+CD8 TEM: hard calls: 266 calls, 18 discordant, AUPRC 0.566; dosages: 259 calls, 13 discordant, AUPRC 0.567; dosages, LD-pruned: 260 calls, 13 discordant, AUPRC 0.568; dosages, LD-pruned, heterozygote term: 275 calls, 27 discordant, AUPRC 0.566 (184 s)
+NK: hard calls: 211 calls, 22 discordant, AUPRC 0.505; dosages: 203 calls, 15 discordant, AUPRC 0.506; dosages, LD-pruned: 207 calls, 18 discordant, AUPRC 0.506; dosages, LD-pruned, heterozygote term: 221 calls, 32 discordant, AUPRC 0.504 (190 s)
+B naive: hard calls: 401 calls, 35 discordant, AUPRC 0.498; dosages: 395 calls, 31 discordant, AUPRC 0.499; dosages, LD-pruned: 392 calls, 30 discordant, AUPRC 0.499; dosages, LD-pruned, heterozygote term: 409 calls, 47 discordant, AUPRC 0.499 (75 s)
+CD4 TEM: hard calls: 57 calls, 5 discordant, AUPRC 0.457; dosages: 53 calls, 3 discordant, AUPRC 0.457; dosages, LD-pruned: 52 calls, 2 discordant, AUPRC 0.458; dosages, LD-pruned, heterozygote term: 61 calls, 8 discordant, AUPRC 0.454 (43 s)
+Treg: hard calls: 52 calls, 8 discordant, AUPRC 0.495; dosages: 47 calls, 3 discordant, AUPRC 0.497; dosages, LD-pruned: 46 calls, 3 discordant, AUPRC 0.497; dosages, LD-pruned, heterozygote term: 56 calls, 12 discordant, AUPRC 0.494 (25 s)
+B memory: hard calls: 282 calls, 18 discordant, AUPRC 0.473; dosages: 275 calls, 17 discordant, AUPRC 0.473; dosages, LD-pruned: 271 calls, 17 discordant, AUPRC 0.474; dosages, LD-pruned, heterozygote term: 275 calls, 24 discordant, AUPRC 0.470 (43 s)
+B intermediate: hard calls: 330 calls, 20 discordant, AUPRC 0.353; dosages: 339 calls, 22 discordant, AUPRC 0.354; dosages, LD-pruned: 335 calls, 21 discordant, AUPRC 0.354; dosages, LD-pruned, heterozygote term: 358 calls, 30 discordant, AUPRC 0.351 (37 s)
+CD8 Naive: hard calls: 95 calls, 11 discordant, AUPRC 0.535; dosages: 93 calls, 10 discordant, AUPRC 0.536; dosages, LD-pruned: 91 calls, 10 discordant, AUPRC 0.536; dosages, LD-pruned, heterozygote term: 100 calls, 21 discordant, AUPRC 0.532 (77 s)
+CD8 TCM: hard calls: 58 calls, 7 discordant, AUPRC 0.488; dosages: 58 calls, 5 discordant, AUPRC 0.488; dosages, LD-pruned: 59 calls, 6 discordant, AUPRC 0.487; dosages, LD-pruned, heterozygote term: 64 calls, 11 discordant, AUPRC 0.484 (21 s)
+gdT: hard calls: 56 calls, 9 discordant, AUPRC 0.510; dosages: 55 calls, 7 discordant, AUPRC 0.511; dosages, LD-pruned: 55 calls, 7 discordant, AUPRC 0.511; dosages, LD-pruned, heterozygote term: 56 calls, 9 discordant, AUPRC 0.506 (23 s)
+CD14 Mono: hard calls: 81 calls, 9 discordant, AUPRC 0.583; dosages: 83 calls, 10 discordant, AUPRC 0.584; dosages, LD-pruned: 84 calls, 11 discordant, AUPRC 0.584; dosages, LD-pruned, heterozygote term: 97 calls, 27 discordant, AUPRC 0.581 (73 s)
+CD4 CTL: hard calls: 36 calls, 4 discordant, AUPRC 0.486; dosages: 33 calls, 2 discordant, AUPRC 0.486; dosages, LD-pruned: 32 calls, 2 discordant, AUPRC 0.486; dosages, LD-pruned, heterozygote term: 39 calls, 7 discordant, AUPRC 0.480 (18 s)
+CD16 Mono: hard calls: 54 calls, 7 discordant, AUPRC 0.483; dosages: 55 calls, 7 discordant, AUPRC 0.482; dosages, LD-pruned: 56 calls, 8 discordant, AUPRC 0.483; dosages, LD-pruned, heterozygote term: 62 calls, 13 discordant, AUPRC 0.479 (43 s)
+NK_CD56bright: hard calls: 24 calls, 4 discordant, AUPRC 0.482; dosages: 22 calls, 3 discordant, AUPRC 0.483; dosages, LD-pruned: 22 calls, 2 discordant, AUPRC 0.483; dosages, LD-pruned, heterozygote term: 24 calls, 4 discordant, AUPRC 0.477 (8 s)
+MAIT: hard calls: 45 calls, 3 discordant, AUPRC 0.465; dosages: 43 calls, 2 discordant, AUPRC 0.465; dosages, LD-pruned: 43 calls, 2 discordant, AUPRC 0.466; dosages, LD-pruned, heterozygote term: 44 calls, 6 discordant, AUPRC 0.460 (11 s)
+bulk: hard calls: 1438 calls, 112 discordant, AUPRC 0.565; dosages: 1413 calls, 95 discordant, AUPRC 0.567; dosages, LD-pruned: 1407 calls, 93 discordant, AUPRC 0.567; dosages, LD-pruned, heterozygote term: 1487 calls, 148 discordant, AUPRC 0.565 (393 s)
+
+                                       calls  discordant  auprc_mean  covariates
+encoding                                                                        
+hard calls                              4104         367       0.501       2.198
+dosages                                 4023         297       0.501       2.198
+dosages, LD-pruned                      4021         299       0.502       1.522
+dosages, LD-pruned, heterozygote term   4281         526       0.498       2.557
+
+AUPRC per test:
+encoding        hard calls  dosages  dosages, LD-pruned  dosages, LD-pruned, heterozygote term
+test                                                                                          
+B intermediate       0.353    0.354               0.354                                  0.351
+B memory             0.473    0.473               0.474                                  0.470
+B naive              0.498    0.499               0.499                                  0.499
+CD14 Mono            0.583    0.584               0.584                                  0.581
+CD16 Mono            0.483    0.482               0.483                                  0.479
+CD4 CTL              0.486    0.486               0.486                                  0.480
+CD4 Naive            0.560    0.562               0.561                                  0.559
+CD4 TCM              0.507    0.508               0.508                                  0.507
+CD4 TEM              0.457    0.457               0.458                                  0.454
+CD8 Naive            0.535    0.536               0.536                                  0.532
+CD8 TCM              0.488    0.488               0.487                                  0.484
+CD8 TEM              0.566    0.567               0.568                                  0.566
+MAIT                 0.465    0.465               0.466                                  0.460
+NK                   0.505    0.506               0.506                                  0.504
+NK_CD56bright        0.482    0.483               0.483                                  0.477
+Treg                 0.495    0.497               0.497                                  0.494
+bulk                 0.565    0.567               0.567                                  0.565
+gdT                  0.510    0.511               0.511                                  0.506

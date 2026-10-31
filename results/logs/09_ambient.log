@@ -6,20 +6,20 @@ other female donors: male-like cells have 1.68x the UMIs of their donor x cell t
 Male-like share per female donor: {'count': 565.0, 'mean': 0.0133, 'std': 0.0237, 'min': 0.0, '50%': 0.0076, '90%': 0.0229, '99%': 0.1047, 'max': 0.3065}
         donors  celltype_calls_median  celltype_calls_mean  bulk_calls_mean
 share                                                                      
-< 2 %      499                    1.0                 2.87             1.44
-2-5 %       38                    1.0                 3.79             1.87
-5-10 %      21                    0.0                 6.48             4.62
-> 10 %       7                    1.0                 7.29             9.71
-Spearman male-like share vs cell-type calls -0.01, vs bulk calls -0.02
+< 2 %      499                    1.0                 2.83             1.40
+2-5 %       38                    1.0                 3.76             1.84
+5-10 %      21                    0.0                 6.38             4.67
+> 10 %       7                    1.0                 7.86            10.29
+Spearman male-like share vs cell-type calls -0.00, vs bulk calls -0.01
         pool  cells  male_like    y_cpm  xist_cpm  celltype_calls  bulk_calls
 donor                                                                        
 403_404   35   1419      0.190  561.106    85.688               0           0
 576_577   49   1905      0.126  302.852   306.130               1           0
 780_781   29    707      0.120  250.003   118.681               0           0
-781_782   29   2256      0.204  412.796    77.457              29          60
+781_782   29   2256      0.204  412.796    77.457              33          61
 823_824   10   1987      0.103  208.289   115.282               7           0
 825_826   10   1950      0.108  195.917   125.991               0           0
-869_870   19   1070      0.307  693.097    46.964              14           8
+869_870   19   1070      0.307  693.097    46.964              14          11
 
 ambient rho (upper bound) per pool: median 0.067, range 0.042-0.155
                    pools    25%    50%    75%  umis_per_cell

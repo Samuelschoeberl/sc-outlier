@@ -22,6 +22,15 @@ def genotype_id(donor):
     return "OneK1K_" + donor.split("_")[1]
 
 
+RANK_GRID = [2, 5, 10, 20, 30, 45, 60, 80, 100, 130, 160, 200]  # SVD ranks tried in scripts/12_rank_selection.py
+
+
+def neighbour_ranks(q):
+    """The ranks next to q in RANK_GRID (the call-stability check of scripts/13_rank_stability.py and 04)."""
+    k = RANK_GRID.index(q)
+    return RANK_GRID[max(k - 1, 0)], RANK_GRID[min(k + 1, len(RANK_GRID) - 1)]
+
+
 def svd_ranks():
     """SVD rank per cell-type test, chosen by recovery of injected outliers (scripts/12_rank_selection.py).
 

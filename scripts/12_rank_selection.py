@@ -19,7 +19,7 @@ import pandas as pd
 from scipy import sparse
 
 from sc_outlier.methods import gavish_donoho_rank, nb_expression, size_factors
-from sc_outlier.paths import RESULTS, pseudobulk_files
+from sc_outlier.paths import RANK_GRID, RESULTS, pseudobulk_files
 
 p = argparse.ArgumentParser()
 p.add_argument("--seed", type=int, default=1)
@@ -28,7 +28,6 @@ p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-GRID = [2, 5, 10, 20, 30, 45, 60, 80, 100, 130, 160, 200]
 
 f = pseudobulk_files()
 C = sparse.load_npz(f["counts"]).tocsr()
@@ -75,7 +74,7 @@ for t, X in mats.items():
     Lc = np.log((Xi + 1) / size_factors(Xi))
     q_gd = min(gavish_donoho_rank(np.linalg.svd(Lc - Lc.mean(axis=1, keepdims=True), compute_uv=False), Lc.shape),
                X.shape[1] // 3)
-    for q in sorted(set(q for q in GRID if q <= X.shape[1] // 3) | {q_gd}):
+    for q in sorted(set(q for q in RANK_GRID if q <= X.shape[1] // 3) | {q_gd}):
         t0 = time.time()
         P, _ = nb_expression(Xi, q=q)
         rows.append(dict(test=t, q=q, auprc=average_precision(-np.log(P.ravel()), truth), q_gd=q_gd,

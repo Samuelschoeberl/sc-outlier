@@ -1,9 +1,9 @@
 18,791 of 48,617 tested (cell type, gene) pairs have a credible set; 8,958 lead variants
   0 / 8,958 variants, 0 s
-  2,000 / 8,958 variants, 3 s
-  4,000 / 8,958 variants, 6 s
-  6,000 / 8,958 variants, 9 s
-  8,000 / 8,958 variants, 13 s
+  2,000 / 8,958 variants, 4 s
+  4,000 / 8,958 variants, 8 s
+  6,000 / 8,958 variants, 12 s
+  8,000 / 8,958 variants, 17 s
 8,958 of 8,958 lead variants in the VCF
                 genes  own_cell_type  leads_mean
 cell_type                                       
