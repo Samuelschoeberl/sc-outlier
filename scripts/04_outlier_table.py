@@ -5,8 +5,9 @@ the whole-PBMC bulk test. The p-values must equal results/bench/clean_<cell type
 
 Writes data/outliers/outliers.parquet (cell_type, gene, gene_name, donor, p, p_by, direction; p < --keep-p) and
 data/outliers/tested.parquet (cell_type, gene, n_donors): the tested (cell type, gene) pairs, whose donors are the
-columns of the matching bench parquet.
-Usage: python scripts/04_outlier_table.py [--keep-p 1e-3]
+columns of the matching bench parquet. With --trim the cell-type tests use the leave-top-cell-out pseudobulk as
+in 02 --trim (checked against results/bench_trim/), and the files are outliers_trim / tested_trim.
+Usage: python scripts/04_outlier_table.py [--keep-p 1e-3] [--trim]
 """
 import argparse
 import time
@@ -16,14 +17,16 @@ import pandas as pd
 from scipy import sparse
 from statsmodels.stats.multitest import multipletests
 
-from sc_outlier.methods import nb_expression
+from sc_outlier.methods import nb_expression, trim_top_cell
 from sc_outlier.paths import DATA, RESULTS, pseudobulk_files
 
 p = argparse.ArgumentParser()
 p.add_argument("--keep-p", type=float, default=1e-3)
+p.add_argument("--trim", action="store_true")
 p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 args = p.parse_args()
+SUF = "_trim" if args.trim else ""
 OUT = DATA / "outliers"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -41,12 +44,16 @@ def gene_filter(X):
 ok = groups[groups.n_cells >= args.min_cells]
 types = ok.cell_type.value_counts()
 types = types[types >= args.min_donors].index.tolist()
+T = sparse.load_npz(f["top_cell"]).tocsr() if args.trim else None
 mats = {}
 for t in types:
     g = ok[ok.cell_type == t]
     X = C[g.index.to_numpy()].toarray().T.astype(np.float64)
     keep = gene_filter(X)
-    mats[t] = (X[keep], np.flatnonzero(keep), g.donor.to_numpy())
+    X = X[keep]
+    if args.trim:
+        X = trim_top_cell(X, X, T[g.index.to_numpy()].toarray().T[keep].astype(np.float64))
+    mats[t] = (X, np.flatnonzero(keep), g.donor.to_numpy())
 d_ix = {d: j for j, d in enumerate(donors)}
 B = np.zeros((C.shape[1], len(donors)))
 for d, g in groups.groupby("donor"):
@@ -58,7 +65,7 @@ rows, tested = [], []
 for t, (X, gene_ix, donor_ids) in mats.items():
     t0 = time.time()
     P, q, sign = nb_expression(X, direction=True)
-    ref = pd.read_parquet(RESULTS / "bench" / f"clean_{t.replace(' ', '_')}.parquet")
+    ref = pd.read_parquet(RESULTS / f"bench{SUF}" / f"clean_{t.replace(' ', '_')}.parquet")
     assert np.allclose(ref.to_numpy(), P, rtol=1e-6, atol=1e-12), f"{t}: p-values differ from benchmark 1"
     P_by = np.column_stack([multipletests(P[:, j], method="fdr_by")[1] for j in range(P.shape[1])])
     i, j = np.nonzero(P < args.keep_p)
@@ -69,8 +76,8 @@ for t, (X, gene_ix, donor_ids) in mats.items():
           f"{time.time() - t0:.0f} s", flush=True)
 
 out = pd.concat(rows, ignore_index=True)
-out.to_parquet(OUT / "outliers.parquet")
-pd.concat(tested, ignore_index=True).to_parquet(OUT / "tested.parquet")
+out.to_parquet(OUT / f"outliers{SUF}.parquet")
+pd.concat(tested, ignore_index=True).to_parquet(OUT / f"tested{SUF}.parquet")
 calls = out[out.p_by < 0.05]
 print(f"\n{len(calls):,} calls (BY < 5 %) in {calls[['gene', 'donor']].drop_duplicates().shape[0]:,} (gene, donor) pairs; "
       f"{(calls.direction < 0).mean():.0%} under-expression")

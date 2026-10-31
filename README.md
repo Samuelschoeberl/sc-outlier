@@ -12,7 +12,7 @@ Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression
 - **Bulk only works for abundant cell types:** recall of up-regulations 33 % when the cell type is > 20 % of the donor's UMIs, 0.1 % below 1 %.
 - **Real positive control, unplanned:** donors with the most calls in B-cell tests have 47–83 % B cells (median 9 %) and extreme **κ/λ light-chain restriction** (7 of 8 donors with > 40 % B cells): clonal B-cell expansions *(gen.: probably monoclonal B-cell lymphocytosis / CLL-like, common in this elderly cohort)*. The cell-type tests flag them.
 - **Y-gene calls in women were an artifact, not loss of Y:** ambient RNA from the pool's male donors plus a too-low floor on the test's expected count. Fixed: it removed 10 % of real-data calls (Y genes, XIST in men, HLA genes) and no injected outliers.
-- **Ambient RNA and other donors' cells hardly drive calls; single cells do.** Ambient RNA is ≤ 7 % per pool (median); 7 women carry 10–31 % male cells, yet contaminated donors get no more calls. Instead, 5 % of cell-type calls rest on one cell (a plasma cell labelled T cell, a monocyte doublet, a cycling cell) and vanish without it.
+- **Ambient RNA and other donors' cells hardly drive calls; single cells do.** Ambient RNA is ≤ 7 % per pool (median); 7 women carry 10–31 % male cells, yet contaminated donors get no more calls. Instead, 5 % of cell-type calls rest on one cell (a plasma cell labelled T cell, a monocyte doublet, a cycling cell) and vanish without it. A filter after the test removes them for ≤ 1 point of recall; testing a pseudobulk without each donor's top cell costs 5 points and reshuffles the other calls.
 - **Open genotypes contain no rare variants:** OneK1K's imputed VCF starts at MAF 1 %, so the GTEx-style "outliers are enriched for rare variants" check is limited to low-frequency variants.
 
 ## Data
@@ -175,9 +175,18 @@ The h5ad holds called cells only, no empty droplets, so SoupX / CellBender canno
 - Only the called count loses its top cell, while the other donors keep theirs, so the survival rates of low-share calls are conservative; > 50 % is unaffected by that.
 - Bulk RNA-seq cannot have this artifact. A single-cell outlier method has to check that the excess is spread over cells. Full table: `results/top_cell_calls.csv`.
 
+### A single-cell filter, not a trimmed pseudobulk
+
+Two ways to stop single cells from making calls, compared on the real calls and on benchmarks 1–2 (same genes; injected effects scale every cell, so the top cell scales with them):
+
+- **Trimmed pseudobulk** (`11_top_cell_matrix.py` stores each group's largest single-cell count; 02 / 04 / 07 `--trim` test counts minus it): removes 130 of the 131 single-cell calls, but 678 other calls are lost and 453 new ones appear (2,643 → 2,288 cell-type calls), although the lost calls had a median of 4 % of their count in the top cell. Subtracting each donor's top cell is noise of its own: with the SVD rank fixed at its untrimmed value, the churn is the same. Recall drops from 0.342 to 0.289 in benchmark 1, in every cell type (CD4 TCM 0.31 → 0.24, where the top cell is 3 % of a donor's UMIs), and by 1–6 points in benchmark 2. The top cell is a large part of a rare cell type's pseudobulk (median 40 % of UMIs with 6 cells per donor).
+- **Filter after the test** (`10_top_cell.py`, column `single_cell`): drop a call when its top cell holds > 50 % of the count and it is not called without that cell. This removes the 131 single-cell calls and nothing else, and costs at most 0.8 points of benchmark 1's recall (0.342 → 0.334; 54 of 1,987 injected up-regulation calls, 1 of 336 down). That is an upper bound: proportional scaling keeps a donor's top-cell share, while a real up-regulation spreads over cells. **Adopted.**
+
+**Calls depend on the SVD rank.** The Gavish–Donoho rank moves with small changes to the matrix (trimming: CD4 TCM 68 → 86, CD14 Mono 47 → 32), and re-running the untrimmed test at the other rank alone swaps 9 % (CD4 TCM), 13 % (CD14 Mono) and 22 % (B intermediate) of the calls. Borderline calls are not stable; OUTRIDER picks the rank by how well injected outliers are recovered instead.
+
 ## Next steps
 
-1. **Calls robust to single cells:** trimmed pseudobulk (drop each group's top cell from every count, or cap each cell's share) re-run through benchmarks 1–2 to see what recall it costs, or a cell-level check of each call (is the excess spread over cells). Ambient RNA (≤ 7 %) and other donors' cells do not drive calls, so no ambient correction for now; flag donors with > 10 % foreign cells in QC (7 donors).
+1. **SVD rank:** choose q by recovery of injected outliers (as OUTRIDER does) instead of Gavish–Donoho, and report how stable the calls are across nearby q. The single-cell filter (above) stays; flag donors with > 10 % foreign cells in QC (7 donors). Ambient RNA (≤ 7 %) does not drive calls, so no ambient correction.
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
 4. **Genotypes:** the enrichment is mostly known eQTLs (above). Next: genotype-aware expectation in the NB test (known lead-eQTL dosages as covariates) and how many calls it removes; ask about TenK10K WGS access for rare variants.
@@ -208,6 +217,8 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `07_global_outliers.py` | benchmark 2: one-cell-type, lineage and global injections (fold changes), cell-type tests pooled per donor vs bulk; needs `results/bench/` from 02, ~5 min | `results/global_vs_celltype.csv`, `global_clean_calls.csv`, `bench_global/`, `results/logs/07_global_outliers.log` |
 | `08_cell_markers.py` | per-cell counts of the sex genes and some cell-type markers, streamed, ~1 min | `data/ambient/cells.parquet` |
 | `09_ambient.py` | male-like female cells (doublets, misassigned cells), foreign-cell share per donor vs calls, ambient fraction per pool and cell type | `results/ambient_donors.csv`, `ambient_cell_types.csv`, `results/logs/09_ambient.log` |
-| `10_top_cell.py` | share of each cell-type call in its top cell, and the call without it; streams the h5ad, ~5 min | `results/top_cell_calls.csv`, `results/logs/10_top_cell.log` |
+| `10_top_cell.py` | share of each cell-type call in its top cell, the call without it, and the single-cell filter (`single_cell`); streams the h5ad, ~4 min | `results/top_cell_calls.csv`, `results/logs/10_top_cell.log` |
+| `11_top_cell_matrix.py` | largest single-cell count per donor × cell-type group and gene, streamed, ~4 min | `data/pseudobulk/top_cell.npz` |
+| 02 / 04 / 07 `--trim` | the same tests on counts minus their top cell (comparison only, not adopted) | `*_trim` files next to the untrimmed ones, `results/logs/*_trim.log` |
 
 Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation (at least 0.1 × size factor) and leave-one-out dispersion, BY calls per donor; pooled BY across cell-type tests per donor.

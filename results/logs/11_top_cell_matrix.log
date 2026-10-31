@@ -1,0 +1,58 @@
+50,000 / 1,248,980 cells, 12 s
+100,000 / 1,248,980 cells, 25 s
+150,000 / 1,248,980 cells, 37 s
+200,000 / 1,248,980 cells, 48 s
+250,000 / 1,248,980 cells, 58 s
+300,000 / 1,248,980 cells, 70 s
+350,000 / 1,248,980 cells, 82 s
+400,000 / 1,248,980 cells, 92 s
+450,000 / 1,248,980 cells, 103 s
+500,000 / 1,248,980 cells, 112 s
+550,000 / 1,248,980 cells, 119 s
+600,000 / 1,248,980 cells, 128 s
+650,000 / 1,248,980 cells, 136 s
+700,000 / 1,248,980 cells, 144 s
+750,000 / 1,248,980 cells, 154 s
+800,000 / 1,248,980 cells, 163 s
+850,000 / 1,248,980 cells, 173 s
+900,000 / 1,248,980 cells, 182 s
+950,000 / 1,248,980 cells, 191 s
+1,000,000 / 1,248,980 cells, 200 s
+1,050,000 / 1,248,980 cells, 207 s
+1,100,000 / 1,248,980 cells, 216 s
+1,150,000 / 1,248,980 cells, 225 s
+1,200,000 / 1,248,980 cells, 234 s
+1,248,980 / 1,248,980 cells, 243 s
+137,824,355 non-zero (group, gene) entries; top cells' share of all UMIs per group, median by cell type:
+                   median_cells  top_share
+cell_type                                 
+ASDC                        1.0      1.000
+Eryth                       1.0      1.000
+CD8 Proliferating           1.0      1.000
+CD4 Proliferating           1.0      1.000
+cDC1                        1.0      1.000
+ILC                         1.0      1.000
+HSPC                        2.0      0.730
+Platelet                    2.0      0.713
+pDC                         2.0      0.691
+NK Proliferating            2.0      0.750
+dnT                         2.0      0.759
+Plasmablast                 3.0      0.635
+cDC2                        4.0      0.458
+MAIT                        6.0      0.397
+NK_CD56bright               6.0      0.421
+CD4 CTL                    11.0      0.323
+CD16 Mono                  11.0      0.270
+CD8 TCM                    14.0      0.246
+gdT                        14.0      0.272
+B intermediate             20.0      0.202
+CD14 Mono                  21.0      0.199
+Treg                       23.0      0.191
+B memory                   25.0      0.177
+CD4 TEM                    28.0      0.167
+CD8 Naive                  34.0      0.124
+B naive                    55.0      0.109
+CD8 TEM                   134.0      0.060
+NK                        144.0      0.063
+CD4 Naive                 244.0      0.031
+CD4 TCM                   276.0      0.030

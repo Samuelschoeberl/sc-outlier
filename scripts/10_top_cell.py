@@ -6,8 +6,12 @@ streamed once as in scripts/01_pseudobulk.py, keeping per (group, gene) the tota
 cell. Then each cell-type test is re-run (as in 02 / 04) with the called counts minus their top cell; the other
 counts are unchanged.
 
+Single-cell filter: a call is dropped (single_cell = True) when its top cell holds > 50 % of the count and it is not
+called without that cell. This costs <= 0.8 points of benchmark 1's recall; testing a leave-top-cell-out pseudobulk
+instead (02 / 04 / 07 --trim) costs 5 and reshuffles the other calls.
+
 Writes results/top_cell_calls.csv (one row per call: total, top cell share, top cell metadata, p and call without
-it). Needs data/outliers/outliers.parquet (04) and the h5ad.
+it, single_cell). Needs data/outliers/outliers.parquet (04) and the h5ad.
 Usage: python scripts/10_top_cell.py
 """
 import time
@@ -84,6 +88,7 @@ for t, ct in calls.groupby("cell_type"):
     calls.loc[ct.index, "called_wo_top"] = calls_by(P)[i, j]
     print(f"{t}: {len(ct)} calls, {calls.loc[ct.index, 'called_wo_top'].mean():.0%} remain without their top cell", flush=True)
 
+calls["single_cell"] = (calls.top_share > 0.5) & ~calls.called_wo_top  # the filter: drop these calls
 calls.drop(columns=["p_by"]).to_csv(RESULTS / "top_cell_calls.csv", index=False)
 pd.set_option("display.width", 200)
 calls["dir"] = np.where(calls.direction > 0, "over", "under")

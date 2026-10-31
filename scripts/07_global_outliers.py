@@ -16,9 +16,11 @@ Recall per injection, calls BY < 5 %:
   bulk     the whole-PBMC test
 The calibration of pooled vs separate calls is read from benchmark 1's clean p-values (results/bench/clean_*).
 
+With --trim the cell-type tests use the leave-top-cell-out pseudobulk as in 02 --trim; outputs get _trim.
+
 Writes results/bench_global/truth.parquet, results/global_vs_celltype.csv (recall by scope and fold change),
-results/global_clean_calls.csv. Needs results/bench/ from 02.
-Usage: python scripts/07_global_outliers.py [--seed 0] [--per-scope 1200]
+results/global_clean_calls.csv. Needs results/bench/ from 02 (results/bench_trim/ with --trim).
+Usage: python scripts/07_global_outliers.py [--seed 0] [--per-scope 1200] [--trim]
 """
 import argparse
 import time
@@ -27,7 +29,7 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from sc_outlier.methods import calls_by, calls_by_pooled, nb_expression
+from sc_outlier.methods import calls_by, calls_by_pooled, nb_expression, trim_top_cell
 from sc_outlier.paths import RESULTS, pseudobulk_files
 
 p = argparse.ArgumentParser()
@@ -35,9 +37,11 @@ p.add_argument("--seed", type=int, default=0)
 p.add_argument("--per-scope", type=int, default=1200)
 p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
+p.add_argument("--trim", action="store_true")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-OUT = RESULTS / "bench_global"
+SUF = "_trim" if args.trim else ""
+OUT = RESULTS / f"bench_global{SUF}"
 OUT.mkdir(parents=True, exist_ok=True)
 
 LINEAGE = {
@@ -52,6 +56,7 @@ FOLDS = [0.2, 1 / 3, 0.5, 2, 3, 5]
 
 f = pseudobulk_files()
 C = sparse.load_npz(f["counts"]).tocsr()
+T = sparse.load_npz(f["top_cell"]).tocsr() if args.trim else None
 groups = pd.read_parquet(f["groups"])
 genes = pd.read_parquet(f["genes"])
 donors = sorted(groups.donor.unique())
@@ -76,6 +81,8 @@ for t in types:
     m = dict(X=X[keep], genes=np.flatnonzero(keep), donors=g.donor.to_numpy())
     m["g_ix"] = {gene: i for i, gene in enumerate(m["genes"])}
     m["d_ix"] = {d: j for j, d in enumerate(m["donors"])}
+    if args.trim:
+        m["top"] = T[g.index.to_numpy()].toarray().T[keep].astype(np.float64)
     mats[t] = m
 B = np.zeros((C.shape[1], len(donors)))
 for d, g in groups.groupby("donor"):
@@ -133,7 +140,7 @@ def run(name, X):
 
 
 keep_b = gene_filter(B)
-P = {t: run(t, inj[t]) for t in types}
+P = {t: run(t, trim_top_cell(inj[t], mats[t]["X"], mats[t]["top"]) if args.trim else inj[t]) for t in types}
 Pb = run("bulk", Binj[keep_b])
 sep = {t: calls_by(P[t]) for t in types}
 pooled = calls_by_pooled({t: (P[t], mats[t]["donors"]) for t in types})
@@ -157,7 +164,7 @@ truth["bulk_fc"] = (truth.bulk_after + 1) / (truth.bulk_before + 1)
 truth.to_parquet(OUT / "truth.parquet")
 
 # --- calibration of pooled calls on benchmark 1's clean p-values -----------------------------------
-clean = {t: pd.read_parquet(RESULTS / "bench" / f"clean_{t.replace(' ', '_')}.parquet") for t in types}
+clean = {t: pd.read_parquet(RESULTS / f"bench{SUF}" / f"clean_{t.replace(' ', '_')}.parquet") for t in types}
 pooled_clean = calls_by_pooled({t: (c.to_numpy(), c.columns.to_numpy()) for t, c in clean.items()})
 per_sep, per_pool = pd.Series(0.0, index=donors), pd.Series(0.0, index=donors)
 for t, c in clean.items():
@@ -166,7 +173,7 @@ for t, c in clean.items():
 cal = pd.DataFrame(dict(rule=["separate BY per test", "pooled BY per donor"],
                         calls_mean=[per_sep.mean(), per_pool.mean()], calls_median=[per_sep.median(), per_pool.median()],
                         donors_with_call=[(per_sep > 0).mean(), (per_pool > 0).mean()]))
-cal.to_csv(RESULTS / "global_clean_calls.csv", index=False)
+cal.to_csv(RESULTS / f"global_clean_calls{SUF}.csv", index=False)
 
 # --- summaries -------------------------------------------------------------------------------------
 pd.set_option("display.width", 200)
@@ -176,7 +183,7 @@ summ = truth.groupby(["scope", "fc"], sort=False)[rc].mean()
 summ["bulk_fc_median"] = truth.groupby(["scope", "fc"], sort=False).bulk_fc.median()
 summ["n"] = truth.groupby(["scope", "fc"], sort=False).size()
 summ = summ.sort_index(level="fc", sort_remaining=False)
-summ.to_csv(RESULTS / "global_vs_celltype.csv")
+summ.to_csv(RESULTS / f"global_vs_celltype{SUF}.csv")
 print("\nRecall by scope and fold change\n", summ.round(3), sep="")
 up = truth[truth.fc > 1]
 print("\nUp-regulations, recall by lineage of the seed\n",

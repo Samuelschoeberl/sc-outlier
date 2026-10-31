@@ -21,6 +21,8 @@ def genotype_id(donor):
 
 
 def pseudobulk_files():
-    """counts.npz (group x gene, sparse), groups.parquet (donor, cell_type, n_cells, umis), genes.parquet, donors.parquet."""
+    """counts.npz (group x gene, sparse), groups.parquet (donor, cell_type, n_cells, umis), genes.parquet, donors.parquet;
+    top_cell.npz (group x gene, the largest single-cell count; scripts/11_top_cell_matrix.py)."""
     return {k: PSEUDOBULK / f for k, f in
-            [("counts", "counts.npz"), ("groups", "groups.parquet"), ("genes", "genes.parquet"), ("donors", "donors.parquet")]}
+            [("counts", "counts.npz"), ("groups", "groups.parquet"), ("genes", "genes.parquet"), ("donors", "donors.parquet"),
+             ("top_cell", "top_cell.npz")]}

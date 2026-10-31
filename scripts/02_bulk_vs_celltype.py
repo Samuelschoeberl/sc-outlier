@@ -14,9 +14,12 @@ per cell type and on bulk; calls are BY per donor < 5 %:
   clean     calls per donor on the real data (calibration; real outliers included)
   injected  recall of the injected cells in their cell type's test and in the bulk test
 
+With --trim the cell-type tests use the leave-top-cell-out pseudobulk (methods.trim_top_cell, top cells from
+scripts/11_top_cell_matrix.py; same genes as without), bulk is unchanged, and outputs get _trim.
+
 Writes results/bench/<mode>_<cell type>.parquet (p-values), results/bench/truth.parquet,
 results/bulk_vs_celltype.csv (recall per cell type), results/clean_calls.csv.
-Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400]
+Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400] [--trim]
 """
 import argparse
 import time
@@ -25,7 +28,7 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from sc_outlier.methods import calls_by, nb_expression, size_factors
+from sc_outlier.methods import calls_by, nb_expression, size_factors, trim_top_cell
 from sc_outlier.paths import RESULTS, pseudobulk_files
 
 p = argparse.ArgumentParser()
@@ -33,13 +36,16 @@ p.add_argument("--seed", type=int, default=0)
 p.add_argument("--per-type", type=int, default=400)
 p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
+p.add_argument("--trim", action="store_true")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-OUT = RESULTS / "bench"
+SUF = "_trim" if args.trim else ""
+OUT = RESULTS / f"bench{SUF}"
 OUT.mkdir(parents=True, exist_ok=True)
 
 f = pseudobulk_files()
 C = sparse.load_npz(f["counts"]).tocsr()
+T = sparse.load_npz(f["top_cell"]).tocsr() if args.trim else None
 groups = pd.read_parquet(f["groups"])
 genes = pd.read_parquet(f["genes"])
 donors = sorted(groups.donor.unique())
@@ -61,6 +67,8 @@ for t in types:
     keep = gene_filter(X)
     mats[t] = dict(X=X[keep], genes=np.flatnonzero(keep), donors=g.donor.to_numpy(),
                    umis=g.umis.to_numpy())
+    if args.trim:
+        mats[t]["top"] = T[g.index.to_numpy()].toarray().T[keep].astype(np.float64)
     print(f"{t}: {X.shape[1]} donors, {keep.sum():,} genes", flush=True)
 B = np.zeros((C.shape[1], len(donors)))
 for d, g in groups.groupby("donor"):
@@ -112,6 +120,8 @@ for mode in ["clean", "injected"]:
     res = {}
     for t, m in mats.items():
         X = m["X"] if mode == "clean" else inj[t]
+        if args.trim:
+            X = trim_top_cell(X, m["X"], m["top"])
         res[t] = run(t, X, m["genes"], m["donors"], mode)
     Bm = B if mode == "clean" else Binj
     res["bulk"] = run("bulk", Bm[keep_b], np.flatnonzero(keep_b), np.array(donors), mode)
@@ -135,7 +145,7 @@ for mode in ["clean", "injected"]:
 
 truth = pd.concat([truth, pd.DataFrame(rec)], axis=1)
 truth.to_parquet(OUT / "truth.parquet")
-pd.DataFrame(clean_rows).to_csv(RESULTS / "clean_calls.csv", index=False)
+pd.DataFrame(clean_rows).to_csv(RESULTS / f"clean_calls{SUF}.csv", index=False)
 
 summ = truth.assign(direction=np.where(truth.z > 0, "up", "down")).groupby("cell_type").agg(
     share_median=("type_share", "median"), recall_type=("called_type", "mean"), recall_bulk=("called_bulk", "mean"),
@@ -144,7 +154,7 @@ summ = truth.assign(direction=np.where(truth.z > 0, "up", "down")).groupby("cell
     down_type=("called_type", lambda s: s[truth.loc[s.index, "z"] < 0].mean()),
     down_bulk=("called_bulk", lambda s: s[truth.loc[s.index, "z"] < 0].mean()),
 ).sort_values("share_median", ascending=False)
-summ.to_csv(RESULTS / "bulk_vs_celltype.csv")
+summ.to_csv(RESULTS / f"bulk_vs_celltype{SUF}.csv")
 pd.set_option("display.width", 200)
 print(summ.round(3))
 print(pd.DataFrame(clean_rows).round(2))

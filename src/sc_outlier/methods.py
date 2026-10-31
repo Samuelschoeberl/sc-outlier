@@ -60,6 +60,17 @@ def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=Fals
     return (P, q, np.sign(X - mu)) if direction else (P, q)
 
 
+def trim_top_cell(X_new, X, top):
+    """Leave-top-cell-out pseudobulk: X_new minus its top cell, all gene x donor.
+
+    X is the real pseudobulk and top its largest single-cell counts (scripts/11_top_cell_matrix.py). Where an
+    injection changed X to X_new, every cell is taken to change by the same factor, so the top cell scales with it.
+    """
+    with np.errstate(invalid="ignore", divide="ignore"):
+        scaled = np.where(X > 0, np.round(top * X_new / X), 0.0)
+    return X_new - scaled
+
+
 def robust_z(X):
     """Baseline: z-score of log CPM against the median and MAD over donors (IsoRanker / Ma 2026 style)."""
     L = np.log2(X / X.sum(axis=0) * 1e6 + 1)
