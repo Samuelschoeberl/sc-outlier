@@ -14,8 +14,8 @@ per gene, donor and direction, its smallest p) or bulk. Dropped: IG / TR genes (
 (cell type, donor) pairs with > --max-per-donor outliers at p < 1e-3 (clones, global outliers).
 
 Writes results/genotype_enrichment.csv.
---suffix runs on the calls of 04 with that suffix (e.g. _eqtl) and writes results/genotype_enrichment<suffix>.csv.
-Usage: python scripts/05_genotype_enrichment.py [--min-r2 0.6] [--max-per-donor 50] [--suffix _eqtl]
+--suffix runs on the calls of 04 with that suffix (e.g. _noeqtl) and writes results/genotype_enrichment<suffix>.csv.
+Usage: python scripts/05_genotype_enrichment.py [--min-r2 0.6] [--max-per-donor 50] [--suffix _noeqtl]
 """
 import argparse
 import time

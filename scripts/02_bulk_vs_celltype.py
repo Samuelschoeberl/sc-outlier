@@ -17,12 +17,12 @@ per cell type and on bulk; calls are BY per donor < 5 %:
 With --trim the cell-type tests use the leave-top-cell-out pseudobulk (methods.trim_top_cell, top cells from
 scripts/11_top_cell_matrix.py; same genes as without), bulk is unchanged, and outputs get _trim. Cell-type
 tests use the SVD rank chosen in scripts/12_rank_selection.py (paths.svd_ranks; bulk: Gavish-Donoho); with --gd
-every test uses Gavish-Donoho and outputs get _gd. With --eqtl the expectation includes the donors' lead-eQTL
-genotypes (methods.nb_expression's cis, scripts/14_eqtl_leads.py); outputs get _eqtl.
+every test uses Gavish-Donoho and outputs get _gd. The expectation includes the donors' lead-eQTL genotypes
+(methods.nb_expression's cis, scripts/14_eqtl_leads.py); --no-eqtl leaves them out, outputs get _noeqtl.
 
 Writes results/bench/<mode>_<cell type>.parquet (p-values), results/bench/truth.parquet,
 results/bulk_vs_celltype.csv (recall per cell type), results/clean_calls.csv.
-Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400] [--trim] [--gd] [--eqtl]
+Usage: python scripts/02_bulk_vs_celltype.py [--seed 0] [--per-type 400] [--trim] [--gd] [--no-eqtl]
 """
 import argparse
 import time
@@ -42,10 +42,10 @@ p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 p.add_argument("--trim", action="store_true")
 p.add_argument("--gd", action="store_true")
-p.add_argument("--eqtl", action="store_true")
+p.add_argument("--no-eqtl", action="store_true")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-SUF = "_trim" * args.trim + "_gd" * args.gd + "_eqtl" * args.eqtl
+SUF = "_trim" * args.trim + "_gd" * args.gd + "_noeqtl" * args.no_eqtl
 OUT = RESULTS / f"bench{SUF}"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -115,7 +115,7 @@ Q = {} if args.gd else svd_ranks()
 
 def run(name, X, gene_ix, donor_ids, mode):
     t0 = time.time()
-    P, q = nb_expression(X, q=Q.get(name, "auto"), cis=cis_covariates(name, gene_ix, donor_ids) if args.eqtl else None)
+    P, q = nb_expression(X, q=Q.get(name, "auto"), cis=cis_covariates(name, gene_ix, donor_ids) if not args.no_eqtl else None)
     pd.DataFrame(P, index=gene_ix, columns=donor_ids).to_parquet(OUT / f"{mode}_{name.replace(' ', '_')}.parquet")
     calls = calls_by(P)
     print(f"{mode} {name}: q = {q}, {time.time() - t0:.0f} s, median calls / donor {np.median(calls.sum(axis=0)):.0f}",

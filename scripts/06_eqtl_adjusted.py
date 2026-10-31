@@ -10,8 +10,8 @@ cell type, same labels as here), in data/raw/eqtl/. Lead variant = highest PIP p
 
 Same outlier sets, filters, windows (cache of scripts/05) and bootstrap as scripts/05. Writes
 results/eqtl_adjusted.csv.
---suffix runs on the calls of 04 with that suffix (e.g. _eqtl) and writes results/eqtl_adjusted<suffix>.csv.
-Usage: python scripts/06_eqtl_adjusted.py [--max-leads 3] [--min-stratum 10] [--suffix _eqtl]
+--suffix runs on the calls of 04 with that suffix (e.g. _noeqtl) and writes results/eqtl_adjusted<suffix>.csv.
+Usage: python scripts/06_eqtl_adjusted.py [--max-leads 3] [--min-stratum 10] [--suffix _noeqtl]
 """
 import argparse
 

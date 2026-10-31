@@ -1,40 +1,41 @@
-CD4 TCM: q = 30, 6,612 with p < 0.001, 312 calls, 27 s
-CD4 Naive: q = 20, 5,607 with p < 0.001, 246 calls, 25 s
-CD8 TEM: q = 20, 4,363 with p < 0.001, 269 calls, 20 s
-NK: q = 30, 4,654 with p < 0.001, 185 calls, 21 s
-B naive: q = 20, 2,004 with p < 0.001, 381 calls, 8 s
-CD4 TEM: q = 45, 1,066 with p < 0.001, 67 calls, 5 s
-Treg: q = 30, 754 with p < 0.001, 48 calls, 3 s
-B memory: q = 30, 1,378 with p < 0.001, 294 calls, 5 s
-B intermediate: q = 20, 1,353 with p < 0.001, 345 calls, 4 s
-CD8 Naive: q = 20, 1,523 with p < 0.001, 95 calls, 8 s
-CD8 TCM: q = 10, 647 with p < 0.001, 68 calls, 2 s
-gdT: q = 10, 655 with p < 0.001, 55 calls, 3 s
-CD14 Mono: q = 20, 1,693 with p < 0.001, 88 calls, 8 s
-CD4 CTL: q = 10, 546 with p < 0.001, 39 calls, 2 s
-CD16 Mono: q = 20, 1,102 with p < 0.001, 57 calls, 5 s
-NK_CD56bright: q = 10, 298 with p < 0.001, 25 calls, 1 s
-MAIT: q = 10, 380 with p < 0.001, 60 calls, 1 s
-bulk: q = 90, 14,453 with p < 0.001, 1,244 calls, 43 s
+CD4 TCM: q = 30, 6,520 with p < 0.001, 335 calls, 57 s
+CD4 Naive: q = 20, 5,533 with p < 0.001, 283 calls, 52 s
+CD8 TEM: q = 20, 4,406 with p < 0.001, 266 calls, 42 s
+NK: q = 30, 4,755 with p < 0.001, 211 calls, 44 s
+B naive: q = 20, 2,025 with p < 0.001, 401 calls, 17 s
+CD4 TEM: q = 45, 1,074 with p < 0.001, 57 calls, 10 s
+Treg: q = 30, 732 with p < 0.001, 52 calls, 6 s
+B memory: q = 30, 1,373 with p < 0.001, 282 calls, 10 s
+B intermediate: q = 20, 1,322 with p < 0.001, 330 calls, 8 s
+CD8 Naive: q = 20, 1,509 with p < 0.001, 95 calls, 16 s
+CD8 TCM: q = 10, 636 with p < 0.001, 58 calls, 5 s
+gdT: q = 10, 666 with p < 0.001, 56 calls, 5 s
+CD14 Mono: q = 20, 1,707 with p < 0.001, 81 calls, 16 s
+CD4 CTL: q = 10, 565 with p < 0.001, 36 calls, 4 s
+CD16 Mono: q = 20, 1,145 with p < 0.001, 54 calls, 10 s
+NK_CD56bright: q = 10, 293 with p < 0.001, 24 calls, 2 s
+MAIT: q = 10, 379 with p < 0.001, 45 calls, 2 s
+bulk: q = 82, 14,578 with p < 0.001, 1,438 calls, 90 s
 
-3,878 calls (BY < 5 %) in 2,624 (gene, donor) pairs; 27% under-expression
+4,104 calls (BY < 5 %) in 2,855 (gene, donor) pairs; 26% under-expression; 367 genotype-discordant
+genotype-discordant calls by gene: {'RPS26': 54, 'RPS18': 48, 'SNHG5': 19, 'PLP2': 11, 'GAS5': 8, 'EIF5A': 8, 'CTSW': 6, 'RPL8': 6, 'RPS3A': 6, 'MYOM2': 6, 'HLA-DQB1': 5, 'SMDT1': 5}
                    n  under
 cell_type                  
-B intermediate   345   0.16
-B memory         294   0.18
-B naive          381   0.25
-CD14 Mono         88   0.22
-CD16 Mono         57   0.28
-CD4 CTL           39   0.15
-CD4 Naive        246   0.39
-CD4 TCM          312   0.36
-CD4 TEM           67   0.49
-CD8 Naive         95   0.49
-CD8 TCM           68   0.32
-CD8 TEM          269   0.30
-MAIT              60   0.28
-NK               185   0.34
-NK_CD56bright     25   0.32
-Treg              48   0.42
-bulk            1244   0.23
-gdT               55   0.35
+B intermediate   330   0.17
+B memory         282   0.17
+B naive          401   0.24
+CD14 Mono         81   0.22
+CD16 Mono         54   0.26
+CD4 CTL           36   0.17
+CD4 Naive        283   0.37
+CD4 TCM          335   0.33
+CD4 TEM           57   0.47
+CD8 Naive         95   0.44
+CD8 TCM           58   0.26
+CD8 TEM          266   0.31
+MAIT              45   0.24
+NK               211   0.31
+NK_CD56bright     24   0.25
+Treg              52   0.38
+bulk            1438   0.24
+gdT               56   0.27

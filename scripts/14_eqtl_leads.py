@@ -1,4 +1,4 @@
-"""Lead-eQTL genotypes for every tested (cell type, gene): the covariates of the genotype-aware test (02 / 04 --eqtl).
+"""Lead-eQTL genotypes for every tested (cell type, gene): the covariates of the genotype-aware test (02, 04, 07, 10).
 
 Known eQTLs as in scripts/06_eqtl_adjusted.py: eQTL Catalogue r7 SuSiE credible sets of OneK1K, lead variant =
 highest PIP per credible set. Per tested (cell type, gene) of data/outliers/tested.parquet, up to --max-leads

@@ -1,0 +1,95 @@
+CD4 TCM: 981 donors, 6,793 genes
+CD4 Naive: 981 donors, 6,118 genes
+CD8 TEM: 981 donors, 4,837 genes
+NK: 980 donors, 5,072 genes
+B naive: 965 donors, 1,891 genes
+CD4 TEM: 961 donors, 1,158 genes
+Treg: 960 donors, 718 genes
+B memory: 958 donors, 1,145 genes
+B intermediate: 933 donors, 981 genes
+CD8 Naive: 919 donors, 1,954 genes
+CD8 TCM: 870 donors, 676 genes
+gdT: 843 donors, 717 genes
+CD14 Mono: 810 donors, 2,196 genes
+CD4 CTL: 702 donors, 726 genes
+CD16 Mono: 695 donors, 1,616 genes
+NK_CD56bright: 626 donors, 366 genes
+MAIT: 557 donors, 511 genes
+clean CD4 TCM: q = 30, 27 s, median calls / donor 0
+clean CD4 Naive: q = 20, 25 s, median calls / donor 0
+clean CD8 TEM: q = 20, 20 s, median calls / donor 0
+clean NK: q = 30, 21 s, median calls / donor 0
+clean B naive: q = 20, 9 s, median calls / donor 0
+clean CD4 TEM: q = 45, 5 s, median calls / donor 0
+clean Treg: q = 30, 3 s, median calls / donor 0
+clean B memory: q = 30, 5 s, median calls / donor 0
+clean B intermediate: q = 20, 4 s, median calls / donor 0
+clean CD8 Naive: q = 20, 8 s, median calls / donor 0
+clean CD8 TCM: q = 10, 2 s, median calls / donor 0
+clean gdT: q = 10, 3 s, median calls / donor 0
+clean CD14 Mono: q = 20, 8 s, median calls / donor 0
+clean CD4 CTL: q = 10, 2 s, median calls / donor 0
+clean CD16 Mono: q = 20, 5 s, median calls / donor 0
+clean NK_CD56bright: q = 10, 1 s, median calls / donor 0
+clean MAIT: q = 10, 1 s, median calls / donor 0
+clean bulk: q = 90, 44 s, median calls / donor 1
+injected CD4 TCM: q = 30, 28 s, median calls / donor 0
+injected CD4 Naive: q = 20, 25 s, median calls / donor 0
+injected CD8 TEM: q = 20, 21 s, median calls / donor 0
+injected NK: q = 30, 21 s, median calls / donor 0
+injected B naive: q = 20, 8 s, median calls / donor 0
+injected CD4 TEM: q = 45, 5 s, median calls / donor 0
+injected Treg: q = 30, 3 s, median calls / donor 0
+injected B memory: q = 30, 5 s, median calls / donor 0
+injected B intermediate: q = 20, 4 s, median calls / donor 0
+injected CD8 Naive: q = 20, 8 s, median calls / donor 0
+injected CD8 TCM: q = 10, 2 s, median calls / donor 0
+injected gdT: q = 10, 3 s, median calls / donor 0
+injected CD14 Mono: q = 20, 8 s, median calls / donor 0
+injected CD4 CTL: q = 10, 2 s, median calls / donor 0
+injected CD16 Mono: q = 20, 5 s, median calls / donor 0
+injected NK_CD56bright: q = 10, 1 s, median calls / donor 0
+injected MAIT: q = 10, 1 s, median calls / donor 0
+injected bulk: q = 90, 44 s, median calls / donor 1
+                share_median  recall_type  ...  down_type  down_bulk
+cell_type                                  ...                      
+CD4 TCM                0.250        0.310  ...      0.071      0.000
+CD4 Naive              0.211        0.422  ...      0.150      0.000
+NK                     0.084        0.335  ...      0.067      0.000
+CD8 TEM                0.081        0.355  ...      0.119      0.000
+B naive                0.037        0.368  ...      0.084      0.000
+CD8 Naive              0.035        0.390  ...      0.136      0.000
+B memory               0.024        0.402  ...      0.119      0.000
+CD4 TEM                0.022        0.342  ...      0.079      0.000
+CD14 Mono              0.022        0.450  ...      0.175      0.011
+CD16 Mono              0.018        0.358  ...      0.107      0.000
+B intermediate         0.017        0.388  ...      0.086      0.000
+Treg                   0.015        0.350  ...      0.084      0.000
+CD8 TCM                0.014        0.320  ...      0.103      0.000
+gdT                    0.011        0.390  ...      0.103      0.000
+CD4 CTL                0.010        0.362  ...      0.119      0.005
+MAIT                   0.008        0.338  ...      0.081      0.000
+NK_CD56bright          0.006        0.308  ...      0.074      0.000
+
+[17 rows x 7 columns]
+              test  donors  genes  ...  calls_mean  calls_max  frac_p_lt_1e4
+0          CD4 TCM     981   6793  ...        0.32         11           1.96
+1        CD4 Naive     981   6118  ...        0.25         14           1.78
+2          CD8 TEM     981   4837  ...        0.27         55           1.98
+3               NK     980   5072  ...        0.19          7           1.74
+4          B naive     965   1891  ...        0.39         61           3.24
+5          CD4 TEM     961   1158  ...        0.07          3           1.94
+6             Treg     960    718  ...        0.05          2           2.16
+7         B memory     958   1145  ...        0.31        109           3.81
+8   B intermediate     933    981  ...        0.37         53           5.01
+9        CD8 Naive     919   1954  ...        0.10          5           1.82
+10         CD8 TCM     870    676  ...        0.08          4           2.47
+11             gdT     843    717  ...        0.07          6           2.51
+12       CD14 Mono     810   2196  ...        0.11          6           1.94
+13         CD4 CTL     702    726  ...        0.06          4           2.16
+14       CD16 Mono     695   1616  ...        0.08          3           1.90
+15   NK_CD56bright     626    366  ...        0.04          2           2.58
+16            MAIT     557    511  ...        0.11         10           3.55
+17            bulk     981  11142  ...        1.27         99           3.70
+
+[18 rows x 7 columns]

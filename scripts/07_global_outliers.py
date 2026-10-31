@@ -17,11 +17,12 @@ Recall per injection, calls BY < 5 %:
 The calibration of pooled vs separate calls is read from benchmark 1's clean p-values (results/bench/clean_*).
 
 With --trim the cell-type tests use the leave-top-cell-out pseudobulk as in 02 --trim; outputs get _trim. SVD ranks
-as in 02 (paths.svd_ranks); --gd: Gavish-Donoho everywhere, outputs get _gd.
+as in 02 (paths.svd_ranks); --gd: Gavish-Donoho everywhere, outputs get _gd. Lead-eQTL genotypes in the
+expectation as in 02; --no-eqtl: without, outputs get _noeqtl.
 
 Writes results/bench_global/truth.parquet, results/global_vs_celltype.csv (recall by scope and fold change),
 results/global_clean_calls.csv. Needs results/bench/ from 02 (results/bench_trim/ with --trim).
-Usage: python scripts/07_global_outliers.py [--seed 0] [--per-scope 1200] [--trim] [--gd]
+Usage: python scripts/07_global_outliers.py [--seed 0] [--per-scope 1200] [--trim] [--gd] [--no-eqtl]
 """
 import argparse
 import time
@@ -30,6 +31,7 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
+from sc_outlier.genotypes import cis_covariates
 from sc_outlier.methods import calls_by, calls_by_pooled, nb_expression, trim_top_cell
 from sc_outlier.paths import RESULTS, pseudobulk_files, svd_ranks
 
@@ -40,9 +42,10 @@ p.add_argument("--min-cells", type=int, default=5)
 p.add_argument("--min-donors", type=int, default=500)
 p.add_argument("--trim", action="store_true")
 p.add_argument("--gd", action="store_true")
+p.add_argument("--no-eqtl", action="store_true")
 args = p.parse_args()
 rng = np.random.default_rng(args.seed)
-SUF = "_trim" * args.trim + "_gd" * args.gd
+SUF = "_trim" * args.trim + "_gd" * args.gd + "_noeqtl" * args.no_eqtl
 Q = {} if args.gd else svd_ranks()
 OUT = RESULTS / f"bench_global{SUF}"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -135,16 +138,17 @@ print(f"{len(truth):,} injections; cell-type tests changed per injection (median
 
 
 # --- tests -----------------------------------------------------------------------------------------
-def run(name, X):
+def run(name, X, gene_ix, donor_ids):
     t0 = time.time()
-    P, q = nb_expression(X, q=Q.get(name, "auto"))
+    P, q = nb_expression(X, q=Q.get(name, "auto"), cis=cis_covariates(name, gene_ix, donor_ids) if not args.no_eqtl else None)
     print(f"{name}: q = {q}, {time.time() - t0:.0f} s", flush=True)
     return P
 
 
 keep_b = gene_filter(B)
-P = {t: run(t, trim_top_cell(inj[t], mats[t]["X"], mats[t]["top"]) if args.trim else inj[t]) for t in types}
-Pb = run("bulk", Binj[keep_b])
+P = {t: run(t, trim_top_cell(inj[t], mats[t]["X"], mats[t]["top"]) if args.trim else inj[t], mats[t]["genes"],
+             mats[t]["donors"]) for t in types}
+Pb = run("bulk", Binj[keep_b], np.flatnonzero(keep_b), np.array(donors))
 sep = {t: calls_by(P[t]) for t in types}
 pooled = calls_by_pooled({t: (P[t], mats[t]["donors"]) for t in types})
 callsb = calls_by(Pb)
