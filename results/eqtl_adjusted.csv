@@ -1,0 +1,433 @@
+tier,scope,direction,analysis,n,stat,maf,ratio,lo,hi
+call (BY < 5 %),cell types,under,A: no known eQTL,92,minor alleles,1-5%,0.7823235249740508,0.4552390726000531,1.263349821620014
+call (BY < 5 %),cell types,under,A: no known eQTL,92,minor alleles,5-10%,0.5586144329095832,0.2151111435947742,1.0268579448848174
+call (BY < 5 %),cell types,under,A: no known eQTL,92,minor alleles,10-25%,1.5025129345623864,1.036866568551789,1.8671719770999047
+call (BY < 5 %),cell types,under,A: no known eQTL,92,minor alleles,25-50%,0.9398075381156529,0.7378334829456562,1.086499116823305
+call (BY < 5 %),cell types,under,A: no known eQTL,92,hom. minor,1-5%,2.45563265206499,0.0,8.475186328895244
+call (BY < 5 %),cell types,under,A: no known eQTL,92,hom. minor,5-10%,1.5903606433606277,0.10854641816404889,5.202447701953856
+call (BY < 5 %),cell types,under,A: no known eQTL,92,hom. minor,10-25%,3.8357792393897157,1.1882102205453087,6.739637504914071
+call (BY < 5 %),cell types,under,A: no known eQTL,92,hom. minor,25-50%,1.2163216720698293,0.5208097863259558,1.9376283336085236
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,minor alleles,1-5%,2.5363449583571223,1.4907147504874363,3.8908968254085
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,minor alleles,5-10%,1.4371404578033027,1.0090352877139153,1.9714742815110529
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,minor alleles,10-25%,1.5330275018909358,1.0163494276658767,2.1744075187223033
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,minor alleles,25-50%,1.1508070434047883,0.9531676455733804,1.4216660816529771
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,hom. minor,1-5%,34.989145112219255,4.491274624912654,85.78839414628601
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,hom. minor,5-10%,5.237103738299299,2.0331288543690658,9.462865449951986
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,hom. minor,10-25%,4.187638175205943,2.3776355622604273,6.41518159382948
+call (BY < 5 %),cell types,under,"B: eQTL genes, unmatched",128,hom. minor,25-50%,2.0913804029642002,1.439685584647965,3.0335650980465765
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,minor alleles,1-5%,1.2742924529525614,0.8612656058988728,1.889573454370799
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,minor alleles,5-10%,1.0147301537855593,0.663194163353359,1.4761683157224452
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,minor alleles,10-25%,1.344501673045174,0.8490953407595613,2.0548749690582855
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,minor alleles,25-50%,1.2449509789899482,1.0046789683569453,1.5176921660341114
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,hom. minor,1-5%,0.7555292166030988,0.0,2.4943517856479778
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,hom. minor,5-10%,0.32970442852921966,0.0,0.9266689448320585
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,hom. minor,10-25%,1.2518779814824397,0.797803033484014,2.275720525100573
+call (BY < 5 %),cell types,under,"B: eQTL genes, genotype-matched",105,hom. minor,25-50%,1.7005632918876306,1.1143785433074804,2.52056802240497
+call (BY < 5 %),cell types,over,A: no known eQTL,378,minor alleles,1-5%,1.010148469725796,0.778406146978691,1.338258280010931
+call (BY < 5 %),cell types,over,A: no known eQTL,378,minor alleles,5-10%,1.2462519777566399,0.8442957750276785,1.756867057090584
+call (BY < 5 %),cell types,over,A: no known eQTL,378,minor alleles,10-25%,1.131685558891689,0.9928611613862072,1.2772928968249853
+call (BY < 5 %),cell types,over,A: no known eQTL,378,minor alleles,25-50%,1.0201749865811593,0.957493216911753,1.0927256756063093
+call (BY < 5 %),cell types,over,A: no known eQTL,378,hom. minor,1-5%,1.6308269667403268,0.0,5.124760201393641
+call (BY < 5 %),cell types,over,A: no known eQTL,378,hom. minor,5-10%,2.858395459836302,0.2663274975545586,8.233952836010717
+call (BY < 5 %),cell types,over,A: no known eQTL,378,hom. minor,10-25%,1.3109327963631616,0.643365584018796,2.293629657922775
+call (BY < 5 %),cell types,over,A: no known eQTL,378,hom. minor,25-50%,1.0891372541348383,0.8401238290746603,1.3682835618246416
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,minor alleles,1-5%,1.6009314947870157,1.1760713082764285,2.059035412776959
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,minor alleles,5-10%,1.0977966724236694,0.878825601535607,1.3377214054569804
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,minor alleles,10-25%,1.1738345625445628,1.0873384217775828,1.2669306633474549
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,minor alleles,25-50%,0.9522542744395839,0.908048254732682,0.999886419637497
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,hom. minor,1-5%,2.444531314781207,0.12624703705486207,6.946164282315035
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,hom. minor,5-10%,2.2867409877663936,0.6909448159403813,4.404342784261545
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,hom. minor,10-25%,1.8557737197210449,1.379447506369992,2.418847052407635
+call (BY < 5 %),cell types,over,"B: eQTL genes, unmatched",545,hom. minor,25-50%,1.2180387242448802,1.0346587676838317,1.4102548598214697
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,minor alleles,1-5%,1.2422899503791993,0.9670386195692445,1.5958578498222022
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,minor alleles,5-10%,1.1381474529892623,0.8914531158368543,1.3671098978434877
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,minor alleles,10-25%,1.0781692372621858,1.0145298186049663,1.1577479766434595
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,minor alleles,25-50%,0.9597304339619886,0.9301254435816589,0.9927972405960533
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,hom. minor,1-5%,0.2562470938307916,0.041596473215334794,0.5446571997022733
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,hom. minor,5-10%,1.98175989687858,0.3696431468756915,4.133453725859395
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,hom. minor,10-25%,1.32864704817924,1.036795367075539,1.649815461192434
+call (BY < 5 %),cell types,over,"B: eQTL genes, genotype-matched",528,hom. minor,25-50%,1.0121548616788583,0.9058959996415366,1.114726524080141
+call (BY < 5 %),cell types,both,A: no known eQTL,470,minor alleles,1-5%,0.9823474074583691,0.7791603658618229,1.2777436514290805
+call (BY < 5 %),cell types,both,A: no known eQTL,470,minor alleles,5-10%,1.1692350103194795,0.8165789331405967,1.55104462142567
+call (BY < 5 %),cell types,both,A: no known eQTL,470,minor alleles,10-25%,1.1713004439294172,1.0494338788193467,1.325915731939341
+call (BY < 5 %),cell types,both,A: no known eQTL,470,minor alleles,25-50%,1.008831317327435,0.9475518328756324,1.0744098123946213
+call (BY < 5 %),cell types,both,A: no known eQTL,470,hom. minor,1-5%,1.7414908101348843,0.05214421446169386,5.1470520194318885
+call (BY < 5 %),cell types,both,A: no known eQTL,470,hom. minor,5-10%,2.716882352532851,0.3738088333663122,7.60296860450191
+call (BY < 5 %),cell types,both,A: no known eQTL,470,hom. minor,10-25%,1.6026209128623778,0.8997551092808623,2.669789973744857
+call (BY < 5 %),cell types,both,A: no known eQTL,470,hom. minor,25-50%,1.1077804470021775,0.853565973918357,1.3839120265819014
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,minor alleles,1-5%,1.7595980771640392,1.320047019757907,2.1860317561892497
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,minor alleles,5-10%,1.1441935282318445,0.9345838812290657,1.3627628718196816
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,minor alleles,10-25%,1.2212907787276575,1.1119172498737249,1.3376625224853684
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,minor alleles,25-50%,0.9748842699569452,0.9268338980281615,1.030597412762451
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,hom. minor,1-5%,7.387716434992076,1.7295639329347332,15.574455263674265
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,hom. minor,5-10%,2.712912813464844,1.2851387991475562,4.511594761891781
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,hom. minor,10-25%,2.1660390691315103,1.667027741544011,2.7299651058373606
+call (BY < 5 %),cell types,both,"B: eQTL genes, unmatched",673,hom. minor,25-50%,1.3276728701022393,1.1519198867102367,1.519762042987352
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,minor alleles,1-5%,1.247373936600487,0.9946892520954984,1.530247353938698
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,minor alleles,5-10%,1.1215088567520453,0.9157158755554902,1.3298629865699483
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,minor alleles,10-25%,1.108000846668334,1.019033401352981,1.2205447682972272
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,minor alleles,25-50%,0.9863037367292591,0.9498383995790857,1.029619239664712
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,hom. minor,1-5%,0.328639552862237,0.10101181933245387,0.6381090090815973
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,hom. minor,5-10%,1.8020655695756227,0.39042373395153,3.6302994071869237
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,hom. minor,10-25%,1.3142697325373593,1.0441617217995125,1.6235620294606739
+call (BY < 5 %),cell types,both,"B: eQTL genes, genotype-matched",633,hom. minor,25-50%,1.086208372425037,0.9873688197773711,1.2091808001032982
+call (BY < 5 %),bulk,under,A: no known eQTL,107,minor alleles,1-5%,1.0233410589743166,0.5363164897737613,1.6309993765341428
+call (BY < 5 %),bulk,under,A: no known eQTL,107,minor alleles,5-10%,0.9286214988823339,0.29946500037238877,1.9772276672532083
+call (BY < 5 %),bulk,under,A: no known eQTL,107,minor alleles,10-25%,1.21255964660088,0.8946987731028221,1.6061484994660469
+call (BY < 5 %),bulk,under,A: no known eQTL,107,minor alleles,25-50%,0.9498931017586926,0.806291636814082,1.054791685386599
+call (BY < 5 %),bulk,under,A: no known eQTL,107,hom. minor,1-5%,2.187938744529006,0.0,6.442591246401866
+call (BY < 5 %),bulk,under,A: no known eQTL,107,hom. minor,5-10%,2.106536967121596,0.24128303877074128,4.526415493003139
+call (BY < 5 %),bulk,under,A: no known eQTL,107,hom. minor,10-25%,3.0067907577005943,1.0660117989780924,5.528508889997512
+call (BY < 5 %),bulk,under,A: no known eQTL,107,hom. minor,25-50%,1.1640224290952073,0.5834029916652691,1.6732679296228519
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,minor alleles,1-5%,1.4396485290601468,0.750343655839879,2.3772461090355494
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,minor alleles,5-10%,1.677830425235712,1.0509683441572681,2.472261391862608
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,minor alleles,10-25%,1.244701851218953,0.912125255422491,1.594219356868515
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,minor alleles,25-50%,0.972661887422722,0.7654780806494256,1.2431958268352497
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,hom. minor,1-5%,22.79223144631139,3.1011698233240548,54.886450105921675
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,hom. minor,5-10%,8.525686382154097,3.1261034982840723,16.55204711405647
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,hom. minor,10-25%,2.8697797179168423,1.5239722312673578,4.969450879871716
+call (BY < 5 %),bulk,under,"B: eQTL genes, unmatched",102,hom. minor,25-50%,1.5061264906692662,0.9812842540210668,2.3553614163209575
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,minor alleles,1-5%,0.6117293413319708,0.41437925624641897,0.8349268719876762
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,minor alleles,5-10%,1.0352344653926675,0.6271722019721432,1.5441921926973696
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,minor alleles,10-25%,0.8751323491266758,0.6911819966257596,1.0666479279863532
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,minor alleles,25-50%,1.0505335500362307,0.8843814848296533,1.2178436138890896
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,hom. minor,1-5%,0.0,0.0,0.0
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,hom. minor,5-10%,1.036013260476322,0.0,3.1013375303834514
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,hom. minor,10-25%,0.8319755239141822,0.5056323131600442,1.2131867411655166
+call (BY < 5 %),bulk,under,"B: eQTL genes, genotype-matched",85,hom. minor,25-50%,1.4226701376367994,1.027535487288239,1.8753880680574209
+call (BY < 5 %),bulk,over,A: no known eQTL,291,minor alleles,1-5%,1.1565601243411157,0.8513741238696152,1.5407514651383911
+call (BY < 5 %),bulk,over,A: no known eQTL,291,minor alleles,5-10%,1.1703830227589769,0.8796961676526875,1.5390546918132748
+call (BY < 5 %),bulk,over,A: no known eQTL,291,minor alleles,10-25%,1.1432731390059576,0.9667953739966388,1.3362858639158077
+call (BY < 5 %),bulk,over,A: no known eQTL,291,minor alleles,25-50%,1.0009881379147583,0.9255687778179464,1.0888222764879762
+call (BY < 5 %),bulk,over,A: no known eQTL,291,hom. minor,1-5%,2.780465076441189,0.17971266701652194,8.227359124839474
+call (BY < 5 %),bulk,over,A: no known eQTL,291,hom. minor,5-10%,1.3068928489135472,0.482010274980969,2.5009405667709688
+call (BY < 5 %),bulk,over,A: no known eQTL,291,hom. minor,10-25%,1.553710929493546,0.9345361957195235,2.3235886702293795
+call (BY < 5 %),bulk,over,A: no known eQTL,291,hom. minor,25-50%,0.9966261973239571,0.7847263920923891,1.2379929579303564
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,minor alleles,1-5%,1.5368963825612865,1.1078093847997599,2.0265469560760567
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,minor alleles,5-10%,1.2712643257372502,1.0124829084027733,1.5187042955881935
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,minor alleles,10-25%,1.405924330569128,1.23182911924325,1.626624279858414
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,minor alleles,25-50%,1.1089129084003426,1.0168067688999438,1.2066015767885856
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,hom. minor,1-5%,10.560056341843893,1.401287076040746,24.01760592127632
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,hom. minor,5-10%,2.321058033120496,0.8803123195662146,4.0610196627484285
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,hom. minor,10-25%,2.1196451080186063,1.3770790924403622,3.05179113786727
+call (BY < 5 %),bulk,over,"B: eQTL genes, unmatched",276,hom. minor,25-50%,1.4199471272709014,1.1388952847194036,1.6891812362077625
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,minor alleles,1-5%,1.0847447209470438,0.817979795601514,1.3970401020749474
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,minor alleles,5-10%,0.9829891312482649,0.809542166987261,1.1748250001516984
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,minor alleles,10-25%,1.0983578323597358,0.9918781723262465,1.2259021118614106
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,minor alleles,25-50%,0.9966598215688917,0.9421808123792439,1.0593132997282897
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,hom. minor,1-5%,0.4923916340861276,0.048082140322257216,1.291146773683418
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,hom. minor,5-10%,0.6153649748252235,0.21206329741235078,1.1834636853441396
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,hom. minor,10-25%,1.0560099772894023,0.7820687533410718,1.4307894793544589
+call (BY < 5 %),bulk,over,"B: eQTL genes, genotype-matched",254,hom. minor,25-50%,1.097212072822673,0.9416420485437962,1.261449503801728
+call (BY < 5 %),bulk,both,A: no known eQTL,398,minor alleles,1-5%,1.1225198100861162,0.8457245288433594,1.4076711537951432
+call (BY < 5 %),bulk,both,A: no known eQTL,398,minor alleles,5-10%,1.108517422690287,0.7827175539099417,1.4801059935247656
+call (BY < 5 %),bulk,both,A: no known eQTL,398,minor alleles,10-25%,1.1607499423649852,1.0128823786927545,1.316081755613112
+call (BY < 5 %),bulk,both,A: no known eQTL,398,minor alleles,25-50%,0.987863032351739,0.9254073994750387,1.0542378331358628
+call (BY < 5 %),bulk,both,A: no known eQTL,398,hom. minor,1-5%,2.6157261202612454,0.37065402200229025,6.5754503596512475
+call (BY < 5 %),bulk,both,A: no known eQTL,398,hom. minor,5-10%,1.50636415881591,0.6760095421706028,2.5083733747105144
+call (BY < 5 %),bulk,both,A: no known eQTL,398,hom. minor,10-25%,1.9157318285804226,1.2295348284833707,2.7546602493182544
+call (BY < 5 %),bulk,both,A: no known eQTL,398,hom. minor,25-50%,1.0369395055546728,0.8236846620905519,1.2657344435263942
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,minor alleles,1-5%,1.517823426545732,1.1356598099667958,1.9610585580418285
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,minor alleles,5-10%,1.3313269885619392,1.1137528923662066,1.590006707552845
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,minor alleles,10-25%,1.3745336260521828,1.2168136576692656,1.5723106389273327
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,minor alleles,25-50%,1.0843955481302376,0.9966367893062937,1.1731745132199103
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,hom. minor,1-5%,13.066311445222773,3.908949239789917,25.75319640496882
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,hom. minor,5-10%,3.278922562451488,1.6793673233210438,5.191177691708907
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,hom. minor,10-25%,2.2714816918918044,1.563971388071719,3.095821934717115
+call (BY < 5 %),bulk,both,"B: eQTL genes, unmatched",378,hom. minor,25-50%,1.4353800643884478,1.1943098850553449,1.7261555412706207
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,minor alleles,1-5%,1.0094851133099552,0.7905754846468073,1.2733386817457641
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,minor alleles,5-10%,0.9896219454977419,0.8190000605728192,1.1711198165921621
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,minor alleles,10-25%,1.0599434689587013,0.9674430404219483,1.16273034247252
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,minor alleles,25-50%,1.0042987278701059,0.9476402476543356,1.0599078758792564
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,hom. minor,1-5%,0.3402456958568992,0.04173582879223014,0.9402483807655175
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,hom. minor,5-10%,0.6763947118920715,0.26199707580587944,1.2243495059208431
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,hom. minor,10-25%,1.0077394722218889,0.7665211423346349,1.307774983260964
+call (BY < 5 %),bulk,both,"B: eQTL genes, genotype-matched",339,hom. minor,25-50%,1.1426324277926976,0.9949053522225471,1.310134010421403
+p < 1e-5,cell types,under,A: no known eQTL,112,minor alleles,1-5%,0.7741899772048171,0.49219252922916346,1.1513597367792432
+p < 1e-5,cell types,under,A: no known eQTL,112,minor alleles,5-10%,0.8851842728067746,0.4264079014197229,1.4629719580679366
+p < 1e-5,cell types,under,A: no known eQTL,112,minor alleles,10-25%,1.430362147175154,1.0741455704653584,1.7297792001294383
+p < 1e-5,cell types,under,A: no known eQTL,112,minor alleles,25-50%,0.9521132190317131,0.7924415925165663,1.0674829396698797
+p < 1e-5,cell types,under,A: no known eQTL,112,hom. minor,1-5%,2.0053596562190905,0.0,6.789926638060689
+p < 1e-5,cell types,under,A: no known eQTL,112,hom. minor,5-10%,3.5749375291118266,0.17439064475160673,10.223089130073017
+p < 1e-5,cell types,under,A: no known eQTL,112,hom. minor,10-25%,3.0991704020640043,1.0910863266397774,5.394201087127485
+p < 1e-5,cell types,under,A: no known eQTL,112,hom. minor,25-50%,1.1071600669840644,0.5793172357055607,1.7187854171617694
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,minor alleles,1-5%,2.200386579409301,1.327095888052413,3.302581392989085
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,minor alleles,5-10%,1.6515208354039643,1.179347832524757,2.2506258903530934
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,minor alleles,10-25%,1.3567251633511794,0.9620225723256134,1.7989603452890048
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,minor alleles,25-50%,1.0744789461639443,0.9242918835746052,1.2580074908847756
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,hom. minor,1-5%,25.21937549359999,4.138230875084548,58.12407397391368
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,hom. minor,5-10%,11.14760438884963,5.831692015324735,18.56149825425904
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,hom. minor,10-25%,4.1678718993155055,2.753667630454556,6.115149173456674
+p < 1e-5,cell types,under,"B: eQTL genes, unmatched",178,hom. minor,25-50%,1.9340416237522084,1.4893982347919013,2.546942906275188
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,minor alleles,1-5%,1.13684389615342,0.8408455697293802,1.5991660175004003
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,minor alleles,5-10%,0.9252440050823616,0.6303039130506704,1.3094411959895216
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,minor alleles,10-25%,1.1740523671185017,0.7833027089098432,1.7436701473521998
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,minor alleles,25-50%,1.1880114277504634,1.0138295218917661,1.4070249009500801
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,hom. minor,1-5%,0.5754669000812532,0.0,1.614730292689813
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,hom. minor,5-10%,0.5570471173684639,0.0,1.209033405508768
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,hom. minor,10-25%,1.1942343047170205,0.8104450442554617,1.9521615980322253
+p < 1e-5,cell types,under,"B: eQTL genes, genotype-matched",138,hom. minor,25-50%,1.729353749430826,1.2264663042799835,2.4109377888913692
+p < 1e-5,cell types,over,A: no known eQTL,531,minor alleles,1-5%,1.0757400255608323,0.9060963324626199,1.3048094882339552
+p < 1e-5,cell types,over,A: no known eQTL,531,minor alleles,5-10%,1.2871767768002744,0.9516408563534683,1.6853112445427096
+p < 1e-5,cell types,over,A: no known eQTL,531,minor alleles,10-25%,1.0876227178657745,0.97909259125025,1.1989616304512094
+p < 1e-5,cell types,over,A: no known eQTL,531,minor alleles,25-50%,1.006470417179733,0.9545376672108737,1.059444255982653
+p < 1e-5,cell types,over,A: no known eQTL,531,hom. minor,1-5%,1.8876627089274245,0.10420325526559694,4.732061579426503
+p < 1e-5,cell types,over,A: no known eQTL,531,hom. minor,5-10%,2.0674472563380117,0.33435502816057755,5.563451943868223
+p < 1e-5,cell types,over,A: no known eQTL,531,hom. minor,10-25%,1.1192078354812611,0.6918422777984291,1.7217222929916964
+p < 1e-5,cell types,over,A: no known eQTL,531,hom. minor,25-50%,1.0293350344469898,0.846325206502495,1.2312526313057512
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,minor alleles,1-5%,1.583683623423314,1.2486082262061036,1.9824382356240264
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,minor alleles,5-10%,1.2866161657697854,1.0315993771434193,1.58578196417493
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,minor alleles,10-25%,1.1919672606959837,1.1022615571774792,1.280424002072371
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,minor alleles,25-50%,0.9960329883565521,0.9423824905063752,1.0600468274731996
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,hom. minor,1-5%,2.6360304774568615,0.45204786330176683,6.316866953957598
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,hom. minor,5-10%,4.92281205076577,1.9018561572300878,8.447253860374138
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,hom. minor,10-25%,2.157286898289875,1.6476329667853418,2.6973601623344674
+p < 1e-5,cell types,over,"B: eQTL genes, unmatched",698,hom. minor,25-50%,1.2699971486487023,1.1138774224222714,1.4283175135406991
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,minor alleles,1-5%,1.1890126501838736,0.9654221715624756,1.448925015943477
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,minor alleles,5-10%,1.2692832958739313,1.0164069515017264,1.5752004541371791
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,minor alleles,10-25%,1.0696525172202573,1.0032470507979672,1.151029452671861
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,minor alleles,25-50%,0.9975709177805848,0.9523808771542389,1.0560136164765317
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,hom. minor,1-5%,0.3779122555566921,0.12506406673956313,0.7076073456455674
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,hom. minor,5-10%,4.088440030901573,1.5662599065905531,7.471520798711044
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,hom. minor,10-25%,1.4323193953498132,1.170639832842545,1.762214187177705
+p < 1e-5,cell types,over,"B: eQTL genes, genotype-matched",675,hom. minor,25-50%,1.059963244200985,0.965678960154968,1.1542031559648371
+p < 1e-5,cell types,both,A: no known eQTL,643,minor alleles,1-5%,1.0432249254045582,0.8765027039301023,1.2443558649962734
+p < 1e-5,cell types,both,A: no known eQTL,643,minor alleles,5-10%,1.2457096071425025,0.9520502677670607,1.5964369517882946
+p < 1e-5,cell types,both,A: no known eQTL,643,minor alleles,10-25%,1.1225042203340907,1.0188945823914735,1.2237152756075391
+p < 1e-5,cell types,both,A: no known eQTL,643,minor alleles,25-50%,0.9996288317315187,0.9514971820901783,1.0494258601381663
+p < 1e-5,cell types,both,A: no known eQTL,643,hom. minor,1-5%,1.901367174409987,0.13829217628282603,4.494276723573485
+p < 1e-5,cell types,both,A: no known eQTL,643,hom. minor,5-10%,2.2301341473416945,0.4491839542681387,5.356755999527491
+p < 1e-5,cell types,both,A: no known eQTL,643,hom. minor,10-25%,1.334817364833744,0.8793967665683784,1.9393507982183005
+p < 1e-5,cell types,both,A: no known eQTL,643,hom. minor,25-50%,1.0394518169455575,0.8502637910329818,1.2464869219373176
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,minor alleles,1-5%,1.6878445703576832,1.3532275855400282,2.0555846890163085
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,minor alleles,5-10%,1.3399783196966606,1.1091113493468023,1.6121204017807833
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,minor alleles,10-25%,1.216905850832634,1.118011073221831,1.3191743360027555
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,minor alleles,25-50%,1.0054142878535763,0.954628992821668,1.0675759133403873
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,hom. minor,1-5%,6.368386947485469,1.9230339898002002,12.396977218339348
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,hom. minor,5-10%,5.885763275864099,3.2672382443852706,9.218942055110565
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,hom. minor,10-25%,2.4652097563517685,1.987318150096696,2.999055051297288
+p < 1e-5,cell types,both,"B: eQTL genes, unmatched",876,hom. minor,25-50%,1.3586554990619761,1.1964341246703776,1.524698451063852
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,minor alleles,1-5%,1.1806067357154255,0.976842755350567,1.4023767923196955
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,minor alleles,5-10%,1.2294046311882163,1.0109609412605716,1.5134725799364515
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,minor alleles,10-25%,1.0812556354936245,1.002957284089385,1.1702855571864592
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,minor alleles,25-50%,1.0148536174314695,0.9693958934618556,1.068688769674182
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,hom. minor,1-5%,0.41112059826385566,0.17943048425506894,0.7105568137673649
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,hom. minor,5-10%,3.7523465219452046,1.4386148780305568,6.649735079399439
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,hom. minor,10-25%,1.3931220624780705,1.1580861400046911,1.69564267043598
+p < 1e-5,cell types,both,"B: eQTL genes, genotype-matched",813,hom. minor,25-50%,1.125388036356834,1.0309958488553435,1.2349904105838343
+p < 1e-5,bulk,under,A: no known eQTL,170,minor alleles,1-5%,0.9788250229078702,0.6565099659505763,1.3642784983519276
+p < 1e-5,bulk,under,A: no known eQTL,170,minor alleles,5-10%,0.9716709018665389,0.536160420255171,1.6360923253583675
+p < 1e-5,bulk,under,A: no known eQTL,170,minor alleles,10-25%,1.1277957616737864,0.8780167815371637,1.4184069385611375
+p < 1e-5,bulk,under,A: no known eQTL,170,minor alleles,25-50%,0.9528833318363172,0.8545020100175676,1.027118109355377
+p < 1e-5,bulk,under,A: no known eQTL,170,hom. minor,1-5%,5.456600253725238,1.4739237238832477,10.570596291018612
+p < 1e-5,bulk,under,A: no known eQTL,170,hom. minor,5-10%,2.664739272652349,0.49072431865216737,5.144781034099613
+p < 1e-5,bulk,under,A: no known eQTL,170,hom. minor,10-25%,2.234749345424654,0.9705143636693598,3.784575763295997
+p < 1e-5,bulk,under,A: no known eQTL,170,hom. minor,25-50%,0.944710135389277,0.6006085475571329,1.3035344271242164
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,minor alleles,1-5%,1.4252979360617544,0.9368635079151382,2.0099476366331666
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,minor alleles,5-10%,1.3334845037516891,0.9830990438049015,1.7240573237077643
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,minor alleles,10-25%,1.5132694675458633,1.225324233926945,1.8925809117737522
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,minor alleles,25-50%,1.0644826679711927,0.9198221231676732,1.2248863013107143
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,hom. minor,1-5%,14.22301003177035,3.2572684725953236,29.468128415889655
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,hom. minor,5-10%,5.514068090684943,2.4681071076668077,9.528442140803497
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,hom. minor,10-25%,3.8151345238094003,2.2892566682109194,5.476495287153586
+p < 1e-5,bulk,under,"B: eQTL genes, unmatched",188,hom. minor,25-50%,1.6343716535704669,1.2266790379623553,2.2441484490479793
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,minor alleles,1-5%,0.9171212021887075,0.5917253704815988,1.344989360733558
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,minor alleles,5-10%,0.9891596146691364,0.6899944177499464,1.3286718506797988
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,minor alleles,10-25%,1.1481367222067984,0.8643818403561617,1.5686235248035119
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,minor alleles,25-50%,1.0719856825509468,0.9546091463182034,1.1997096224035322
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,hom. minor,1-5%,0.2047052918053707,0.0,0.6985500940309222
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,hom. minor,5-10%,0.8180542091010016,0.22479933678430736,1.8769966249948389
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,hom. minor,10-25%,1.0756596381477377,0.6600065913626568,1.7325433422573515
+p < 1e-5,bulk,under,"B: eQTL genes, genotype-matched",149,hom. minor,25-50%,1.3825962726816898,1.0392871033260707,1.8208803841816126
+p < 1e-5,bulk,over,A: no known eQTL,531,minor alleles,1-5%,1.2069201993693972,0.9484859863307427,1.5143592150964589
+p < 1e-5,bulk,over,A: no known eQTL,531,minor alleles,5-10%,1.2159065438296335,0.9662140999787142,1.5126425895701299
+p < 1e-5,bulk,over,A: no known eQTL,531,minor alleles,10-25%,1.1407018957804425,1.033931141764961,1.2609093082129126
+p < 1e-5,bulk,over,A: no known eQTL,531,minor alleles,25-50%,1.0098583197054578,0.9580663285621206,1.0692430969896636
+p < 1e-5,bulk,over,A: no known eQTL,531,hom. minor,1-5%,1.5713751092827117,0.24644853141825973,4.313028069377961
+p < 1e-5,bulk,over,A: no known eQTL,531,hom. minor,5-10%,2.5598921562418693,1.0173859240795637,4.633461003012131
+p < 1e-5,bulk,over,A: no known eQTL,531,hom. minor,10-25%,1.395168370436499,0.993072250913076,1.899276141582781
+p < 1e-5,bulk,over,A: no known eQTL,531,hom. minor,25-50%,1.0983181996375617,0.9128088773204078,1.3004064030634677
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,minor alleles,1-5%,1.3879769739253678,1.0630034372183443,1.7662253092366333
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,minor alleles,5-10%,1.410916560977778,1.1188132662223633,1.7215952861429935
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,minor alleles,10-25%,1.356100554264007,1.229268216143721,1.5057133732924195
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,minor alleles,25-50%,1.0636051501785502,1.0021674497140336,1.1352112666450787
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,hom. minor,1-5%,6.702969432716918,1.376135259878017,14.614824358237549
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,hom. minor,5-10%,4.469959200564852,1.694422468594193,8.71483680490306
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,hom. minor,10-25%,2.1803634479926814,1.6061225614493602,2.87213537677205
+p < 1e-5,bulk,over,"B: eQTL genes, unmatched",480,hom. minor,25-50%,1.3228032655044686,1.135956865061551,1.5333495139110596
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,minor alleles,1-5%,1.024186487606189,0.8048320180334092,1.2988896322279222
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,minor alleles,5-10%,1.0850849819253008,0.8815124520820249,1.2993480986525499
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,minor alleles,10-25%,1.083344715969889,0.9976960704810357,1.1723966795599072
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,minor alleles,25-50%,0.9859951748949372,0.9414413420197087,1.0335394797519424
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,hom. minor,1-5%,0.3056483315548825,0.053350947798073346,0.7262025898086538
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,hom. minor,5-10%,2.203684263092509,0.4201439007554522,4.3369183437561425
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,hom. minor,10-25%,1.0755627933593126,0.8152928606325651,1.3812440315882133
+p < 1e-5,bulk,over,"B: eQTL genes, genotype-matched",440,hom. minor,25-50%,1.030947913917158,0.9181815197151446,1.1543783072334202
+p < 1e-5,bulk,both,A: no known eQTL,701,minor alleles,1-5%,1.1584942385758512,0.9374300137500835,1.3953902841623411
+p < 1e-5,bulk,both,A: no known eQTL,701,minor alleles,5-10%,1.163984790843333,0.9184186060066843,1.42081958933042
+p < 1e-5,bulk,both,A: no known eQTL,701,minor alleles,10-25%,1.1378323342910077,1.0394660283568653,1.2488729247866548
+p < 1e-5,bulk,both,A: no known eQTL,701,minor alleles,25-50%,0.9969271708301432,0.9514574071126723,1.0446564496052302
+p < 1e-5,bulk,both,A: no known eQTL,701,hom. minor,1-5%,2.457262451186645,0.8140457419166618,4.537131899265591
+p < 1e-5,bulk,both,A: no known eQTL,701,hom. minor,5-10%,2.5816842389360577,1.207122484484202,4.515400786001074
+p < 1e-5,bulk,both,A: no known eQTL,701,hom. minor,10-25%,1.577943247584289,1.1364926185793687,2.0738767502134277
+p < 1e-5,bulk,both,A: no known eQTL,701,hom. minor,25-50%,1.0633129265807193,0.9075727717623093,1.2434352628647596
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,minor alleles,1-5%,1.3962424872979668,1.1387442534306182,1.7173608676283196
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,minor alleles,5-10%,1.395377521208443,1.1686578598617752,1.671099397767578
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,minor alleles,10-25%,1.3912948583197842,1.2658825092615211,1.532555169636158
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,minor alleles,25-50%,1.0637862284930617,1.0030767139650407,1.1213045735368472
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,hom. minor,1-5%,8.388651270797498,3.277897372324859,15.628333745030451
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,hom. minor,5-10%,4.698272618993479,2.48313219775138,8.04082827230248
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,hom. minor,10-25%,2.5426121630739016,1.9894317880190906,3.2147682155647157
+p < 1e-5,bulk,both,"B: eQTL genes, unmatched",668,hom. minor,25-50%,1.387842951501096,1.217807585824895,1.5802518172215658
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,minor alleles,1-5%,1.0042095388216958,0.8199505093783778,1.226782065859049
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,minor alleles,5-10%,1.0703273638761512,0.8964636108544901,1.259863642354833
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,minor alleles,10-25%,1.0954530731541903,1.0079079964418038,1.1932318551503336
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,minor alleles,25-50%,1.0009163146540443,0.9607000069914504,1.04188315099663
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,hom. minor,1-5%,0.2804995585111846,0.06966772423138332,0.6053715140921767
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,hom. minor,5-10%,1.991528597636139,0.46856971593194496,3.869345070003075
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,hom. minor,10-25%,1.0755839402058542,0.8535191420269599,1.3524219542067937
+p < 1e-5,bulk,both,"B: eQTL genes, genotype-matched",589,hom. minor,25-50%,1.0929470357003837,0.9828622304298255,1.2162996651398255
+p < 1e-3,cell types,under,A: no known eQTL,1795,minor alleles,1-5%,1.0152206174005176,0.8865328807199067,1.1501820122680635
+p < 1e-3,cell types,under,A: no known eQTL,1795,minor alleles,5-10%,0.9633529546777699,0.8556368732767731,1.0830929784551142
+p < 1e-3,cell types,under,A: no known eQTL,1795,minor alleles,10-25%,1.0187211478911915,0.9518736660698736,1.0792431810929177
+p < 1e-3,cell types,under,A: no known eQTL,1795,minor alleles,25-50%,1.0101111271702483,0.9803503279479824,1.0413235609514853
+p < 1e-3,cell types,under,A: no known eQTL,1795,hom. minor,1-5%,0.6014771123247651,0.33871370166722414,0.9313897728226288
+p < 1e-3,cell types,under,A: no known eQTL,1795,hom. minor,5-10%,1.149087677099388,0.5924175519452393,1.8195280342887257
+p < 1e-3,cell types,under,A: no known eQTL,1795,hom. minor,10-25%,1.254525142985883,1.0082850718884095,1.5067952362976031
+p < 1e-3,cell types,under,A: no known eQTL,1795,hom. minor,25-50%,1.086025829850615,0.9676303287145558,1.1978872205304874
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,minor alleles,1-5%,1.6888687632707,1.5153593834882029,1.872409674539836
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,minor alleles,5-10%,1.439946351405029,1.2889642324898398,1.6086980654951457
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,minor alleles,10-25%,1.3270179674272111,1.2403313727410137,1.4216473642243261
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,minor alleles,25-50%,1.0902473933796668,1.054158098566354,1.123998385558074
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,hom. minor,1-5%,6.409544224898237,3.7670565275056362,9.571976609318256
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,hom. minor,5-10%,4.3496040711208925,3.1550436718268817,5.730855774638172
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,hom. minor,10-25%,2.9787285732296125,2.6157856177391587,3.3881395861055355
+p < 1e-3,cell types,under,"B: eQTL genes, unmatched",2255,hom. minor,25-50%,1.4923137671486288,1.3937371809798145,1.604476402949706
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,minor alleles,1-5%,1.1126662612808238,1.0184527337781952,1.2163995622233608
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,minor alleles,5-10%,1.077510555088397,0.9792408983156167,1.1770532232425248
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,minor alleles,10-25%,1.0582011890755783,1.0023408209007092,1.1183634653536874
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,minor alleles,25-50%,1.0327232049413964,1.0092347219076334,1.057538572776561
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,hom. minor,1-5%,2.136644232475824,1.0158897647688874,3.802486172295134
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,hom. minor,5-10%,1.1127237341497351,0.7013811249765062,1.5973045883850416
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,hom. minor,10-25%,1.1297773637065058,1.025033951881286,1.2477288723282804
+p < 1e-3,cell types,under,"B: eQTL genes, genotype-matched",2131,hom. minor,25-50%,1.1281717782168383,1.0644568810766923,1.1952428098454109
+p < 1e-3,cell types,over,A: no known eQTL,13570,minor alleles,1-5%,1.036291484546867,0.9854998546499825,1.0898341935721687
+p < 1e-3,cell types,over,A: no known eQTL,13570,minor alleles,5-10%,1.0197253316779733,0.9696541783724554,1.069399037199366
+p < 1e-3,cell types,over,A: no known eQTL,13570,minor alleles,10-25%,1.0466819169078365,1.02037831287044,1.072289138848766
+p < 1e-3,cell types,over,A: no known eQTL,13570,minor alleles,25-50%,1.0149188958086943,1.0020639979296548,1.0277405371242323
+p < 1e-3,cell types,over,A: no known eQTL,13570,hom. minor,1-5%,1.2844244491669692,0.9126623954880944,1.7433284565695846
+p < 1e-3,cell types,over,A: no known eQTL,13570,hom. minor,5-10%,1.070529368623777,0.8552195987172341,1.3080151027419864
+p < 1e-3,cell types,over,A: no known eQTL,13570,hom. minor,10-25%,1.1620098392332514,1.061631045552256,1.2729234466797852
+p < 1e-3,cell types,over,A: no known eQTL,13570,hom. minor,25-50%,1.0614131898901267,1.0263136249016607,1.097089939627736
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,minor alleles,1-5%,1.189131474132355,1.1296101351365397,1.253279205526811
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,minor alleles,5-10%,1.1322579929582788,1.0805774713899314,1.188276207681237
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,minor alleles,10-25%,1.1132998649390449,1.08847413047628,1.140089669846377
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,minor alleles,25-50%,1.0171971474291812,1.0034228771112932,1.031011470107331
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,hom. minor,1-5%,2.053258348763578,1.50128040894312,2.6726955945959245
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,hom. minor,5-10%,2.3069356235400442,1.8864848964186194,2.776007787322455
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,hom. minor,10-25%,1.6857641275736026,1.578979300778111,1.796353322141459
+p < 1e-3,cell types,over,"B: eQTL genes, unmatched",10620,hom. minor,25-50%,1.1552263055680083,1.118178903687553,1.1898066107817922
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,minor alleles,1-5%,1.0512376567599142,1.0033449467271394,1.099826731308828
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,minor alleles,5-10%,1.0540771273802376,1.0062324333038348,1.1011157221668535
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,minor alleles,10-25%,1.040456070850731,1.019194706863761,1.0606201004907232
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,minor alleles,25-50%,0.9979232264420259,0.9873957031984774,1.0087376800279118
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,hom. minor,1-5%,1.1233915565602954,0.7822644041476214,1.4713196986804433
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,hom. minor,5-10%,1.7727802139784055,1.399726859063481,2.2033976616388853
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,hom. minor,10-25%,1.176468427518479,1.1070439060357304,1.2468810493258131
+p < 1e-3,cell types,over,"B: eQTL genes, genotype-matched",10475,hom. minor,25-50%,1.0243591608611409,0.9965329722009062,1.0522129099044728
+p < 1e-3,cell types,both,A: no known eQTL,15365,minor alleles,1-5%,1.0339625848068301,0.9820616406972232,1.0929929472368165
+p < 1e-3,cell types,both,A: no known eQTL,15365,minor alleles,5-10%,1.0135644556080086,0.9710041714449938,1.0623698102965
+p < 1e-3,cell types,both,A: no known eQTL,15365,minor alleles,10-25%,1.043549172217198,1.0198122054528544,1.0679560622879682
+p < 1e-3,cell types,both,A: no known eQTL,15365,minor alleles,25-50%,1.0143883048764724,1.00294389714521,1.0259578657232844
+p < 1e-3,cell types,both,A: no known eQTL,15365,hom. minor,1-5%,1.2090936342463683,0.8807952393156108,1.5998280379708483
+p < 1e-3,cell types,both,A: no known eQTL,15365,hom. minor,5-10%,1.0791146245738674,0.8860109764740531,1.3087737278160296
+p < 1e-3,cell types,both,A: no known eQTL,15365,hom. minor,10-25%,1.1723881672229532,1.0787389870236719,1.2646737180534184
+p < 1e-3,cell types,both,A: no known eQTL,15365,hom. minor,25-50%,1.0639062219755848,1.0287635209050991,1.0984877393789567
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,minor alleles,1-5%,1.264262618413332,1.2089437236975984,1.318563154893088
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,minor alleles,5-10%,1.1776222464756265,1.1257635598887898,1.2275240424972687
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,minor alleles,10-25%,1.1446894190404224,1.117639976910421,1.1714821857631836
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,minor alleles,25-50%,1.0270914729453076,1.01472587879285,1.0402220755776066
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,hom. minor,1-5%,2.712375389130389,2.093183926791972,3.4548440595454166
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,hom. minor,5-10%,2.6039201176002096,2.1723409066407284,3.0740771606342148
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,hom. minor,10-25%,1.8763454181696995,1.7600998297369403,1.9849682863611162
+p < 1e-3,cell types,both,"B: eQTL genes, unmatched",12875,hom. minor,25-50%,1.2020720885079956,1.1660141625560196,1.2386870415338502
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,minor alleles,1-5%,1.0625054714638464,1.0204847514595887,1.1025215375966784
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,minor alleles,5-10%,1.0578021450040804,1.0151867160745227,1.1057821383868198
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,minor alleles,10-25%,1.0432426483911137,1.023863864151663,1.0628384157523234
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,minor alleles,25-50%,1.0026592773627927,0.9924699765463347,1.0119420795675724
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,hom. minor,1-5%,1.3090103366896721,0.9954422115958947,1.6953721511968434
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,hom. minor,5-10%,1.6368762846987035,1.308693285965232,1.9976969033831244
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,hom. minor,10-25%,1.1665218665110955,1.1130781009793322,1.228448915319379
+p < 1e-3,cell types,both,"B: eQTL genes, genotype-matched",12606,hom. minor,25-50%,1.0402162952676504,1.0162503647734868,1.066666564086414
+p < 1e-3,bulk,under,A: no known eQTL,1570,minor alleles,1-5%,1.2944372021079251,1.102457670615598,1.513578165455656
+p < 1e-3,bulk,under,A: no known eQTL,1570,minor alleles,5-10%,1.1060072397333673,0.9769609326857894,1.2703238604773812
+p < 1e-3,bulk,under,A: no known eQTL,1570,minor alleles,10-25%,1.0782109412776228,1.0032171076232437,1.1573818254898018
+p < 1e-3,bulk,under,A: no known eQTL,1570,minor alleles,25-50%,1.0164810915656293,0.977971466264028,1.057693631381613
+p < 1e-3,bulk,under,A: no known eQTL,1570,hom. minor,1-5%,4.528971600484371,2.4531503263090078,7.292727589198993
+p < 1e-3,bulk,under,A: no known eQTL,1570,hom. minor,5-10%,1.6696669564187927,1.065167912070277,2.3983765404696507
+p < 1e-3,bulk,under,A: no known eQTL,1570,hom. minor,10-25%,1.4779839670668897,1.1617861163192105,1.8426729299518423
+p < 1e-3,bulk,under,A: no known eQTL,1570,hom. minor,25-50%,1.015847723823672,0.9040919959544389,1.128498252017663
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,minor alleles,1-5%,1.5498741842830444,1.369294909038317,1.7577889254129115
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,minor alleles,5-10%,1.47925906660044,1.3277492811784737,1.631924492692254
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,minor alleles,10-25%,1.4418839422307983,1.3375650076232406,1.5604903645126973
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,minor alleles,25-50%,1.112658901247088,1.0708644385394315,1.1544291660480424
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,hom. minor,1-5%,8.876556572207804,5.179699024242173,13.14264336148536
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,hom. minor,5-10%,5.765594024439707,4.383256639194056,7.18244561912528
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,hom. minor,10-25%,3.5844196672870097,3.1269784478792864,4.102812192078823
+p < 1e-3,bulk,under,"B: eQTL genes, unmatched",1491,hom. minor,25-50%,1.587795752687476,1.4582056082992174,1.7277038299659622
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,minor alleles,1-5%,1.0227772100885897,0.9275928254462856,1.1233078688774603
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,minor alleles,5-10%,1.0329154196907777,0.9487766924878066,1.1226364105367383
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,minor alleles,10-25%,1.0864442116144277,1.0094295443886343,1.1701576136051968
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,minor alleles,25-50%,1.0253442518785179,0.9957861214408091,1.0543752396501105
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,hom. minor,1-5%,1.245925593582904,0.6235580041926437,2.191745344125456
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,hom. minor,5-10%,1.2019606065712103,0.911732264149128,1.5096869978697323
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,hom. minor,10-25%,1.0884069821247118,0.989193348275482,1.2133040360991774
+p < 1e-3,bulk,under,"B: eQTL genes, genotype-matched",1307,hom. minor,25-50%,1.0922013103620167,1.020137389340816,1.1735736601596922
+p < 1e-3,bulk,over,A: no known eQTL,5441,minor alleles,1-5%,1.2049968774004198,1.1008416967763857,1.3085881778030437
+p < 1e-3,bulk,over,A: no known eQTL,5441,minor alleles,5-10%,1.04905082637324,0.9744951964159391,1.1240954646194725
+p < 1e-3,bulk,over,A: no known eQTL,5441,minor alleles,10-25%,1.0754731825155515,1.0338606665915493,1.1171521425732545
+p < 1e-3,bulk,over,A: no known eQTL,5441,minor alleles,25-50%,1.0049430891846123,0.9853146937960383,1.0222845774521225
+p < 1e-3,bulk,over,A: no known eQTL,5441,hom. minor,1-5%,2.7232286546940325,1.286155288569501,4.613419704532029
+p < 1e-3,bulk,over,A: no known eQTL,5441,hom. minor,5-10%,1.4189971073816419,0.9869939728184149,1.9097382738989832
+p < 1e-3,bulk,over,A: no known eQTL,5441,hom. minor,10-25%,1.3872017425431864,1.2294673823011442,1.539063145257251
+p < 1e-3,bulk,over,A: no known eQTL,5441,hom. minor,25-50%,1.0635748194894792,1.012886203663053,1.1190497570874673
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,minor alleles,1-5%,1.418264959136341,1.3043907345364132,1.5343339887449923
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,minor alleles,5-10%,1.295762837323279,1.2055413390229652,1.3846057910792615
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,minor alleles,10-25%,1.1986977498704194,1.156796392522488,1.244947555493036
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,minor alleles,25-50%,1.0551117065626965,1.036020797128576,1.0749317129624658
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,hom. minor,1-5%,4.569170694856448,2.96441666429108,6.548860673679982
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,hom. minor,5-10%,3.7978348322984252,3.02113875257019,4.677106669223662
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,hom. minor,10-25%,2.1701532371875016,1.9828225126662093,2.3814703829960835
+p < 1e-3,bulk,over,"B: eQTL genes, unmatched",4030,hom. minor,25-50%,1.327830583623417,1.2691369681092028,1.3883438646191217
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,minor alleles,1-5%,1.1229481684716318,1.0439358272285488,1.207842056596786
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,minor alleles,5-10%,1.0558936135756984,0.9959002629114918,1.115131495309634
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,minor alleles,10-25%,1.0189690422884174,0.9947649816903618,1.0431759026984393
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,minor alleles,25-50%,1.0003180939588394,0.9869246720886811,1.0136805538413516
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,hom. minor,1-5%,2.2656094711550954,1.1327107897467148,3.7236895101656438
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,hom. minor,5-10%,2.0187762946811065,1.5097957389663164,2.548119557301001
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,hom. minor,10-25%,1.0837907844460106,1.0199147431651474,1.1554741799038764
+p < 1e-3,bulk,over,"B: eQTL genes, genotype-matched",3781,hom. minor,25-50%,1.0461477905582035,1.0082716406649361,1.0825877443357614
+p < 1e-3,bulk,both,A: no known eQTL,7011,minor alleles,1-5%,1.2250761403776853,1.1324505777878342,1.3266070238222782
+p < 1e-3,bulk,both,A: no known eQTL,7011,minor alleles,5-10%,1.0610760019177894,0.9934424069072334,1.1347046896531794
+p < 1e-3,bulk,both,A: no known eQTL,7011,minor alleles,10-25%,1.0760598516064719,1.0412596690604128,1.1143782213710987
+p < 1e-3,bulk,both,A: no known eQTL,7011,minor alleles,25-50%,1.0075408373985395,0.9898067380021833,1.0257194338824347
+p < 1e-3,bulk,both,A: no known eQTL,7011,hom. minor,1-5%,3.1308861364006564,1.9374993838623946,4.790642899770199
+p < 1e-3,bulk,both,A: no known eQTL,7011,hom. minor,5-10%,1.4718115582241897,1.1213747689323839,1.9154715889672218
+p < 1e-3,bulk,both,A: no known eQTL,7011,hom. minor,10-25%,1.406650158026447,1.26450488105519,1.5544217555295958
+p < 1e-3,bulk,both,A: no known eQTL,7011,hom. minor,25-50%,1.0533261163271477,1.0078087656394186,1.1025017394051817
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,minor alleles,1-5%,1.4488989002880852,1.3520529124769007,1.5605346663870225
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,minor alleles,5-10%,1.3377466525840773,1.2720586951583615,1.4114076114814
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,minor alleles,10-25%,1.2522606717549876,1.212438773657278,1.298262280744675
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,minor alleles,25-50%,1.0670049548046525,1.0491645634561713,1.0868053730288472
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,hom. minor,1-5%,5.57321733591597,4.034189285772367,7.337833322569067
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,hom. minor,5-10%,4.2484699385403495,3.5881890848108493,4.950069971934151
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,hom. minor,10-25%,2.4817208748110553,2.2962440106393434,2.691063398989292
+p < 1e-3,bulk,both,"B: eQTL genes, unmatched",5521,hom. minor,25-50%,1.3829281683665378,1.3280488483812711,1.437467853873634
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,minor alleles,1-5%,1.0991092710055572,1.0362335727092915,1.1695999332094271
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,minor alleles,5-10%,1.0507349288014716,0.9993863210219365,1.1035477977498322
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,minor alleles,10-25%,1.0343122546202317,1.008829478464199,1.0626120449410945
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,minor alleles,25-50%,1.0053623135956171,0.9931029770649041,1.0187730957389693
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,hom. minor,1-5%,1.9588833420796512,1.1365014339053274,3.0411542005378025
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,hom. minor,5-10%,1.7696465992876962,1.4262243321727286,2.199372117584033
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,hom. minor,10-25%,1.0851170480661816,1.0311762339900006,1.1395640520481884
+p < 1e-3,bulk,both,"B: eQTL genes, genotype-matched",5088,hom. minor,25-50%,1.0562896706671692,1.0236474380595435,1.0888823646395687

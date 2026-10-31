@@ -100,7 +100,18 @@ Donors with the most clean-data calls in B-cell tests (B memory: 121 calls in on
 | homozygous minor, under-expression | 220 | **23** (3.6–56) | 4.0 (1.8–7.0) | 4.1 (2.5–5.9) | 1.8 (1.3–2.4) |
 | control: another gene's window | 1,143 | 0.92 (0.80–1.06) | 1.00 (0.87–1.13) | 1.07 (0.99–1.14) | 1.00 (0.96–1.04) |
 
-The enrichment rises as allele frequency falls, is strongest for under-expression and for homozygous carriers, holds for bulk calls and at looser cut-offs (p < 1e-3: 12,532 bulk outliers, minor alleles 1–5 % 1.34, homozygous 4.4), and vanishes when outliers are paired with another gene. The pattern matches GTEx's rare-variant result one frequency band up. Not yet separated: rare causal variants tagged by 1–5 % haplotypes vs plain low-frequency cis-eQTLs (homozygous carriers of a strong eQTL look like outliers). Full table: `results/genotype_enrichment.csv`.
+The enrichment rises as allele frequency falls, is strongest for under-expression and for homozygous carriers, holds for bulk calls and at looser cut-offs (p < 1e-3: 12,532 bulk outliers, minor alleles 1–5 % 1.34, homozygous 4.4), and vanishes when outliers are paired with another gene. The pattern matches GTEx's rare-variant result one frequency band up. Full table: `results/genotype_enrichment.csv`.
+
+**Known eQTLs explain most of it.** `06_eqtl_adjusted.py` uses the eQTL Catalogue's SuSiE credible sets for OneK1K (r7, 24 cell types, 17,500 credible sets in 5,113 genes; 47 % of outlier rows are in these genes) in two ways: (A) outliers in genes without any known eQTL, (B) for eQTL genes, the expectation from non-outlier donors with the same genotype at the gene's (up to 3) lead variants. Calls, cell types pooled:
+
+| | n | MAF 1–5 % | 10–25 % | homozygous 1–5 % |
+|---|---|---|---|---|
+| eQTL genes, unmatched | 673 | 1.76 (1.32–2.19) | 1.22 (1.11–1.34) | 7.4 (1.7–15.6) |
+| eQTL genes, genotype-matched | 633 | 1.25 (0.99–1.53) | 1.11 (1.02–1.22) | 0.33 (0.10–0.64) |
+| genes without known eQTL | 470 | 0.98 (0.78–1.28) | 1.17 (1.05–1.33) | 1.7 (0.05–5.2) |
+| under-expression, eQTL genes, unmatched → matched | 128 → 105 | 2.54 → 1.27 | 1.53 → 1.34 | 35 → 0.76 |
+
+The 1–5 % and homozygous signals are carriers of known low-frequency eQTLs, not evidence for rare causal variants. What survives is small: ~1.1–1.2 in the 10–25 % bin in both analyses (secondary or unmapped eQTLs are the simplest explanation), and 1.23 (1.13–1.33) at 1–5 % for bulk outliers (p < 1e-3) in genes without a known cell-type eQTL. Matching on lead genotypes can over-correct (homozygous 1–5 % falls below 1). Two consequences: the GTEx-style rare-variant validation needs WGS (TenK10K, controlled access), and an outlier test should know the donor's eQTL genotypes, or homozygous carriers of strong eQTLs get called (a thesis angle). Full table: `results/eqtl_adjusted.csv`.
 
 **Second somatic signal: loss of Y.** The most recurrent calls are Y genes (DDX3Y 55 donors, RPS4Y1 52, USP9Y 52, EIF1AY 36, UTY 19), which looks like mosaic loss of chromosome Y in this elderly cohort's men (not checked against sex and direction yet). With the clonal B-cell donors, a second per-person abnormality the method finds that is not germline. X and Y genes are left out of the genotype test (male X genotypes read as homozygous).
 
@@ -109,7 +120,7 @@ The enrichment rises as allele frequency falls, is strongest for under-expressio
 1. **Global vs cell-type-specific outliers:** inject the same fold change in all cell types that express the gene; where does bulk catch up?
 2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
 3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
-4. **Genotypes:** enrichment shown (above). Next: remove known OneK1K cis-eQTLs (eQTL Catalogue summary statistics) and see what enrichment is left; check the loss-of-Y calls against sex.
+4. **Genotypes:** the enrichment is mostly known eQTLs (above). Next: genotype-aware expectation in the NB test (known lead-eQTL dosages as covariates) and how many calls it removes; check the loss-of-Y calls against sex; ask about TenK10K WGS access for rare variants.
 5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
 
 ## Setup
@@ -133,5 +144,6 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `03_donor_mapping.py` | CELLxGENE donor ID → VCF sample ID, by CD4 Naive expression matching; needs the eQTL Catalogue CD4 Naive files from Zenodo 7619796 in `data/raw/genotypes/` | `results/donor_mapping.log`, `data/genotypes/donor_map.parquet` |
 | `04_outlier_table.py` | real-data outliers (p < 1e-3) with direction per cell type and bulk, ~3 min | `data/outliers/outliers.parquet`, `tested.parquet` |
 | `05_genotype_enrichment.py` | minor alleles near outlier genes vs non-outlier donors, by MAF bin; first run reads 9,326 gene windows from the 12.7 GB VCF (~13 min, cached) | `results/genotype_enrichment.csv`, `results/logs/05_genotype_enrichment.log` |
+| `06_eqtl_adjusted.py` | the 05 statistic in genes without known OneK1K eQTLs, and matched on lead-eQTL genotypes; needs the eQTL Catalogue r7 credible sets QTD000606–629 in `data/raw/eqtl/`, ~5 min | `results/eqtl_adjusted.csv`, `results/logs/06_eqtl_adjusted.log` |
 
 Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation and leave-one-out dispersion, BY calls per donor.
