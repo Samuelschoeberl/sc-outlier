@@ -1,0 +1,25 @@
+  eqtl_scores.parquet: 544 (variant, cell type, gene) scores, 10x 3' track for 100% of jobs
+
+1. eQTL sign check (354 of 389 eQTLs scored on their gene):
+             subset   n  sign_accuracy  p_binom
+                all 354         0.7006      0.0
+   top half |score| 177         0.8192      0.0
+top quarter |score|  89         0.9888      0.0
+   |score| of fine-mapped eQTLs: quartiles [0.0018, 0.0092, 0.0863]
+  scores.parquet: 7,794 (variant, cell type, gene) scores, 10x 3' track for 100% of jobs
+
+99.1% of (call, variant) rows have a score for the called gene
+
+2. carried vs equal-size control, 388 calls with both: median max |effect| carried 0.0020, control 0.0019; carried > control in 48% (Wilcoxon two-sided p = 0.58)
+   per variant: carried 1,700 median 0.0012, control 3,857 median 0.0011; above the eQTL median |score| (0.0092): carried 3.0%, control 2.9%
+
+3. direction (strongest variant per call, |effect| > 0.05):
+   carried  all          n =    4  agree 75%  p = 0.31
+   carried  call up      n =    1  agree 0%  p = 1
+   carried  call down    n =    3  agree 100%  p = 0.12
+   carried  het carrier  n =    4  agree 75%  p = 0.31
+   carried  hom carrier  n =    0  agree nan%  p = nan
+   control  all          n =   10  agree 40%  p = 0.83
+   control  call up      n =    9  agree 44%  p = 0.75
+   control  call down    n =    1  agree 0%  p = 1
+   carried variants with |effect| >= eQTL median: n = 51 in 49 calls, sign agrees 35% (two-sided p = 0.049)

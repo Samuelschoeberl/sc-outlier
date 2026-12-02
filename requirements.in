@@ -8,3 +8,4 @@ statsmodels
 anndata
 h5py
 cyvcf2
+alphagenome>=2.0  # scripts/18 (AlphaGenome 2 API client)

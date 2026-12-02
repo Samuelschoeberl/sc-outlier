@@ -1,0 +1,12 @@
+980 calls (388 genes, 310 donors, 17 cell types)
+389 fine-mapped eQTLs in 23 cell types, 389 jobs
+no condition for ['HSPC', 'NK Proliferating', 'Plasmablast', 'Platelet', 'cDC2', 'pDC']: their jobs are skipped
+367 jobs to score
+50 / 367 jobs, 119 / min, ETA 3 min
+100 / 367 jobs, 115 / min, ETA 2 min
+150 / 367 jobs, 115 / min, ETA 2 min
+200 / 367 jobs, 117 / min, ETA 1 min
+250 / 367 jobs, 118 / min, ETA 1 min
+300 / 367 jobs, 117 / min, ETA 1 min
+350 / 367 jobs, 117 / min, ETA 0 min
+367 / 367 jobs, 116 / min, ETA 0 min

@@ -1,0 +1,18 @@
+cell_type,condition,biosample_name,sc_gene_expression,note
+B naive,UBERON:0000178_CL:0000788,blood naive B cell,observed,
+B intermediate,UBERON:0000178_CL:0000236,blood B cell,observed,no intermediate/transitional B condition; generic B cell (alternative: memory B CL:0000787)
+B memory,UBERON:0000178_CL:0000787,blood memory B cell,observed,
+CD4 Naive,UBERON:0000178_CL:0000895,blood naive thymus-derived CD4-positive alpha-beta T cell,observed,
+CD4 TCM,UBERON:0000178_CL:0000904,blood central memory CD4-positive alpha-beta T cell,observed,
+CD4 TEM,UBERON:0000178_CL:0000905,blood effector memory CD4-positive alpha-beta T cell,observed,
+CD4 CTL,UBERON:0000178_CL:0000934,blood CD4-positive alpha-beta cytotoxic T cell,observed,
+Treg,UBERON:0000178_CL:0000792,blood CD4-positive CD25-positive alpha-beta regulatory T cell,imputed_supported,exact term but imputed; observed alternative is naive Treg CL:0002677 (Azimuth Treg = naive + memory)
+CD8 Naive,UBERON:0000178_CL:0000900,blood naive thymus-derived CD8-positive alpha-beta T cell,observed,
+CD8 TCM,UBERON:0000178_CL:0000907,blood central memory CD8-positive alpha-beta T cell,observed,
+CD8 TEM,UBERON:0000178_CL:0000913,blood effector memory CD8-positive alpha-beta T cell,observed,
+NK,UBERON:0000178_CL:0000623,blood natural killer cell,observed,
+NK_CD56bright,UBERON:0000178_CL:0000938,blood CD16-negative CD56-bright natural killer cell,observed,
+CD14 Mono,UBERON:0000178_CL:0001054,blood CD14-positive monocyte,observed,
+CD16 Mono,UBERON:0000178_CL:0002396,blood CD14-low CD16-positive monocyte,observed,
+gdT,UBERON:0000178_CL:0000798,blood gamma-delta T cell,observed,
+MAIT,UBERON:0000178_CL:0000940,blood mucosal invariant T cell,observed,

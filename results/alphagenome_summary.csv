@@ -1,0 +1,14 @@
+analysis,subset,n,sign_accuracy,p_binom,carried_gt_control,p_wilcoxon,share_carried_gt_eqtl_median,share_control_gt_eqtl_median
+eqtl sign,all,354,0.7005649717514124,1.510229320342162e-14,,,,
+eqtl sign,top half |score|,177,0.8192090395480226,1.1026908245538584e-18,,,,
+eqtl sign,top quarter |score|,89,0.9887640449438202,1.454028420503369e-25,,,,
+carried vs control,"388 calls, equal-size controls",388,,,0.47680412371134023,0.5776086490139762,0.03,0.029038112522686024
+"direction, carried",all,4,0.75,0.3125,,,,
+"direction, carried",call up,1,0.0,1.0,,,,
+"direction, carried",call down,3,1.0,0.125,,,,
+"direction, carried",het carrier,4,0.75,0.3125,,,,
+"direction, carried",hom carrier,0,,,,,,
+"direction, control",all,10,0.4,0.828125,,,,
+"direction, control",call up,9,0.4444444444444444,0.74609375,,,,
+"direction, control",call down,1,0.0,1.0,,,,
+"direction, carried variants >= eQTL median",all,51,0.35294117647058826,0.04887389231827033,,,,
