@@ -1,0 +1,79 @@
+10,800 injections in 3 runs; 6,692 called in a cell type, 6,666 of them testable in >= 2 tests
+
+Injected, detected: share called in exactly one test, and with p < 1e-3 in exactly one test
+            n  called_one  p3_one
+scope                            
+one      1327       0.998   0.988
+lineage  2424       0.221   0.119
+all      2915       0.099   0.013
+
+primary: passes checks, without donors >= 20 passing calls: 11 donors left out; 610 pairs, 591 testable in >= 2 tests; called in one test 0.64, p < 1e-3 in one test 0.42
+  up: n = 409; one 0.47 (0.42-0.53), lineage 0.16 (0.11-0.21), all 0.37 (0.30-0.42)
+  down: n = 182; one 0.21 (0.14-0.29), lineage 0.02 (0.00-0.13), all 0.77 (0.64-0.84)
+
+without donors >= 10 passing calls: 38 donors left out; 471 pairs, 454 testable in >= 2 tests; called in one test 0.65, p < 1e-3 in one test 0.41
+  up: n = 313; one 0.48 (0.41-0.55), lineage 0.14 (0.09-0.20), all 0.38 (0.31-0.44)
+  down: n = 141; one 0.19 (0.12-0.27), lineage 0.01 (0.00-0.11), all 0.80 (0.68-0.86)
+
+without donors >= 50 passing calls: 2 donors left out; 776 pairs, 750 testable in >= 2 tests; called in one test 0.67, p < 1e-3 in one test 0.46
+  up: n = 549; one 0.50 (0.45-0.56), lineage 0.18 (0.13-0.24), all 0.32 (0.26-0.37)
+  down: n = 201; one 0.23 (0.17-0.31), lineage 0.03 (0.00-0.12), all 0.74 (0.62-0.81)
+
+all donors: 0 donors left out; 931 pairs, 898 testable in >= 2 tests; called in one test 0.68, p < 1e-3 in one test 0.48
+  up: n = 672; one 0.51 (0.47-0.57), lineage 0.24 (0.19-0.29), all 0.25 (0.20-0.29)
+  down: n = 226; one 0.25 (0.18-0.32), lineage 0.06 (0.00-0.15), all 0.69 (0.57-0.78)
+
+all calls (no checks), without donors >= 20 passing calls: 11 donors left out; 1,244 pairs, 1,204 testable in >= 2 tests; called in one test 0.80, p < 1e-3 in one test 0.60
+  up: n = 953; one 0.68 (0.64-0.72), lineage 0.11 (0.08-0.15), all 0.21 (0.17-0.24)
+  down: n = 251; one 0.30 (0.24-0.38), lineage 0.05 (0.00-0.14), all 0.64 (0.52-0.72)
+
+Primary set: observed vs fitted patterns
+direction k_bin lineages  observed  expected
+       up     1        1     201.0     208.3
+       up     1       2+       0.0       1.6
+       up     2        1      58.0      35.5
+       up     2       2+      26.0      10.7
+       up     3        1      17.0      15.2
+       up     3       2+      24.0      15.8
+       up   4-5        1       4.0      12.8
+       up   4-5       2+      26.0      29.6
+       up    6+        1       1.0      13.0
+       up    6+       2+      52.0      66.4
+     down     1        1      49.0      43.2
+     down     1       2+       0.0       1.1
+     down     2        1      19.0      12.9
+     down     2       2+       6.0       5.4
+     down     3        1       6.0       9.1
+     down     3       2+      10.0      15.4
+     down   4-5        1       3.0       3.6
+     down   4-5       2+      24.0      33.4
+     down    6+        1       0.0       2.0
+     down    6+       2+      65.0      55.9
+
+Validation on a held-out run (mean estimate, RMSE)
+                                         estimate          ...    rmse      
+reach                                         one lineage  ... lineage   all
+direction true_one true_lineage true_all                   ...              
+up        1.00     0.00         0.00         1.00    0.00  ...    0.00  0.00
+          0.00     0.00         1.00         0.00    0.00  ...    0.00  0.00
+                   1.00         0.00         0.00    1.00  ...    0.01  0.00
+          0.60     0.20         0.20         0.61    0.20  ...    0.02  0.02
+          0.20     0.20         0.60         0.20    0.20  ...    0.02  0.03
+          0.33     0.33         0.33         0.34    0.33  ...    0.03  0.03
+down      1.00     0.00         0.00         1.00    0.00  ...    0.00  0.00
+          0.00     0.00         1.00         0.00    0.02  ...    0.02  0.02
+                   1.00         0.00         0.04    0.96  ...    0.05  0.01
+          0.60     0.20         0.20         0.63    0.19  ...    0.04  0.04
+          0.20     0.20         0.60         0.22    0.21  ...    0.04  0.05
+          0.33     0.33         0.33         0.36    0.33  ...    0.04  0.05
+
+[12 rows x 6 columns]
+
+Detected pairs by reach
+direction  pairs   reach  share    lo    hi
+       up    409     one  0.474 0.424 0.535
+       up    409 lineage  0.158 0.106 0.214
+       up    409     all  0.367 0.303 0.417
+     down    182     one  0.211 0.140 0.292
+     down    182 lineage  0.023 0.000 0.126
+     down    182     all  0.767 0.637 0.835

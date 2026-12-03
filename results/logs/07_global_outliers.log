@@ -1,22 +1,22 @@
 3,600 injections; cell-type tests changed per injection (median): one 1, lineage 3, all 12
-CD4 TCM: q = 30, 27 s
-CD4 Naive: q = 20, 25 s
-CD8 TEM: q = 20, 20 s
-NK: q = 30, 21 s
-B naive: q = 20, 8 s
+CD4 TCM: q = 30, 30 s
+CD4 Naive: q = 20, 27 s
+CD8 TEM: q = 20, 23 s
+NK: q = 30, 24 s
+B naive: q = 20, 10 s
 CD4 TEM: q = 45, 5 s
 Treg: q = 30, 3 s
 B memory: q = 30, 5 s
 B intermediate: q = 20, 4 s
-CD8 Naive: q = 20, 8 s
+CD8 Naive: q = 20, 9 s
 CD8 TCM: q = 10, 2 s
-gdT: q = 10, 2 s
+gdT: q = 10, 3 s
 CD14 Mono: q = 20, 8 s
 CD4 CTL: q = 10, 2 s
 CD16 Mono: q = 20, 5 s
 NK_CD56bright: q = 10, 1 s
 MAIT: q = 10, 1 s
-bulk: q = 81, 42 s
+bulk: q = 81, 48 s
 
 Recall by scope and fold change
                   called_seed  called_any  called_pooled  called_bulk  bulk_fc_median    n

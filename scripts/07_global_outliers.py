@@ -20,8 +20,13 @@ With --trim the cell-type tests use the leave-top-cell-out pseudobulk as in 02 -
 as in 02 (paths.svd_ranks); --gd: Gavish-Donoho everywhere, outputs get _gd. Lead-eQTL genotypes in the
 expectation as in 02; --no-eqtl: without, outputs get _noeqtl.
 
+Per injection, truth.parquet also keeps the pattern across cell-type tests, for scripts/17_effect_reach.py:
+n_testable (tests with this gene and donor), n_called (BY per donor within each test, as in 04), n_p3 (tests with
+p < 1e-3) and n_lineages_p3 (lineages among those tests).
+
 Writes results/bench_global/truth.parquet, results/global_vs_celltype.csv (recall by scope and fold change),
-results/global_clean_calls.csv. Needs results/bench/ from 02 (results/bench_trim/ with --trim).
+results/global_clean_calls.csv. Needs results/bench/ from 02 (results/bench_trim/ with --trim). A --seed other than
+0 adds _seed<N> to these outputs, so extra runs do not replace the default one.
 Usage: python scripts/07_global_outliers.py [--seed 0] [--per-scope 1200] [--trim] [--gd] [--no-eqtl]
 """
 import argparse
@@ -47,7 +52,8 @@ args = p.parse_args()
 rng = np.random.default_rng(args.seed)
 SUF = "_trim" * args.trim + "_gd" * args.gd + "_noeqtl" * args.no_eqtl
 Q = {} if args.gd else svd_ranks()
-OUT = RESULTS / f"bench_global{SUF}"
+RUN = SUF + (f"_seed{args.seed}" if args.seed else "")
+OUT = RESULTS / f"bench_global{RUN}"
 OUT.mkdir(parents=True, exist_ok=True)
 
 LINEAGE = {
@@ -161,7 +167,9 @@ for r in truth.itertuples():
     hits = [(t, mats[t]["g_ix"][r.gene], mats[t]["d_ix"][r.donor]) for t in types
             if r.gene in mats[t]["g_ix"] and r.donor in mats[t]["d_ix"]]
     bi = b_row.get(r.gene)
-    rec.append(dict(p_seed=P[r.seed][i, j], called_seed=sep[r.seed][i, j],
+    p3 = [t for t, a, b in hits if P[t][a, b] < 1e-3]
+    rec.append(dict(n_testable=len(hits), n_called=sum(bool(sep[t][a, b]) for t, a, b in hits), n_p3=len(p3),
+                    n_lineages_p3=len({LINEAGE_OF[t] for t in p3}), p_seed=P[r.seed][i, j], called_seed=sep[r.seed][i, j],
                     called_any=any(sep[t][a, b] for t, a, b in hits),
                     called_pooled=any(pooled[t][a, b] for t, a, b in hits),
                     p_bulk=np.nan if bi is None else Pb[bi, d_ix[r.donor]],
@@ -180,7 +188,7 @@ for t, c in clean.items():
 cal = pd.DataFrame(dict(rule=["separate BY per test", "pooled BY per donor"],
                         calls_mean=[per_sep.mean(), per_pool.mean()], calls_median=[per_sep.median(), per_pool.median()],
                         donors_with_call=[(per_sep > 0).mean(), (per_pool > 0).mean()]))
-cal.to_csv(RESULTS / f"global_clean_calls{SUF}.csv", index=False)
+cal.to_csv(RESULTS / f"global_clean_calls{RUN}.csv", index=False)
 
 # --- summaries -------------------------------------------------------------------------------------
 pd.set_option("display.width", 200)
@@ -190,7 +198,7 @@ summ = truth.groupby(["scope", "fc"], sort=False)[rc].mean()
 summ["bulk_fc_median"] = truth.groupby(["scope", "fc"], sort=False).bulk_fc.median()
 summ["n"] = truth.groupby(["scope", "fc"], sort=False).size()
 summ = summ.sort_index(level="fc", sort_remaining=False)
-summ.to_csv(RESULTS / f"global_vs_celltype{SUF}.csv")
+summ.to_csv(RESULTS / f"global_vs_celltype{RUN}.csv")
 print("\nRecall by scope and fold change\n", summ.round(3), sep="")
 up = truth[truth.fc > 1]
 print("\nUp-regulations, recall by lineage of the seed\n",

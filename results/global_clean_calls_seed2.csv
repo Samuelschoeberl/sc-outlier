@@ -1,0 +1,3 @@
+rule,calls_mean,calls_median,donors_with_call
+separate BY per test,2.6646279306829768,1.0,0.54638124362895
+pooled BY per donor,1.617737003058104,0.0,0.3751274209989806
