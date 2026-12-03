@@ -1,6 +1,6 @@
 # sc-outlier
 
-Prototype for a possible Master's thesis (Gagneur lab, TUM: *aberrant expression in rare disease*, thesis 1: single-cell RNA-seq). Companion of `~/projects/lr-outlier` (thesis 2, long reads). Topic note: `~/uni/orga/master thesis/Topic - single-cell aberrant expression.md`.
+Independent prototype, not affiliated with any lab. It explores a Master's thesis topic posted by the Gagneur lab at TUM (*aberrant expression in rare disease*, thesis 1: single-cell RNA-seq), using open data only. A companion prototype for thesis 2 (long-read RNA-seq) is not public.
 
 **Question:** RNA-seq diagnostics call aberrant expression per person on bulk tissue (OUTRIDER, DROP). Blood is accessible, but a gene's aberrant expression may sit in one cell type that makes up a few percent of the sample. How much does bulk miss that a per-cell-type test finds, and how does that depend on the cell type's abundance and depth? I found no published method for per-person aberrant expression from single-cell data.
 
@@ -271,8 +271,8 @@ Dosages remove a fifth of the discordant calls and help injected-outlier recover
 ## Next steps
 
 1. **Genotype-discordant calls:** the remaining 299 sit where a donor looks like another genotype group of the lead. Phased haplotypes or the fine-mapped credible set instead of lead variants may resolve some; for the rest, WGS (TenK10K) decides whether a rare variant undoes the eQTL. QC flags to carry: donors with > 10 % foreign cells (7), the genotype-mismatch candidate 814_815; the single-cell filter and the rank-stable tier. Ambient RNA (≤ 7 %) needs no correction.
-2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types, thesis angle B).
-3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test (thesis angle E).
+2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types).
+3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test.
 4. **Rare variants:** the open genotypes start at MAF 1 % and the enrichment is mostly known eQTLs; ask about TenK10K WGS access for the GTEx-style rare-variant check.
 5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
 6. **Why is a donor an outlier?** AlphaGenome 2 predicts per-cell-type variant effects: do the variants an outlier donor carries move the called gene in the called cell type, with the call's sign, more than matched variants it doesn't carry (`18`, `19`)? Its sign is calibrated on the fine-mapped eQTLs first.
@@ -316,3 +316,10 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | 02 / 04 / 07 `--trim --gd --no-eqtl` | the same tests on counts minus their top cell, at Gavish–Donoho ranks without genotypes (comparison only, not adopted) | `*_trim_gd_noeqtl` files |
 
 Methods (`src/sc_outlier/methods.py`) are adapted from lr-outlier: NB with SVD expectation (rank per cell type from 12, Gavish–Donoho in bulk; lead-eQTL genotypes as covariates; at least 0.1 × size factor) and leave-one-out dispersion, BY calls per donor; pooled BY across cell-type tests per donor.
+
+## License and data
+
+Code: MIT (see `LICENSE`). No raw data is in the repository; the scripts download it. Results files are derived from:
+
+- **OneK1K** (Yazar et al. 2022, *Science*): UMI counts from CELLxGENE, imputed genotypes from Zenodo 7619796 (CC-BY 4.0).
+- **AlphaGenome** (`results/alphagenome_*.csv`): scores from the AlphaGenome API (Gayoso et al. 2026, bioRxiv, doi:10.64898/2026.11.11.765857), for non-commercial use only under the AlphaGenome Terms of Service; not to be used to train other models.
