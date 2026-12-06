@@ -1,0 +1,549 @@
+deep factors from 980 donors in all of CD4 TCM, CD4 Naive, CD8 TEM, NK
+tests:   0%|          | 0/17 [00:00<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [00:40<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [01:22<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [02:05<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [02:46<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [03:30<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [04:15<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [04:52<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [05:25<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [05:58<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [06:32<?, ?test/s]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                               tests:   0%|          | 0/17 [07:07<?, ?test/s]tests:   6%|▌         | 1/17 [07:07<1:54:02, 427.67s/test]                                                          tests:   6%|▌         | 1/17 [07:39<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [08:10<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [08:41<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [09:13<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [09:48<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [10:23<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [10:54<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [11:24<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [11:55<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [12:27<1:54:02, 427.67s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:   6%|▌         | 1/17 [12:58<1:54:02, 427.67s/test]tests:  12%|█▏        | 2/17 [12:58<1:35:35, 382.35s/test]                                                          tests:  12%|█▏        | 2/17 [13:24<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [13:48<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [14:10<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [14:31<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [14:53<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [15:15<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [15:38<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [16:04<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [16:30<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [16:55<1:35:35, 382.35s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  12%|█▏        | 2/17 [17:18<1:35:35, 382.35s/test]tests:  18%|█▊        | 3/17 [17:18<1:16:12, 326.58s/test]                                                          tests:  18%|█▊        | 3/17 [17:41<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [18:04<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [18:25<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [18:48<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [19:11<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [19:35<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [19:58<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [20:21<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [20:44<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [21:09<1:16:12, 326.58s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  18%|█▊        | 3/17 [21:33<1:16:12, 326.58s/test]tests:  24%|██▎       | 4/17 [21:33<1:04:36, 298.19s/test]                                                          tests:  24%|██▎       | 4/17 [21:42<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [21:50<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [21:59<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [22:07<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [22:16<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [22:24<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [22:33<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [22:41<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [22:50<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [22:59<1:04:36, 298.19s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                          tests:  24%|██▎       | 4/17 [23:09<1:04:36, 298.19s/test]tests:  29%|██▉       | 5/17 [23:09<45:04, 225.39s/test]                                                          tests:  29%|██▉       | 5/17 [23:15<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:20<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:26<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:32<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:37<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:42<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:47<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:53<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [23:58<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [24:02<45:04, 225.39s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  29%|██▉       | 5/17 [24:07<45:04, 225.39s/test]tests:  35%|███▌      | 6/17 [24:07<30:54, 168.63s/test]                                                        tests:  35%|███▌      | 6/17 [24:10<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:14<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:17<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:20<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:23<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:26<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:29<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:32<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:35<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:38<30:54, 168.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  35%|███▌      | 6/17 [24:40<30:54, 168.63s/test]tests:  41%|████      | 7/17 [24:40<20:43, 124.31s/test]                                                        tests:  41%|████      | 7/17 [24:45<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [24:51<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [24:56<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:01<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:06<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:11<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:16<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:21<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:26<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:31<20:43, 124.31s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  41%|████      | 7/17 [25:36<20:43, 124.31s/test]tests:  47%|████▋     | 8/17 [25:36<15:23, 102.56s/test]                                                        tests:  47%|████▋     | 8/17 [25:41<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [25:45<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [25:49<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [25:54<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [25:58<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [26:02<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [26:06<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [26:10<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [26:14<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [26:19<15:23, 102.56s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  47%|████▋     | 8/17 [26:23<15:23, 102.56s/test]tests:  53%|█████▎    | 9/17 [26:23<11:19, 84.96s/test]                                                        tests:  53%|█████▎    | 9/17 [26:32<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [26:40<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [26:49<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [26:58<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [27:07<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [27:15<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [27:24<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [27:32<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [27:41<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [27:49<11:19, 84.96s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                       tests:  53%|█████▎    | 9/17 [27:58<11:19, 84.96s/test]tests:  59%|█████▉    | 10/17 [27:58<10:16, 88.06s/test]                                                        tests:  59%|█████▉    | 10/17 [28:00<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:03<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:06<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:08<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:11<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:14<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:17<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:20<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:23<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:26<10:16, 88.06s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  59%|█████▉    | 10/17 [28:29<10:16, 88.06s/test]tests:  65%|██████▍   | 11/17 [28:29<07:03, 70.53s/test]                                                        tests:  65%|██████▍   | 11/17 [28:32<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:35<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:38<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:41<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:44<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:48<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:50<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:53<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:56<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [28:59<07:03, 70.53s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  65%|██████▍   | 11/17 [29:02<07:03, 70.53s/test]tests:  71%|███████   | 12/17 [29:02<04:55, 59.17s/test]                                                        tests:  71%|███████   | 12/17 [29:10<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [29:19<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [29:27<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [29:35<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [29:43<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [29:52<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [30:00<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [30:08<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [30:16<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [30:24<04:55, 59.17s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  71%|███████   | 12/17 [30:32<04:55, 59.17s/test]tests:  76%|███████▋  | 13/17 [30:32<04:34, 68.63s/test]                                                        tests:  76%|███████▋  | 13/17 [30:34<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:36<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:39<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:41<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:43<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:45<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:48<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:50<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:52<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:54<04:34, 68.63s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  76%|███████▋  | 13/17 [30:56<04:34, 68.63s/test]tests:  82%|████████▏ | 14/17 [30:56<02:45, 55.26s/test]                                                        tests:  82%|████████▏ | 14/17 [31:02<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:07<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:12<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:17<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:22<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:27<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:32<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:37<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:42<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:47<02:45, 55.26s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  82%|████████▏ | 14/17 [31:52<02:45, 55.26s/test]tests:  88%|████████▊ | 15/17 [31:52<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [31:53<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [31:54<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [31:55<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [31:56<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [31:57<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [31:58<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [31:59<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [32:00<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [32:01<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [32:02<01:50, 55.46s/test]                                                        tests:  88%|████████▊ | 15/17 [32:03<01:50, 55.46s/test]tests:  94%|█████████▍| 16/17 [32:03<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:04<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:05<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:07<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:08<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:09<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:11<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:12<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:13<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:15<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:16<00:41, 41.85s/test]scripts/22_shared_factors.py:111: RuntimeWarning: divide by zero encountered in log
+  injected=int(truth.sum()), auprc=average_precision(-np.log(P.ravel()), truth.ravel()),
+                                                        tests:  94%|█████████▍| 16/17 [32:17<00:41, 41.85s/test]tests: 100%|██████████| 17/17 [32:17<00:00, 33.73s/test]tests: 100%|██████████| 17/17 [32:17<00:00, 114.00s/test]
+CD4 TCM: own  k  0 + own q 30: auprc 0.514, recall 0.360, false calls / donor 0.37, 40 s
+CD4 TCM: bulk k 10 + own q  0: auprc 0.470, recall 0.319, false calls / donor 0.47, 42 s
+CD4 TCM: bulk k 10 + own q  5: auprc 0.495, recall 0.341, false calls / donor 0.44, 43 s
+CD4 TCM: bulk k 30 + own q  0: auprc 0.501, recall 0.342, false calls / donor 0.38, 41 s
+CD4 TCM: bulk k 30 + own q  5: auprc 0.507, recall 0.349, false calls / donor 0.35, 44 s
+CD4 TCM: deep k 10 + own q  0: auprc 0.485, recall 0.329, false calls / donor 0.43, 45 s
+CD4 TCM: deep k 10 + own q  5: auprc 0.503, recall 0.345, false calls / donor 0.42, 37 s
+CD4 TCM: deep k 30 + own q  0: auprc 0.513, recall 0.355, false calls / donor 0.36, 33 s
+CD4 TCM: deep k 30 + own q  5: auprc 0.513, recall 0.357, false calls / donor 0.37, 33 s
+CD4 TCM: bulk k 10 + own q 30: auprc 0.510, recall 0.355, false calls / donor 0.36, 34 s
+CD4 TCM: deep k 10 + own q 30: auprc 0.510, recall 0.358, false calls / donor 0.36, 35 s
+CD4 Naive: own  k  0 + own q 20: auprc 0.562, recall 0.410, false calls / donor 0.36, 31 s
+CD4 Naive: bulk k 10 + own q  0: auprc 0.525, recall 0.382, false calls / donor 0.43, 31 s
+CD4 Naive: bulk k 10 + own q  5: auprc 0.548, recall 0.400, false calls / donor 0.38, 31 s
+CD4 Naive: bulk k 30 + own q  0: auprc 0.548, recall 0.393, false calls / donor 0.33, 32 s
+CD4 Naive: bulk k 30 + own q  5: auprc 0.554, recall 0.403, false calls / donor 0.34, 35 s
+CD4 Naive: deep k 10 + own q  0: auprc 0.536, recall 0.391, false calls / donor 0.39, 35 s
+CD4 Naive: deep k 10 + own q  5: auprc 0.551, recall 0.403, false calls / donor 0.40, 31 s
+CD4 Naive: deep k 30 + own q  0: auprc 0.555, recall 0.408, false calls / donor 0.36, 30 s
+CD4 Naive: deep k 30 + own q  5: auprc 0.556, recall 0.409, false calls / donor 0.34, 31 s
+CD4 Naive: bulk k 10 + own q 20: auprc 0.560, recall 0.410, false calls / donor 0.33, 31 s
+CD4 Naive: deep k 10 + own q 20: auprc 0.558, recall 0.409, false calls / donor 0.37, 31 s
+CD8 TEM: own  k  0 + own q 20: auprc 0.467, recall 0.412, false calls / donor 1.51, 26 s
+CD8 TEM: bulk k 10 + own q  0: auprc 0.370, recall 0.362, false calls / donor 3.24, 24 s
+CD8 TEM: bulk k 10 + own q  5: auprc 0.430, recall 0.398, false calls / donor 2.00, 22 s
+CD8 TEM: bulk k 30 + own q  0: auprc 0.358, recall 0.367, false calls / donor 3.04, 22 s
+CD8 TEM: bulk k 30 + own q  5: auprc 0.445, recall 0.400, false calls / donor 1.76, 22 s
+CD8 TEM: deep k 10 + own q  0: auprc 0.352, recall 0.375, false calls / donor 3.93, 22 s
+CD8 TEM: deep k 10 + own q  5: auprc 0.553, recall 0.409, false calls / donor 0.33, 23 s
+CD8 TEM: deep k 30 + own q  0: auprc 0.329, recall 0.389, false calls / donor 3.98, 25 s
+CD8 TEM: deep k 30 + own q  5: auprc 0.556, recall 0.407, false calls / donor 0.28, 26 s
+CD8 TEM: bulk k 10 + own q 20: auprc 0.477, recall 0.409, false calls / donor 1.37, 25 s
+CD8 TEM: deep k 10 + own q 20: auprc 0.555, recall 0.413, false calls / donor 0.31, 23 s
+NK: own  k  0 + own q 30: auprc 0.370, recall 0.373, false calls / donor 3.73, 22 s
+NK: bulk k 10 + own q  0: auprc 0.136, recall 0.279, false calls / donor 5.33, 23 s
+NK: bulk k 10 + own q  5: auprc 0.370, recall 0.361, false calls / donor 3.37, 22 s
+NK: bulk k 30 + own q  0: auprc 0.139, recall 0.283, false calls / donor 5.26, 23 s
+NK: bulk k 30 + own q  5: auprc 0.362, recall 0.362, false calls / donor 3.79, 23 s
+NK: deep k 10 + own q  0: auprc 0.138, recall 0.286, false calls / donor 5.33, 24 s
+NK: deep k 10 + own q  5: auprc 0.366, recall 0.365, false calls / donor 3.73, 23 s
+NK: deep k 30 + own q  0: auprc 0.141, recall 0.294, false calls / donor 5.25, 23 s
+NK: deep k 30 + own q  5: auprc 0.369, recall 0.374, false calls / donor 3.79, 23 s
+NK: bulk k 10 + own q 30: auprc 0.365, recall 0.366, false calls / donor 3.72, 25 s
+NK: deep k 10 + own q 30: auprc 0.367, recall 0.368, false calls / donor 3.74, 24 s
+B naive: own  k  0 + own q 20: auprc 0.476, recall 0.406, false calls / donor 0.46, 9 s
+B naive: bulk k 10 + own q  0: auprc 0.429, recall 0.383, false calls / donor 1.71, 9 s
+B naive: bulk k 10 + own q  5: auprc 0.469, recall 0.403, false calls / donor 0.55, 9 s
+B naive: bulk k 30 + own q  0: auprc 0.467, recall 0.391, false calls / donor 0.50, 9 s
+B naive: bulk k 30 + own q  5: auprc 0.467, recall 0.399, false calls / donor 0.50, 9 s
+B naive: deep k 10 + own q  0: auprc 0.452, recall 0.392, false calls / donor 1.06, 8 s
+B naive: deep k 10 + own q  5: auprc 0.468, recall 0.396, false calls / donor 0.53, 8 s
+B naive: deep k 30 + own q  0: auprc 0.459, recall 0.399, false calls / donor 0.91, 8 s
+B naive: deep k 30 + own q  5: auprc 0.467, recall 0.398, false calls / donor 0.56, 9 s
+B naive: bulk k 10 + own q 20: auprc 0.472, recall 0.398, false calls / donor 0.43, 9 s
+B naive: deep k 10 + own q 20: auprc 0.473, recall 0.398, false calls / donor 0.45, 10 s
+CD4 TEM: own  k  0 + own q 45: auprc 0.490, recall 0.371, false calls / donor 0.07, 6 s
+CD4 TEM: bulk k 10 + own q  0: auprc 0.505, recall 0.385, false calls / donor 0.07, 6 s
+CD4 TEM: bulk k 10 + own q  5: auprc 0.511, recall 0.390, false calls / donor 0.07, 6 s
+CD4 TEM: bulk k 30 + own q  0: auprc 0.510, recall 0.388, false calls / donor 0.06, 6 s
+CD4 TEM: bulk k 30 + own q  5: auprc 0.514, recall 0.390, false calls / donor 0.07, 5 s
+CD4 TEM: deep k 10 + own q  0: auprc 0.508, recall 0.387, false calls / donor 0.06, 5 s
+CD4 TEM: deep k 10 + own q  5: auprc 0.511, recall 0.384, false calls / donor 0.08, 5 s
+CD4 TEM: deep k 30 + own q  0: auprc 0.511, recall 0.390, false calls / donor 0.08, 5 s
+CD4 TEM: deep k 30 + own q  5: auprc 0.515, recall 0.389, false calls / donor 0.08, 5 s
+CD4 TEM: bulk k 10 + own q 45: auprc 0.483, recall 0.357, false calls / donor 0.06, 5 s
+CD4 TEM: deep k 10 + own q 45: auprc 0.481, recall 0.363, false calls / donor 0.07, 5 s
+Treg: own  k  0 + own q 30: auprc 0.498, recall 0.385, false calls / donor 0.05, 3 s
+Treg: bulk k 10 + own q  0: auprc 0.473, recall 0.372, false calls / donor 0.07, 3 s
+Treg: bulk k 10 + own q  5: auprc 0.513, recall 0.392, false calls / donor 0.04, 3 s
+Treg: bulk k 30 + own q  0: auprc 0.483, recall 0.378, false calls / donor 0.06, 3 s
+Treg: bulk k 30 + own q  5: auprc 0.509, recall 0.390, false calls / donor 0.05, 3 s
+Treg: deep k 10 + own q  0: auprc 0.476, recall 0.370, false calls / donor 0.07, 3 s
+Treg: deep k 10 + own q  5: auprc 0.517, recall 0.401, false calls / donor 0.05, 3 s
+Treg: deep k 30 + own q  0: auprc 0.481, recall 0.375, false calls / donor 0.07, 3 s
+Treg: deep k 30 + own q  5: auprc 0.508, recall 0.392, false calls / donor 0.05, 3 s
+Treg: bulk k 10 + own q 30: auprc 0.495, recall 0.378, false calls / donor 0.05, 3 s
+Treg: deep k 10 + own q 30: auprc 0.493, recall 0.378, false calls / donor 0.04, 3 s
+B memory: own  k  0 + own q 30: auprc 0.491, recall 0.421, false calls / donor 0.24, 5 s
+B memory: bulk k 10 + own q  0: auprc 0.441, recall 0.372, false calls / donor 0.37, 5 s
+B memory: bulk k 10 + own q  5: auprc 0.477, recall 0.395, false calls / donor 0.28, 5 s
+B memory: bulk k 30 + own q  0: auprc 0.446, recall 0.380, false calls / donor 0.36, 5 s
+B memory: bulk k 30 + own q  5: auprc 0.485, recall 0.412, false calls / donor 0.26, 5 s
+B memory: deep k 10 + own q  0: auprc 0.450, recall 0.377, false calls / donor 0.28, 5 s
+B memory: deep k 10 + own q  5: auprc 0.480, recall 0.401, false calls / donor 0.26, 5 s
+B memory: deep k 30 + own q  0: auprc 0.456, recall 0.383, false calls / donor 0.30, 5 s
+B memory: deep k 30 + own q  5: auprc 0.486, recall 0.423, false calls / donor 0.29, 5 s
+B memory: bulk k 10 + own q 30: auprc 0.488, recall 0.414, false calls / donor 0.24, 5 s
+B memory: deep k 10 + own q 30: auprc 0.488, recall 0.415, false calls / donor 0.23, 5 s
+B intermediate: own  k  0 + own q 20: auprc 0.454, recall 0.399, false calls / donor 0.31, 4 s
+B intermediate: bulk k 10 + own q  0: auprc 0.359, recall 0.348, false calls / donor 1.00, 4 s
+B intermediate: bulk k 10 + own q  5: auprc 0.440, recall 0.387, false calls / donor 0.29, 4 s
+B intermediate: bulk k 30 + own q  0: auprc 0.369, recall 0.366, false calls / donor 0.76, 4 s
+B intermediate: bulk k 30 + own q  5: auprc 0.435, recall 0.388, false calls / donor 0.37, 4 s
+B intermediate: deep k 10 + own q  0: auprc 0.398, recall 0.362, false calls / donor 0.60, 4 s
+B intermediate: deep k 10 + own q  5: auprc 0.437, recall 0.393, false calls / donor 0.35, 4 s
+B intermediate: deep k 30 + own q  0: auprc 0.403, recall 0.367, false calls / donor 0.62, 4 s
+B intermediate: deep k 30 + own q  5: auprc 0.436, recall 0.388, false calls / donor 0.37, 4 s
+B intermediate: bulk k 10 + own q 20: auprc 0.448, recall 0.387, false calls / donor 0.31, 4 s
+B intermediate: deep k 10 + own q 20: auprc 0.444, recall 0.390, false calls / donor 0.38, 4 s
+CD8 Naive: own  k  0 + own q 20: auprc 0.532, recall 0.405, false calls / donor 0.12, 9 s
+CD8 Naive: bulk k 10 + own q  0: auprc 0.495, recall 0.408, false calls / donor 0.46, 9 s
+CD8 Naive: bulk k 10 + own q  5: auprc 0.531, recall 0.398, false calls / donor 0.13, 9 s
+CD8 Naive: bulk k 30 + own q  0: auprc 0.480, recall 0.398, false calls / donor 0.41, 9 s
+CD8 Naive: bulk k 30 + own q  5: auprc 0.527, recall 0.398, false calls / donor 0.10, 9 s
+CD8 Naive: deep k 10 + own q  0: auprc 0.505, recall 0.418, false calls / donor 0.45, 8 s
+CD8 Naive: deep k 10 + own q  5: auprc 0.534, recall 0.404, false calls / donor 0.12, 8 s
+CD8 Naive: deep k 30 + own q  0: auprc 0.495, recall 0.408, false calls / donor 0.40, 9 s
+CD8 Naive: deep k 30 + own q  5: auprc 0.528, recall 0.405, false calls / donor 0.11, 8 s
+CD8 Naive: bulk k 10 + own q 20: auprc 0.526, recall 0.401, false calls / donor 0.12, 8 s
+CD8 Naive: deep k 10 + own q 20: auprc 0.526, recall 0.400, false calls / donor 0.12, 9 s
+CD8 TCM: own  k  0 + own q 10: auprc 0.463, recall 0.361, false calls / donor 0.07, 2 s
+CD8 TCM: bulk k 10 + own q  0: auprc 0.457, recall 0.350, false calls / donor 0.07, 3 s
+CD8 TCM: bulk k 10 + own q  5: auprc 0.467, recall 0.363, false calls / donor 0.07, 3 s
+CD8 TCM: bulk k 30 + own q  0: auprc 0.462, recall 0.366, false calls / donor 0.08, 3 s
+CD8 TCM: bulk k 30 + own q  5: auprc 0.469, recall 0.374, false calls / donor 0.07, 3 s
+CD8 TCM: deep k 10 + own q  0: auprc 0.464, recall 0.352, false calls / donor 0.08, 3 s
+CD8 TCM: deep k 10 + own q  5: auprc 0.472, recall 0.369, false calls / donor 0.07, 3 s
+CD8 TCM: deep k 30 + own q  0: auprc 0.463, recall 0.364, false calls / donor 0.07, 3 s
+CD8 TCM: deep k 30 + own q  5: auprc 0.470, recall 0.364, false calls / donor 0.07, 3 s
+CD8 TCM: bulk k 10 + own q 10: auprc 0.471, recall 0.372, false calls / donor 0.06, 3 s
+CD8 TCM: deep k 10 + own q 10: auprc 0.473, recall 0.364, false calls / donor 0.06, 3 s
+gdT: own  k  0 + own q 10: auprc 0.503, recall 0.401, false calls / donor 0.06, 3 s
+gdT: bulk k 10 + own q  0: auprc 0.463, recall 0.362, false calls / donor 0.09, 3 s
+gdT: bulk k 10 + own q  5: auprc 0.504, recall 0.402, false calls / donor 0.06, 3 s
+gdT: bulk k 30 + own q  0: auprc 0.470, recall 0.380, false calls / donor 0.06, 3 s
+gdT: bulk k 30 + own q  5: auprc 0.498, recall 0.395, false calls / donor 0.06, 3 s
+gdT: deep k 10 + own q  0: auprc 0.473, recall 0.373, false calls / donor 0.06, 3 s
+gdT: deep k 10 + own q  5: auprc 0.506, recall 0.399, false calls / donor 0.06, 3 s
+gdT: deep k 30 + own q  0: auprc 0.476, recall 0.373, false calls / donor 0.07, 3 s
+gdT: deep k 30 + own q  5: auprc 0.505, recall 0.399, false calls / donor 0.06, 3 s
+gdT: bulk k 10 + own q 10: auprc 0.503, recall 0.397, false calls / donor 0.06, 3 s
+gdT: deep k 10 + own q 10: auprc 0.507, recall 0.399, false calls / donor 0.06, 3 s
+CD14 Mono: own  k  0 + own q 20: auprc 0.558, recall 0.437, false calls / donor 0.10, 8 s
+CD14 Mono: bulk k 10 + own q  0: auprc 0.507, recall 0.380, false calls / donor 0.21, 8 s
+CD14 Mono: bulk k 10 + own q  5: auprc 0.548, recall 0.419, false calls / donor 0.13, 8 s
+CD14 Mono: bulk k 30 + own q  0: auprc 0.520, recall 0.395, false calls / donor 0.12, 8 s
+CD14 Mono: bulk k 30 + own q  5: auprc 0.541, recall 0.415, false calls / donor 0.11, 8 s
+CD14 Mono: deep k 10 + own q  0: auprc 0.530, recall 0.408, false calls / donor 0.19, 8 s
+CD14 Mono: deep k 10 + own q  5: auprc 0.548, recall 0.423, false calls / donor 0.13, 8 s
+CD14 Mono: deep k 30 + own q  0: auprc 0.535, recall 0.410, false calls / donor 0.13, 8 s
+CD14 Mono: deep k 30 + own q  5: auprc 0.545, recall 0.417, false calls / donor 0.12, 8 s
+CD14 Mono: bulk k 10 + own q 20: auprc 0.554, recall 0.426, false calls / donor 0.11, 8 s
+CD14 Mono: deep k 10 + own q 20: auprc 0.552, recall 0.430, false calls / donor 0.11, 8 s
+CD4 CTL: own  k  0 + own q 10: auprc 0.515, recall 0.410, false calls / donor 0.05, 2 s
+CD4 CTL: bulk k 10 + own q  0: auprc 0.503, recall 0.382, false calls / donor 0.06, 2 s
+CD4 CTL: bulk k 10 + own q  5: auprc 0.521, recall 0.408, false calls / donor 0.06, 2 s
+CD4 CTL: bulk k 30 + own q  0: auprc 0.504, recall 0.382, false calls / donor 0.05, 2 s
+CD4 CTL: bulk k 30 + own q  5: auprc 0.511, recall 0.397, false calls / donor 0.05, 2 s
+CD4 CTL: deep k 10 + own q  0: auprc 0.508, recall 0.387, false calls / donor 0.05, 2 s
+CD4 CTL: deep k 10 + own q  5: auprc 0.522, recall 0.408, false calls / donor 0.05, 2 s
+CD4 CTL: deep k 30 + own q  0: auprc 0.501, recall 0.393, false calls / donor 0.05, 2 s
+CD4 CTL: deep k 30 + own q  5: auprc 0.509, recall 0.402, false calls / donor 0.05, 2 s
+CD4 CTL: bulk k 10 + own q 10: auprc 0.517, recall 0.406, false calls / donor 0.05, 2 s
+CD4 CTL: deep k 10 + own q 10: auprc 0.521, recall 0.408, false calls / donor 0.05, 2 s
+CD16 Mono: own  k  0 + own q 20: auprc 0.444, recall 0.390, false calls / donor 0.30, 5 s
+CD16 Mono: bulk k 10 + own q  0: auprc 0.435, recall 0.367, false calls / donor 0.49, 5 s
+CD16 Mono: bulk k 10 + own q  5: auprc 0.442, recall 0.384, false calls / donor 0.32, 5 s
+CD16 Mono: bulk k 30 + own q  0: auprc 0.422, recall 0.363, false calls / donor 0.48, 5 s
+CD16 Mono: bulk k 30 + own q  5: auprc 0.439, recall 0.375, false calls / donor 0.27, 5 s
+CD16 Mono: deep k 10 + own q  0: auprc 0.445, recall 0.370, false calls / donor 0.54, 5 s
+CD16 Mono: deep k 10 + own q  5: auprc 0.440, recall 0.377, false calls / donor 0.34, 5 s
+CD16 Mono: deep k 30 + own q  0: auprc 0.435, recall 0.371, false calls / donor 0.53, 5 s
+CD16 Mono: deep k 30 + own q  5: auprc 0.434, recall 0.378, false calls / donor 0.30, 5 s
+CD16 Mono: bulk k 10 + own q 20: auprc 0.444, recall 0.388, false calls / donor 0.28, 5 s
+CD16 Mono: deep k 10 + own q 20: auprc 0.447, recall 0.389, false calls / donor 0.28, 5 s
+NK_CD56bright: own  k  0 + own q 10: auprc 0.391, recall 0.292, false calls / donor 0.03, 1 s
+NK_CD56bright: bulk k 10 + own q  0: auprc 0.345, recall 0.267, false calls / donor 0.05, 1 s
+NK_CD56bright: bulk k 10 + own q  5: auprc 0.374, recall 0.297, false calls / donor 0.04, 1 s
+NK_CD56bright: bulk k 30 + own q  0: auprc 0.350, recall 0.282, false calls / donor 0.04, 1 s
+NK_CD56bright: bulk k 30 + own q  5: auprc 0.376, recall 0.277, false calls / donor 0.03, 1 s
+NK_CD56bright: deep k 10 + own q  0: auprc 0.353, recall 0.282, false calls / donor 0.06, 1 s
+NK_CD56bright: deep k 10 + own q  5: auprc 0.380, recall 0.287, false calls / donor 0.05, 1 s
+NK_CD56bright: deep k 30 + own q  0: auprc 0.359, recall 0.277, false calls / donor 0.05, 1 s
+NK_CD56bright: deep k 30 + own q  5: auprc 0.383, recall 0.282, false calls / donor 0.04, 1 s
+NK_CD56bright: bulk k 10 + own q 10: auprc 0.387, recall 0.307, false calls / donor 0.04, 1 s
+NK_CD56bright: deep k 10 + own q 10: auprc 0.387, recall 0.312, false calls / donor 0.04, 1 s
+MAIT: own  k  0 + own q 10: auprc 0.433, recall 0.364, false calls / donor 0.08, 1 s
+MAIT: bulk k 10 + own q  0: auprc 0.416, recall 0.364, false calls / donor 0.13, 1 s
+MAIT: bulk k 10 + own q  5: auprc 0.443, recall 0.357, false calls / donor 0.07, 1 s
+MAIT: bulk k 30 + own q  0: auprc 0.410, recall 0.367, false calls / donor 0.12, 1 s
+MAIT: bulk k 30 + own q  5: auprc 0.431, recall 0.360, false calls / donor 0.08, 1 s
+MAIT: deep k 10 + own q  0: auprc 0.418, recall 0.371, false calls / donor 0.13, 1 s
+MAIT: deep k 10 + own q  5: auprc 0.437, recall 0.371, false calls / donor 0.08, 1 s
+MAIT: deep k 30 + own q  0: auprc 0.414, recall 0.360, false calls / donor 0.12, 1 s
+MAIT: deep k 30 + own q  5: auprc 0.429, recall 0.360, false calls / donor 0.08, 1 s
+MAIT: bulk k 10 + own q 10: auprc 0.444, recall 0.350, false calls / donor 0.06, 1 s
+MAIT: deep k 10 + own q 10: auprc 0.435, recall 0.364, false calls / donor 0.08, 1 s
+
+=== AUPRC by test and configuration ===
+config          bulk k10 + q0  bulk k10 + q5  bulk k10 + qsel  bulk k30 + q0  bulk k30 + q5  deep k10 + q0  deep k10 + q5  deep k10 + qsel  deep k30 + q0  deep k30 + q5  own k0 + qsel
+test                                                                                                                                                                                   
+CD4 TCM                 0.470          0.495            0.510          0.501          0.507          0.485          0.503            0.510          0.513          0.513          0.514
+CD4 Naive               0.525          0.548            0.560          0.548          0.554          0.536          0.551            0.558          0.555          0.556          0.562
+CD8 TEM                 0.370          0.430            0.477          0.358          0.445          0.352          0.553            0.555          0.329          0.556          0.467
+NK                      0.136          0.370            0.365          0.139          0.362          0.138          0.366            0.367          0.141          0.369          0.370
+B naive                 0.429          0.469            0.472          0.467          0.467          0.452          0.468            0.473          0.459          0.467          0.476
+CD4 TEM                 0.505          0.511            0.483          0.510          0.514          0.508          0.511            0.481          0.511          0.515          0.490
+Treg                    0.473          0.513            0.495          0.483          0.509          0.476          0.517            0.493          0.481          0.508          0.498
+B memory                0.441          0.477            0.488          0.446          0.485          0.450          0.480            0.488          0.456          0.486          0.491
+B intermediate          0.359          0.440            0.448          0.369          0.435          0.398          0.437            0.444          0.403          0.436          0.454
+CD8 Naive               0.495          0.531            0.526          0.480          0.527          0.505          0.534            0.526          0.495          0.528          0.532
+CD8 TCM                 0.457          0.467            0.471          0.462          0.469          0.464          0.472            0.473          0.463          0.470          0.463
+gdT                     0.463          0.504            0.503          0.470          0.498          0.473          0.506            0.507          0.476          0.505          0.503
+CD14 Mono               0.507          0.548            0.554          0.520          0.541          0.530          0.548            0.552          0.535          0.545          0.558
+CD4 CTL                 0.503          0.521            0.517          0.504          0.511          0.508          0.522            0.521          0.501          0.509          0.515
+CD16 Mono               0.435          0.442            0.444          0.422          0.439          0.445          0.440            0.447          0.435          0.434          0.444
+NK_CD56bright           0.345          0.374            0.387          0.350          0.376          0.353          0.380            0.387          0.359          0.383          0.391
+MAIT                    0.416          0.443            0.444          0.410          0.431          0.418          0.437            0.435          0.414          0.429          0.433
+
+=== change in AUPRC against the current test, mean over tests (and over the 8 smallest by genes) ===
+                   all  small  recall  false_calls_per_donor
+config                                                      
+bulk k10 + q0   -0.049 -0.036   0.358                  0.839
+bulk k10 + q5   -0.004 -0.001   0.382                  0.488
+bulk k10 + qsel -0.001  0.000   0.384                  0.450
+bulk k30 + q0   -0.042 -0.032   0.366                  0.712
+bulk k30 + q5   -0.005 -0.004   0.381                  0.487
+deep k10 + q0   -0.039 -0.026   0.366                  0.807
+deep k10 + q5    0.004  0.001   0.384                  0.415
+deep k10 + qsel  0.003  0.000   0.386                  0.398
+deep k30 + q0   -0.037 -0.024   0.371                  0.783
+deep k30 + q5    0.003 -0.003   0.385                  0.410
+own k0 + qsel    0.000  0.000   0.388                  0.465

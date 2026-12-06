@@ -1,0 +1,20 @@
+benchmark 1 injections rebuilt
+OUTRIDER runs:   0%|          | 0/5 [00:00<?, ?run/s]                                                     OUTRIDER runs:   0%|          | 0/5 [03:07<?, ?run/s]                                                     OUTRIDER runs:   0%|          | 0/5 [07:08<?, ?run/s]OUTRIDER runs:  60%|██████    | 3/5 [07:08<04:45, 142.97s/run]                                                              OUTRIDER runs:  60%|██████    | 3/5 [17:29<04:45, 142.97s/run]                                                              OUTRIDER runs:  60%|██████    | 3/5 [29:22<04:45, 142.97s/run]OUTRIDER runs:  80%|████████  | 4/5 [29:22<08:47, 527.13s/run]                                                              OUTRIDER runs:  80%|████████  | 4/5 [33:32<08:47, 527.13s/run]OUTRIDER runs:  80%|████████  | 4/5 [33:32<08:23, 503.23s/run]
+CD14 Mono clean q selected: OUTRIDER done: q = 20 , 2196 genes x 810 donors, 2.8 min (185 s)
+CD14 Mono injected q selected: OUTRIDER done: q = 20 , 2196 genes x 810 donors, 3.5 min (234 s)
+CD14 Mono clean q auto: OUTRIDER done: q = 133 , 2196 genes x 810 donors, 10 min (621 s)
+CD14 Mono injected q auto: OUTRIDER done: q = 133 , 2196 genes x 810 donors, 11.5 min (713 s)
+CD4 Naive clean q selected: Error in optim(pari, fn = truncLogLiklihoodD, gr = gradientD, k = ki, : L-BFGS-B needs finite values of 'fn' (230 s)
+During startup - Warning messages:
+1: Setting LC_COLLATE failed, using "C" 
+2: Setting LC_TIME failed, using "C" 
+3: Setting LC_MESSAGES failed, using "C" 
+4: Setting LC_MONETARY failed, using "C" 
+Sun Dec  6 00:18:29 2026: Using the autoencoder implementation for controlling.
+Error: BiocParallel errors
+  1 remote errors, element index: 1082
+  448 unevaluated and other errors
+  first remote error:
+Error in optim(pari, fn = truncLogLiklihoodD, gr = gradientD, k = ki, : L-BFGS-B needs finite values of 'fn'
+Execution halted
+

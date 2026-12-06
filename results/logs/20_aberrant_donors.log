@@ -1,0 +1,131 @@
+.venv/lib/python3.11/site-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+scripts/20_aberrant_donors.py:97: FutureWarning: The behavior of DataFrame.idxmax with all-NA values, or any-NA and skipna=False, is deprecated. In a future version this will raise ValueError
+  trbc_type = trbc_z.abs().idxmax(axis=1, skipna=True).where(trbc_z.notna().any(axis=1))
+=== flags (|robust z| >= 4; burden >= 20 genes with passing calls) ===
+flag_clonal_b: 19  (671 passing genes, 1096 calls)
+flag_clonal_t: 7  (32 passing genes, 70 calls)
+flag_expansion: 5  (429 passing genes, 721 calls)
+flag_interferon: 24  (44 passing genes, 99 calls)
+flag_pre: 50  (747 passing genes, 1265 calls)
+flag_burden: 12  (722 passing genes, 1199 calls)
+flag_any: 52  (804 passing genes, 1350 calls)
+expansions by lineage: {'T': 0, 'NK': 0, 'B': 5, 'myeloid': 0}
+burden donors also pre-flagged: 10  (of 12)
+share of all calls in pre-flagged donors: 0.315
+share of passing genes in pre-flagged donors: 0.387
+share of passing genes in any-flagged donors: 0.417
+median passing genes, pre-flagged vs other: 1 vs 1
+
+Donors with the most passing genes:
+              sex  age  share_B  kl_z trbc_type  trbc_z  isg_z  calls  passing_genes  flag_clonal_b  flag_clonal_t  flag_expansion  flag_interferon
+donor                                                                                                                                              
+702_703    female   84      0.6   5.3   CD8 TEM    -0.3   -0.6    367            200           True          False            True            False
+793_794    female   78      0.8 -13.4       NaN     NaN   -1.3    143             81           True          False            True            False
+433_434      male   80      0.5   8.0   CD4 CTL    -0.7   -1.9    114             74           True          False           False            False
+351_352    female   77      0.8 -11.0   CD8 TEM     0.9   -1.8     93             68           True          False            True            False
+781_782    female   76      0.5  -4.8   CD8 TEM    -1.1    0.5     94             65           True          False           False            False
+226_227    female   77      0.8  10.0   CD8 TEM    -1.4   -0.8     94             62           True          False            True            False
+543_544    female   72      0.4  -5.2   CD8 TEM    -1.0    0.1     68             38           True          False           False            False
+436_437      male   45      0.2   1.1       gdT    -1.4   -0.2     36             31          False          False           False            False
+499_500    female   77      0.2   7.1   CD4 TEM    -1.9    0.5     37             30           True          False           False            False
+1068_1069  female   72      0.0   1.5   CD8 TEM    -5.4    1.0     61             27          False           True           False            False
+813_814    female   81      0.0   0.1   CD4 CTL     1.0   -0.8     49             26          False          False           False            False
+807_808    female   35      0.1  -0.4   CD4 TEM    -3.7    7.6     43             20          False          False           False             True
+719_720    female   88      0.1  -0.5   CD8 TEM    -1.7    0.5     22             18          False          False           False            False
+639_640      male   79      0.2  -0.5       NaN     NaN   -1.4     28             18          False          False           False            False
+88_88        male   78      0.9   9.6   CD8 TEM    -1.4   -1.9     24             18           True          False            True            False
+1051_1052  female   63      0.1   1.1   CD4 TEM     1.1   -0.3     35             16          False          False           False            False
+814_815    female   79      0.1  -2.2   CD4 CTL     1.4   -2.3     40             15          False          False           False            False
+324_325    female   97      0.2  -2.3   CD8 TEM     0.7   -0.2     22             13          False          False           False            False
+720_721      male   78      0.0  -0.4   CD8 TCM    -2.1    3.6     17             13          False          False           False            False
+72_72        male   77      0.2   0.5   CD8 TEM     1.3   -0.5     21             12          False          False           False            False
+
+Pre-flagged donors outside the top 20:
+              sex  age  share_B  kl_z trbc_type  trbc_z  isg_z  calls  passing_genes  flag_clonal_b  flag_clonal_t  flag_expansion  flag_interferon
+donor                                                                                                                                              
+323_324    female   77      0.1   5.2   CD8 TEM    -2.6   -0.3      2              2           True          False           False            False
+376_377      male   79      0.2   0.5   CD4 CTL    -0.8    4.2      2              2          False          False           False             True
+838_839    female   70      0.1  -0.5   CD8 TCM     4.3    3.2      4              2          False           True           False            False
+530_531      male   78      0.3  10.1   CD8 TEM    -0.3   -0.7      3              2           True          False           False            False
+449_450    female   85      0.2   7.8   CD8 TEM     0.7   -1.6      4              1           True          False           False            False
+1020_1021  female   80      0.1   0.8   CD8 TEM    -4.2    0.1      2              1          False           True           False            False
+1014_1015  female   70      0.2   0.7   CD8 TEM    -0.1    5.2      1              1          False          False           False             True
+429_430      male   87      0.1  -8.3   CD8 TCM    -0.4    0.6      2              1           True          False           False            False
+287_288    female   79      0.1   0.1   CD4 TEM     1.1    5.7      2              1          False          False           False             True
+257_258    female   68      0.1  -1.6   CD4 TEM    -1.3    4.9      1              1          False          False           False             True
+217_218    female   73      0.1  -3.1   CD8 TEM     0.7    4.6      2              1          False          False           False             True
+193_194    female   63      0.0   NaN   CD8 TEM     0.8    5.5      2              1          False          False           False             True
+319_320    female   84      0.2   0.6   CD8 TEM     0.5    4.0      3              1          False          False           False             True
+48_48      female   86      0.1   1.0   CD4 TEM     2.0    5.3      1              1          False          False           False             True
+70_70        male   50      0.2   0.0   CD8 TEM     1.9    5.4      3              1          False          False           False             True
+577_578      male   72      0.1  -0.2       gdT    -6.8    1.0      1              1          False           True           False            False
+998_999      male   71      0.1   1.0   CD4 TEM     0.8    4.4      2              1          False          False           False             True
+85_85        male   70      0.1   0.6   CD4 TEM     0.4    4.6      5              1          False          False           False             True
+71_71      female   86      0.1   4.8   CD8 TEM     0.6    0.5      1              1           True          False           False            False
+685_686    female   75      0.2   0.3   CD8 TEM    -4.2   -0.9      2              1          False           True           False            False
+112_112    female   81      0.1   1.3   CD4 CTL    -5.8    1.9      0              0          False           True           False            False
+502_503    female   66      0.1  -2.1   CD4 TEM    -4.0   -1.2      0              0          False           True           False            False
+60_60      female   35      0.1  -1.1   CD8 TEM    -0.5    4.0      2              0          False          False           False             True
+587_588    female   72      0.2  -0.3   CD8 TEM    -1.8    5.0      2              0          False          False           False             True
+627_628    female   69      0.3   0.7   CD8 TEM    -0.8    5.1      3              0          False          False           False             True
+535_536    female   82      0.2   0.3   CD8 TEM     0.1    5.1      2              0          False          False           False             True
+75_75      female   73      0.1   1.2   CD4 TEM     2.5    4.2      0              0          False          False           False             True
+902_903      male   80      0.1   2.0   CD8 TEM     0.3    4.8      1              0          False          False           False             True
+920_921      male   41      0.2   1.3   CD8 TEM     1.9    4.5      0              0          False          False           False             True
+930_931    female   43      0.1   0.4   CD4 TEM    -1.0    4.2      0              0          False          False           False             True
+
+=== benchmark 1 injections by donor flag ===
+flag_pre
+             n  recall_type  recall_bulk  median_rank_called  top10_called
+flag_pre                                                                  
+False     6437        0.377        0.039                 1.0         0.982
+True       363        0.353        0.039                 2.0         0.875
+bench1 flag_pre=False n: 6437.0
+bench1 flag_pre=False recall_type: 0.377
+bench1 flag_pre=False recall_bulk: 0.039
+bench1 flag_pre=False median_rank_called: 1.0
+bench1 flag_pre=False top10_called: 0.982
+bench1 flag_pre=True n: 363.0
+bench1 flag_pre=True recall_type: 0.353
+bench1 flag_pre=True recall_bulk: 0.039
+bench1 flag_pre=True median_rank_called: 2.0
+bench1 flag_pre=True top10_called: 0.875
+flag_any
+             n  recall_type  recall_bulk  median_rank_called  top10_called
+flag_any                                                                  
+False     6420        0.376        0.039                 1.0         0.983
+True       380        0.358        0.042                 2.0         0.875
+bench1 flag_any=False n: 6420.0
+bench1 flag_any=False recall_type: 0.376
+bench1 flag_any=False recall_bulk: 0.039
+bench1 flag_any=False median_rank_called: 1.0
+bench1 flag_any=False top10_called: 0.983
+bench1 flag_any=True n: 380.0
+bench1 flag_any=True recall_type: 0.358
+bench1 flag_any=True recall_bulk: 0.042
+bench1 flag_any=True median_rank_called: 2.0
+bench1 flag_any=True top10_called: 0.875
+
+=== refit without pre-flagged donors ===
+CD4 TCM: {'test': 'CD4 TCM', 'donors': 931, 'genes_full': 6793, 'genes_sub': 6814, 'genes_common': 6790, 'calls_full': 316, 'calls_sub': 310, 'kept': np.int64(296), 'q': 30}, 27 s
+CD4 Naive: {'test': 'CD4 Naive', 'donors': 931, 'genes_full': 6118, 'genes_sub': 6167, 'genes_common': 6118, 'calls_full': 243, 'calls_sub': 259, 'kept': np.int64(233), 'q': 20}, 26 s
+CD8 TEM: {'test': 'CD8 TEM', 'donors': 931, 'genes_full': 4837, 'genes_sub': 4854, 'genes_common': 4835, 'calls_full': 199, 'calls_sub': 199, 'kept': np.int64(179), 'q': 20}, 26 s
+NK: {'test': 'NK', 'donors': 930, 'genes_full': 5072, 'genes_sub': 5099, 'genes_common': 5072, 'calls_full': 203, 'calls_sub': 203, 'kept': np.int64(184), 'q': 30}, 37 s
+B naive: {'test': 'B naive', 'donors': 915, 'genes_full': 1891, 'genes_sub': 1820, 'genes_common': 1820, 'calls_full': 109, 'calls_sub': 121, 'kept': np.int64(100), 'q': 20}, 14 s
+CD4 TEM: {'test': 'CD4 TEM', 'donors': 912, 'genes_full': 1158, 'genes_sub': 1167, 'genes_common': 1158, 'calls_full': 52, 'calls_sub': 52, 'kept': np.int64(47), 'q': 45}, 9 s
+Treg: {'test': 'Treg', 'donors': 911, 'genes_full': 718, 'genes_sub': 714, 'genes_common': 712, 'calls_full': 45, 'calls_sub': 44, 'kept': np.int64(42), 'q': 30}, 5 s
+B memory: {'test': 'B memory', 'donors': 910, 'genes_full': 1145, 'genes_sub': 1144, 'genes_common': 1144, 'calls_full': 124, 'calls_sub': 145, 'kept': np.int64(116), 'q': 30}, 9 s
+B intermediate: {'test': 'B intermediate', 'donors': 886, 'genes_full': 981, 'genes_sub': 952, 'genes_common': 952, 'calls_full': 110, 'calls_sub': 132, 'kept': np.int64(102), 'q': 20}, 7 s
+CD8 Naive: {'test': 'CD8 Naive', 'donors': 879, 'genes_full': 1954, 'genes_sub': 1983, 'genes_common': 1954, 'calls_full': 83, 'calls_sub': 82, 'kept': np.int64(79), 'q': 20}, 15 s
+CD8 TCM: {'test': 'CD8 TCM', 'donors': 830, 'genes_full': 676, 'genes_sub': 677, 'genes_common': 675, 'calls_full': 54, 'calls_sub': 53, 'kept': np.int64(52), 'q': 10}, 5 s
+gdT: {'test': 'gdT', 'donors': 805, 'genes_full': 717, 'genes_sub': 728, 'genes_common': 717, 'calls_full': 54, 'calls_sub': 52, 'kept': np.int64(47), 'q': 10}, 5 s
+CD14 Mono: {'test': 'CD14 Mono', 'donors': 770, 'genes_full': 2196, 'genes_sub': 2114, 'genes_common': 2114, 'calls_full': 81, 'calls_sub': 79, 'kept': np.int64(71), 'q': 20}, 14 s
+CD4 CTL: {'test': 'CD4 CTL', 'donors': 676, 'genes_full': 726, 'genes_sub': 729, 'genes_common': 725, 'calls_full': 30, 'calls_sub': 34, 'kept': np.int64(29), 'q': 10}, 4 s
+CD16 Mono: {'test': 'CD16 Mono', 'donors': 663, 'genes_full': 1616, 'genes_sub': 1590, 'genes_common': 1590, 'calls_full': 50, 'calls_sub': 48, 'kept': np.int64(44), 'q': 20}, 9 s
+NK_CD56bright: {'test': 'NK_CD56bright', 'donors': 599, 'genes_full': 366, 'genes_sub': 366, 'genes_common': 366, 'calls_full': 22, 'calls_sub': 25, 'kept': np.int64(20), 'q': 10}, 2 s
+MAIT: {'test': 'MAIT', 'donors': 536, 'genes_full': 511, 'genes_sub': 512, 'genes_common': 511, 'calls_full': 42, 'calls_sub': 41, 'kept': np.int64(32), 'q': 10}, 3 s
+bulk: {'test': 'bulk', 'donors': 931, 'genes_full': 11142, 'genes_sub': 11137, 'genes_common': 11128, 'calls_full': 935, 'calls_sub': 996, 'kept': np.int64(872), 'q': 76}, 110 s
+refit: calls of other donors, full reference: 2752
+refit: calls of other donors, without flagged donors: 2875
+refit: calls kept: 2545

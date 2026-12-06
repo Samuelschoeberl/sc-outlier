@@ -28,7 +28,8 @@ def nb_logpmf(k, theta, mu):
             + theta * np.log(theta / (theta + mu)) + k * np.log(mu / (theta + mu)))
 
 
-def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=False, floor=0.1, cis=None):
+def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=False, floor=0.1, cis=None, shared=None,
+                  fit=False):
     """OUTRIDER-like test: k ~ NB(mean = size factor * expected, size theta) per gene.
 
     Expected level: log normalised counts denoised by a rank-q SVD (Gavish-Donoho rank, at most n_donors / 3;
@@ -38,18 +39,26 @@ def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=Fals
     eQTL leads; the row's centred log expression is regressed on them (additive, least squares), the SVD is fit
     to the residual and the genotype effect is added back to the expectation, so carriers of a common eQTL are
     compared with their genotype group. theta: ML over a grid, leave-one-out (the tested donor's own term is
-    removed from the likelihood). Returns (two-sided p-values, q used), plus with direction=True the sign of
-    the count's deviation from its expectation (-1 under, +1 over).
+    removed from the likelihood). shared: donor x k factors estimated elsewhere (e.g. the bulk SVD's donor
+    factors, scripts/22_shared_factors.py), regressed out of every gene before cis and the SVD and added back like
+    the genotype effect: information shared across cell types. Returns (two-sided p-values, q used), plus with
+    direction=True the sign of the count's deviation from its expectation (-1 under, +1 over), plus with fit=True
+    a dict with the expected counts mu and the dispersions theta (gene x donor).
     """
     sf = size_factors(X)
     L = np.log((X + 1) / sf)
     row = L.mean(axis=1, keepdims=True)
     C = L - row
     G = np.zeros_like(C)
+    if shared is not None:
+        S = shared - shared.mean(axis=0)
+        G += (S @ np.linalg.lstsq(S, C.T, rcond=None)[0]).T
+        C = C - G
     for i, D in (cis or {}).items():
         D = D - D.mean(axis=0)
-        G[i] = D @ np.linalg.lstsq(D, C[i], rcond=None)[0]
-    C -= G
+        gi = D @ np.linalg.lstsq(D, C[i], rcond=None)[0]
+        G[i] += gi
+        C[i] -= gi
     U, s, Vt = np.linalg.svd(C, full_matrices=False)
     if q == "auto":
         q = min(gavish_donoho_rank(s, C.shape), X.shape[1] // 3)
@@ -65,7 +74,8 @@ def nb_expression(X, q="auto", theta_grid=np.logspace(-1, 3, 40), direction=Fals
     pr = theta / (theta + mu)
     lo, hi = stats.nbinom.cdf(X, theta, pr), stats.nbinom.sf(X - 1, theta, pr)
     P = np.minimum(1, 2 * np.minimum(lo, hi))
-    return (P, q, np.sign(X - mu)) if direction else (P, q)
+    out = (P, q, np.sign(X - mu)) if direction else (P, q)
+    return out + (dict(mu=mu, theta=theta),) if fit else out
 
 
 def trim_top_cell(X_new, X, top):

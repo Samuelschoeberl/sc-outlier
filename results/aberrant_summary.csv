@@ -1,0 +1,37 @@
+key,value,note
+flag_clonal_b,19,"671 passing genes, 1096 calls"
+flag_clonal_t,7,"32 passing genes, 70 calls"
+flag_expansion,5,"429 passing genes, 721 calls"
+flag_interferon,24,"44 passing genes, 99 calls"
+flag_pre,50,"747 passing genes, 1265 calls"
+flag_burden,12,"722 passing genes, 1199 calls"
+flag_any,52,"804 passing genes, 1350 calls"
+expansions by lineage,"{'T': 0, 'NK': 0, 'B': 5, 'myeloid': 0}",
+burden donors also pre-flagged,10,of 12
+share of all calls in pre-flagged donors,0.315,
+share of passing genes in pre-flagged donors,0.387,
+share of passing genes in any-flagged donors,0.417,
+"median passing genes, pre-flagged vs other",1 vs 1,
+bench1 flag_pre=False n,6437.0,
+bench1 flag_pre=False recall_type,0.377,
+bench1 flag_pre=False recall_bulk,0.039,
+bench1 flag_pre=False median_rank_called,1.0,
+bench1 flag_pre=False top10_called,0.982,
+bench1 flag_pre=True n,363.0,
+bench1 flag_pre=True recall_type,0.353,
+bench1 flag_pre=True recall_bulk,0.039,
+bench1 flag_pre=True median_rank_called,2.0,
+bench1 flag_pre=True top10_called,0.875,
+bench1 flag_any=False n,6420.0,
+bench1 flag_any=False recall_type,0.376,
+bench1 flag_any=False recall_bulk,0.039,
+bench1 flag_any=False median_rank_called,1.0,
+bench1 flag_any=False top10_called,0.983,
+bench1 flag_any=True n,380.0,
+bench1 flag_any=True recall_type,0.358,
+bench1 flag_any=True recall_bulk,0.042,
+bench1 flag_any=True median_rank_called,2.0,
+bench1 flag_any=True top10_called,0.875,
+"refit: calls of other donors, full reference",2752,
+"refit: calls of other donors, without flagged donors",2875,
+refit: calls kept,2545,

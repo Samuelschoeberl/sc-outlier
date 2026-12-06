@@ -4,7 +4,7 @@ Independent prototype, not affiliated with any lab. It explores a Master's thesi
 
 **Question:** RNA-seq diagnostics call aberrant expression per person on bulk tissue (OUTRIDER, DROP). Blood is accessible, but a gene's aberrant expression may sit in one cell type that makes up a few percent of the sample. How much does bulk miss that a per-cell-type test finds, and how does that depend on the cell type's abundance and depth? I found no published method for per-person aberrant expression from single-cell data.
 
-## At a glance (31 Oct 2026)
+## At a glance (31 Oct – 6 Dec 2026)
 
 - **Bulk misses almost all cell-type-specific outliers.** Of outliers injected into one cell type, an OUTRIDER-like test on that cell type's pseudobulk calls **38 %**, the same test on whole-PBMC pseudobulk **4 %**. Bulk adds nothing the cell-type tests miss (< 0.1 %).
 - **Global effects reverse it.** With the same fold change in every cell type (a cis-acting germline variant), bulk calls **96 %** of up- and **89 %** of down-regulations, the cell-type tests (pooled per donor) 92 % and 68 %. Effects confined to one lineage sit in between and follow the lineage's share of UMIs. The two are complementary: a diagnostic would run both.
@@ -17,6 +17,11 @@ Independent prototype, not affiliated with any lab. It explores a Master's thesi
 - **Lead-eQTL genotypes in the expectation remove most of the common-variant calls** (homozygous carriers at MAF 1–5 % 8.4× → 1.7×) and gain a point of recall: adopted. Where a donor's expression contradicts its imputed genotype (RPS26), the test now calls it; these 299 of 4,021 calls (7 %; imputed dosages, LD-pruned leads) are flagged genotype-discordant and reported separately.
 - **Open genotypes contain no rare variants:** OneK1K's imputed VCF starts at MAF 1 %, so the GTEx-style "outliers are enriched for rare variants" check is limited to low-frequency variants.
 - **AlphaGenome 2 does not explain the calls (2 Dec 2026):** it gets the sign of fine-mapped OneK1K eQTLs right (70 %, 99 % in the top quarter), but the 1–5 % variants an outlier donor carries within ±10 kb look like matched non-carried variants (carried > control in 48 % of 388 calls, p = 0.58) and don't predict the call's direction. Experiment 13.
+- **Detected up-regulations are half cell-type-specific, detected down-regulations mostly global (3 Dec 2026):** fitted with benchmark 2's injections, 47 % (42–53 %) of the up-regulations the cell-type tests detect act in one cell type, 16 % in one lineage and 37 % in every cell type; 77 % (64–84 %) of the detected down-regulations act in every cell type, where bulk works too. Experiment 14.
+- **Aberrant donors can be flagged before the test (5 Dec 2026):** light-chain restriction in B cells (19 donors), TRBC1 / TRBC2 restriction in T cells (7), a B-lineage expansion (5) and an interferon signature (24) explain 10 of the 12 donors with ≥ 20 called genes. The 19 clonal-B donors (2 % of the cohort) hold 35 % of all genes with passing calls. Experiment 15.
+- **Low counts are a counting limit, not a filter problem (5–6 Dec 2026):** over all 17 cell-type tests, a complete loss is callable in two thirds of entries at a gene mean of 20–50 UMIs per pseudobulk and almost always above 50; a half loss (heterozygous loss of function) only above ~100 (64 %). Per tested gene the rare cell types are not worse; they test fewer genes. Lowering the gene filter adds genes where only a large gain can be called, worse calibrated; donor factors shared across cell types change AUPRC by ±0.01 (one exception, CD8 TEM, is itself a source of the factors). Experiment 16.
+- **A reference of ~200 donors gets most of the recall (6 Dec 2026):** random references of 25–981 donors: recall 0.22 at 25, 0.30 at 100, 0.34 at 200, 0.37 at 400 and 981 (mean of 6 tests); calibration keeps improving (excess of p < 1e-4 10× at 25 donors, 2.7× at 981). Rare cell types need more, since only some donors have ≥ 5 of their cells. Experiment 17.
+- **OUTRIDER itself is a little better at the same rank, and fails at its own (5–6 Dec 2026):** its estimateBestQ picks q = 93 (MAIT) and 133 (CD14 Mono) and calls 9 % and 27 % of injected outliers. At the rank chosen by injected-outlier recovery it matches or beats the NB-SVD stand-in in all three cell types tested (recall 39 vs 36 % in MAIT, 46 vs 46 % in CD14 Mono, 44 vs 43 % in CD4 Naive; AUPRC +0.01–0.05) and is better calibrated. The rank matters more than the model. Experiment 18.
 
 ## Experiments and their role in the project
 
@@ -39,7 +44,11 @@ The benchmarks show why it is needed and where bulk suffices, the genotype analy
 | 11 | Genotype-aware expectation (`14`, `16`) | Can the test account for each donor's eQTL genotypes? | Regress each gene's expression on the dosages of up to 3 LD-pruned lead eQTLs before the SVD, add the effect back to the expectation; compare recall, calls and enrichment with the test without. | Lead-eQTL dosages as covariates: homozygous carriers 8.4× → 1.7×, recall +1 point. 299 calls (7 %) are genotype-discordant: the donor's expression contradicts its imputed genotype. | **Method component.** Genotypes become part of the test; genotype-discordant calls are reported separately. |
 | 12 | Sample mismatch (`15`) | Does each donor's expression fit its own genotypes? | Per donor, the mean squared standardised residual of expression given genotype over the 200 strongest eQTL genes, in 3 cell types (~1 if the genotypes fit; a swap gives ~2–3). | No clear sample swap; 814_815 is a candidate. | **QC.** A genotype–expression check, as DROP runs for bulk. |
 | 13 | AlphaGenome 2 (`18`, `19`, 2 Dec 2026) | Do the low-frequency variants an outlier donor carries make a sequence model predict the call, in that cell type? | AlphaGenome 2 API (Gayoso 2026), reference condition per cell type (`results/alphagenome_conditions.csv`), 10x 3′ track. 980 calls of the primary set of 17; 1–5 % SNVs within gene ±10 kb carried by the outlier donor vs equally many non-carried controls from the same window. Calibration: 354 fine-mapped OneK1K eQTLs (PIP > 0.9). | Model works here: eQTL sign 70 % (top quarter by |score| 99 %). But carried = control: 48 % of 388 calls (p = 0.58); 3.0 % vs 2.9 % of variants reach the eQTLs' median |effect|; no sign agreement (35 % of 51 strong carried variants, p = 0.049 among several thresholds). 576 of 980 calls carry no 1–5 % variant in the window. | **Negative result.** Within ±10 kb, low-frequency variants do not explain the calls. The causes are rarer (< 1 %, needs WGS), farther away, or not genetic (cell state, clones). |
-
+| 14 | Effect reach (`17`, 3 Dec 2026) | Among the outliers the cell-type tests detect, how many act in one cell type, one lineage or all of them? | Benchmark 2's injections give the pattern of tests that an effect of each reach and fold change produces (tests with p < 1e-3, lineages spanned, tests possible). The real patterns are fitted as an EM mixture over them, up and down separately; validated on held-out injection seeds (error ≤ 0.05); bootstrap intervals. Primary set: calls passing all three checks, without donors with ≥ 20 such calls. | Up: one cell type 47 % (42–53 %), lineage 16 %, all 37 %. Down: one 21 %, lineage 2 %, all 77 % (64–84 %). Shares of *detected* pairs: effects too weak to be called anywhere are not in them. | **Scope, from real data.** About half the detected up-regulations need the cell-type tests; most detected down-regulations are global, where bulk works too. |
+| 15 | Aberrant donors (`20`, 5 Dec 2026) | Can the donors that flood the call list be flagged before gene-level calls? | Robust z over donors, \|z\| ≥ 4: κ / λ (IGKC vs IGLC1–3, 7) in B cells; TRBC1 / TRBC2 in five T effector types; logit of each lineage's share (expansions); an 8-gene interferon score in bulk. Burden: ≥ 20 distinct genes with passing calls. Benchmark 1's injections by flag; the clean tests re-run without the flagged donors. | 50 donors flagged (19 clonal B, 7 clonal T, 5 B expansions, 24 interferon). They explain 10 of the 12 high-burden donors and hold 39 % of the genes with passing calls. A called injection ranks in its donor's top 10 in 88 % of flagged donors vs 98 %. Without them in the reference, other donors get 4 % more calls, mostly in B cells. | **QC component.** Donor flags come before gene-level calls; a flagged donor's calls are read as one finding (a clone, an infection), not as gene candidates. |
+| 16 | Low counts (`21`, `22`, 5–6 Dec 2026) | What can a pseudobulk test detect at a given depth, and does a lower gene filter or information shared across cell types help? | Ceiling: from the fitted mean and dispersion, the smallest p a complete loss, a half loss or a 5-fold gain can reach, against the donor's most lenient BY threshold. Fold changes ×0–5 injected by gene mean count, gene filter lowered to ≥ 2 UMIs in 25 % of donors. Donor factors from bulk or the four deepest cell types as covariates of the expectation. All 17 cell-type tests. | A complete loss is callable in 67 % of entries at a gene mean of 20–50 UMIs, 92 % at 50–100; a half loss only above ~100 (64 %). Within the default genes of each test 39–56 % (loss) and 7–17 % (half loss) of entries are callable, rare cell types included. The lower filter adds genes with means of 1–5 (median 4.9× excess p < 1e-4 vs 2.2×) and costs the default genes 1–4 points of recall. Shared factors: ±0.01 AUPRC in 16 of 17 tests; CD8 TEM +0.09 with factors that include its own data. | **A limit, not a fix.** At pseudobulk depth the binding constraint is counting noise, not the gene filter or the expectation. |
+| 17 | Reference size (`23`, 6 Dec 2026) | How many reference donors does the test need? | Random references of 25–981 donors (3 draws each); gene filter re-applied; rank at most N / 3; benchmark 1's injection scheme within each; CD4 Naive, NK, CD14 Mono, B naive, MAIT and bulk. | Recall (mean of 6 tests) 0.22 at 25 donors, 0.30 at 100, 0.34 at 200, 0.37 at 400 and 981. Clean calls per donor 1.8 → 0.4 and excess p < 1e-4 10× → 2.7× from 25 to 981. | **Clinic.** A same-protocol reference of ~200 donors gets ~90 % of the recall; calibration still improves beyond. |
+| 18 | OUTRIDER itself (`24`, 5–6 Dec 2026; MAIT, CD14 Mono, CD4 Naive) | Does the NB-SVD stand-in behave like OUTRIDER on cell types? | OUTRIDER (Bioconductor) on benchmark 1's matrices, clean and injected, at its own encoding dimension (estimateBestQ) and at the selected rank; compared with NB-SVD with and without genotypes. | Own q (93, 133): recall 9 % and 27 %. Selected q: recall 39 % vs 36 % (MAIT), 46 % vs 46 % (CD14 Mono), 44 % vs 43 % (CD4 Naive); AUPRC 0.50 vs 0.46, 0.54 vs 0.49, 0.32 vs 0.31; fewer small p-values and false calls on clean data in all three. | **Check of the stand-in.** At a selected rank OUTRIDER is equal or a little better; its default rank fails at this size, as Gavish–Donoho does. |
 ## Data
 
 **OneK1K** (Yazar 2022, *Science*): 1,248,980 PBMCs, 981 donors (elderly, European ancestry), 10x 3′ v2, 75 sequencing pools. Open: raw UMI counts on CELLxGENE (4.4 GB h5ad, Azimuth l2 cell-type labels), imputed genotypes on Zenodo 7619796 (CC-BY 4.0). Donor IDs in the h5ad (`691_692`) differ from the VCF's (`OneK1K_1`): donor `A_B` is VCF sample `OneK1K_B` (see Donor mapping).
@@ -268,14 +277,133 @@ The genotype-discordant calls of the first, hard-call version had a pattern: 90 
 
 Dosages remove a fifth of the discordant calls and help injected-outlier recovery a little in 17 of 18 tests; pruning keeps that with a third fewer covariates (adopted). A heterozygote term for leads where every genotype class has ≥ 20 donors makes both worse: RPS26's discordant donors are far from their genotype group whatever its fitted level, so a better group fit only sharpens the contrast. Full table: `results/cis_encoding.csv`.
 
+## Effect reach (3 Dec 2026)
+
+`17_effect_reach.py`. A call in one cell type does not mean the effect is confined to it: the other cell types may lack the power to call it. Benchmark 2 knows the reach of each injection (seeds 0–2 of `07`), so it gives the pattern of tests that an effect of a given reach and fold change produces: the number of cell-type tests with p < 1e-3, whether they span more than one lineage, and how many tests the gene and donor can be tested in. Each detected (gene, donor) pair in the real data is described the same way, and the real patterns are fitted by EM as a mixture over (reach, fold change), up- and down-regulation separately. Pairs testable in fewer than 2 tests are left out. Validation: mixtures of known reach drawn from the last seed's injections and fitted with the others (RMSE of the shares 0.014 up, 0.032 down). 95 % bootstrap intervals over the real pairs and the injections.
+
+| call set | pairs up / down | up: one / lineage / all | down: one / lineage / all |
+|---|---|---|---|
+| **passes all checks, without donors with ≥ 20 such calls** | 409 / 182 | **0.47** / 0.16 / 0.37 | 0.21 / 0.02 / **0.77** |
+| without donors with ≥ 10 | 313 / 141 | 0.48 / 0.14 / 0.38 | 0.19 / 0.01 / 0.80 |
+| without donors with ≥ 50 | 549 / 201 | 0.50 / 0.18 / 0.32 | 0.23 / 0.03 / 0.74 |
+| all donors | 672 / 226 | 0.51 / 0.24 / 0.25 | 0.25 / 0.06 / 0.69 |
+| all calls (no checks), without donors with ≥ 20 | 953 / 251 | 0.68 / 0.11 / 0.21 | 0.30 / 0.05 / 0.64 |
+
+- **Detected down-regulations are mostly global.** That is where bulk calls 89 % (benchmark 2), so for loss of expression the cell-type tests add little on top of bulk in this cohort. Detected up-regulations split about evenly between one cell type and wider effects.
+- **The shares are of detected pairs.** Cell-type-specific down-regulations are the hardest to detect at all (benchmark 1: 7–19 %), so they are under-represented here by construction; the mixture cannot say how many exist undetected.
+- Without the checks, more pairs look cell-type-specific (up: 0.68): single-cell artifacts and rank-unstable calls sit in one test. Including the clonal donors moves up-regulations from "all" to "lineage" (their B-cell calls).
+
+Full tables: `results/effect_reach.csv`, `effect_reach_fit.csv`, `effect_reach_validation.csv`.
+
+## Aberrant donors (5 Dec 2026)
+
+`20_aberrant_donors.py`. Donor-level flags from data the test already has, each a robust z (median / MAD over donors), |z| ≥ 4:
+
+| flag | what | donors | genes with passing calls | calls |
+|---|---|---|---|---|
+| clonal B | log2 κ / λ (IGKC vs IGLC1, 2, 3, 7) in B naive + intermediate + memory, donors with ≥ 20 B cells | **19** | 671 | 1,096 |
+| clonal T | log2 TRBC1 / TRBC2 in CD8 TEM, CD4 TEM, CD4 CTL, CD8 TCM or gdT (≥ 20 cells); a T-cell clone uses one of the two TCR β constant genes *(gen.: the basis of the clinical TRBC1 flow-cytometry assay)* | 7 | 32 | 70 |
+| expansion | logit of a lineage's share of the donor's cells (T, NK, B, myeloid), positive z | 5 (all B) | 429 | 721 |
+| interferon | mean log2 CPM of IFI6, ISG15, IFI44L, MX1, RSAD2, IFIT1, IFIT3, OAS1 in bulk, positive z | 24 | 44 | 99 |
+| any of these (pre-test) | | **50** | 747 of 1,929 (39 %) | 1,265 of 4,021 (31 %) |
+| burden (after the test) | ≥ 20 distinct genes with a passing call (genes, not calls: a germline effect called in 10 cell types is one gene) | 12 | 722 | 1,199 |
+
+The 12 high-burden donors:
+
+| donor | genes | flag | what the calls look like |
+|---|---|---|---|
+| 702_703, 793_794, 433_434, 351_352, 781_782, 226_227, 543_544, 499_500 | 30–200 | clonal B (4 also B expansion) | B-cell calls; 47–83 % B cells or a skewed κ / λ alone (543_544, 499_500: 24–37 % B cells) |
+| 1068_1069 | 27 | clonal T (CD8 TEM, z −5.4) | 46 of 61 calls in CD8 TEM *(gen.: a CD8 T-cell clone, T-LGL-like; common at this age)* |
+| 807_808 | 20 | interferon (z 7.6) | ISG15, IFI6, GBP1, EIF2AK2, PARP9, DDX60 across cell types: an acute interferon state |
+| 436_437 | 31 | none | mostly bulk; VMA21 in every tested cell type (4.1–9.8×): a germline-looking effect. The bulk calls are secretory genes (SSR1, TRAM1, SEC61G, P4HB), and 38 % of the donor's UMIs are in plasmablasts (cohort median 0.8 %, highest of 981) *(gen.: a plasmablast expansion; the expansion flag uses cell shares, and 99 plasmablasts are 9 % of its cells)* |
+| 813_814 | 26 | none | spread over CD4 TCM, NK and bulk; unexplained |
+
+- **A causal gene would sit deeper in a flagged donor's list.** Of benchmark 1's injections that were called, 88 % rank in their donor's top 10 (all of the donor's p-values in 17 cell-type tests and bulk, other injections left out) in flagged donors, 98 % in the rest; recall 35 % vs 38 %.
+- **Clonal B is the flag that matters.** It holds 35 % of all genes with passing calls in 2 % of donors. The interferon flag rarely comes with many calls (median 1 gene; only 807_808, at z 7.6, floods): *(gen.: the SVD probably absorbs an interferon state unless it is extreme)*, so this flag annotates rather than excludes. A first version on log shares (each tested cell type and lineage, both directions) flagged 54 donors at the same threshold, most with no calls, and named "T lineage depleted" for every B expansion: not used.
+- **Aberrant donors also blunt the reference.** Re-run without the 50 flagged donors, the other donors' calls go from 2,752 to 2,875 (92 % of the old calls kept), most of the gain in the B-cell tests (B memory 124 → 145, B intermediate 110 → 132, B naive 109 → 121). Whether the new calls are real needs injected outliers (next steps). Full tables: `results/aberrant_donors.csv`, `aberrant_summary.csv`, `aberrant_refit.csv`.
+- Donors with > 10 % foreign cells (7) and the genotype-mismatch candidate 814_815 (15 genes) stay QC flags of their own (columns in `aberrant_donors.csv`).
+
+## Low counts (5–6 Dec 2026)
+
+`21_detectability.py` and `22_shared_factors.py`, all 17 cell-type tests (pilots on two cell types each agreed).
+
+**Ceiling.** From the clean fit (expected count μ and dispersion θ of every gene × donor), the smallest p-value an event can reach against the donor's most lenient BY threshold (rank 1: 0.05 / (m · H_m) for m tested genes). Below it no method calls the event with this many genes tested. Gene filter lowered to ≥ 2 UMIs in ≥ 25 % of donors; share of gene × donor entries where the event is callable, genes counted once per test:
+
+| gene mean (UMIs) | genes | median μ | complete loss | half loss | 5-fold gain |
+|---|---|---|---|---|---|
+| < 1 | 576 | 0.6 | 0 | 0 | 0 |
+| 1–2 | 30,752 | 0.9 | 0 | 0 | 0 |
+| 2–5 | 35,611 | 1.9 | 0 | 0 | 0.07 |
+| 5–10 | 19,450 | 4.6 | 0.03 | 0 | 0.62 |
+| 10–20 | 12,945 | 9.5 | 0.26 | 0 | 0.92 |
+| 20–50 | 9,122 | 21 | 0.67 | 0.01 | 0.98 |
+| 50–100 | 3,151 | 49 | 0.92 | 0.14 | 0.99 |
+| > 100 | 3,894 | 216 | 0.99 | 0.64 | 1.00 |
+
+**Per tested gene, rare cell types are not worse.** Within the genes that pass the default filter, a complete loss is callable in 39–56 % of entries per test with no trend in test size (CD4 TCM, 6,793 genes, and NK_CD56bright, 366, both 56 %; CD14 Mono and CD8 Naive 39 %), a half loss in 7–17 %, highest in the small tests (NK_CD56bright 17 %, MAIT 15 %, CD8 TEM 7 %), a 5-fold gain in 83–99 %: the filter keeps only the well-covered genes of a rare cell type, and its BY family is small. What rare cell types lack is genes, not power per gene.
+
+**Recall** of injected fold changes (round(f × count), entries with ≥ 1 UMI, ~1,500 per test) follows the ceiling: a complete loss is called in 22 % of genes with means of 10–20, 56 % at 20–50, 88 % at 50–100 and 98 % above 100; a 0.2-fold drop in 25 / 56 / 92 % of the last three bins; a 0.5-fold drop only above 100 (47 %). A 5-fold gain is called from low means (14–37 % below 5 UMIs, 62 % at 5–10).
+
+**A lower gene filter adds untestable genes and costs the testable ones.** The tests go from 366–6,793 to 2,829–11,729 genes, nearly all added genes with means of 1–5, where only a 5-fold gain can ever be called. The added genes are worse calibrated (excess of p < 1e-4 median 4.9×, range 2.4–9.3×, against 2.2× for the default genes), and the larger BY family costs the default genes 1–4 points of recall (complete loss 0.64 → 0.61, 2-fold gain 0.38 → 0.35).
+
+**Shared donor factors** (`22`; injections as in 12 with seed 3): 10 or 30 factors from bulk or from the four deepest cell types stacked (CD4 TCM, CD4 Naive, CD8 TEM, NK), as covariates of the expectation. Added to each test's own SVD at the selected rank they change AUPRC by −0.010 to +0.010 in 16 of 17 tests (mean −0.001 with bulk factors, +0.003 with deep ones; the 8 smallest tests ±0.001); replacing the own SVD costs 0.04–0.05. The exception is CD8 TEM with deep factors: AUPRC 0.467 → 0.555, false calls per donor 1.5 → 0.3. CD8 TEM is one of the four source cell types, so this is a better expectation for a deep cell type, not information carried to a rare one *(gen.: its own rank-20 SVD misses structure the stacked factors capture; worth a look, with clonal CD8 expansions in mind)*. NK makes 3.7 false calls per donor in every configuration of this injection set (not explored).
+
+So the low-count problem is a counting limit: at pseudobulk depth a loss of expression is callable only in genes with tens of UMIs per donor and cell type, whatever the filter or the expectation. What would move it is depth (more cells per donor, deeper sequencing) or fewer tests per donor (a smaller BY family, e.g. a candidate-gene list).
+
+## Reference size (6 Dec 2026)
+
+`23_reference_size.py`. A clinic tests a patient against a reference sequenced the same way. Random subsets of N donors (3 draws, 1 at 981) stand in for references: gene filter re-applied, rank min(selected, N / 3) (bulk: Gavish–Donoho capped at N / 3), genotypes in the expectation, benchmark 1's injection scheme within each subset (200 per test). Mean of 6 tests (CD4 Naive, NK, CD14 Mono, B naive, MAIT, bulk):
+
+| reference donors | 25 | 50 | 100 | 200 | 400 | 981 |
+|---|---|---|---|---|---|---|
+| recall | 0.22 | 0.25 | 0.30 | 0.34 | 0.37 | 0.37 |
+| clean calls per donor | 1.76 | 0.77 | 0.60 | 0.45 | 0.48 | 0.42 |
+| excess of p < 1e-4 | 10.1× | 6.0× | 4.4× | 3.2× | 3.1× | 2.7× |
+
+Recall by test at 25 / 100 / 200 / 981 donors: CD4 Naive 0.23 / 0.37 / 0.37 / 0.41, CD14 Mono 0.28 / 0.32 / 0.35 / 0.44, B naive 0.21 / 0.32 / 0.32 / 0.39, bulk 0.22 / 0.32 / 0.37 / 0.41, NK 0.20 / 0.22 / 0.30 / 0.25, MAIT 0.16 / 0.23 / 0.30 / 0.29. Full table: `results/reference_size.csv`.
+
+- **~200 donors get ~90 % of the recall**; below 100 recall falls and calibration collapses (at 25 donors 10× too many p < 1e-4 and 1.8 clean calls per donor, 3.9 in bulk).
+- **Rare cell types need a larger reference:** only donors with ≥ 5 cells of the type enter its test, so a reference of 200 gives 109 MAIT donors and 164 CD14 Mono donors.
+- The single draw at 981 is noisy (200 injections; NK 0.25 against 0.33 at 400, where three draws vary by 0.01–0.09).
+- *(gen.)* A same-protocol single-cell reference of a few hundred donors is a large investment for one clinic: a shared reference, or batch-robust expectations that let a patient be tested against OneK1K-like public data, would be the thesis-relevant problem.
+
+## OUTRIDER on cell types (5–6 Dec 2026)
+
+`24_outrider_check.py` and `R/outrider.R` (OUTRIDER 1.24 from lr-outlier's R library). Benchmark 1's injections are rebuilt with its seed (checked against `results/bench/truth.parquet`) and both clean and injected matrices go through OUTRIDER, at its own encoding dimension (estimateBestQ) and at the rank selected for the NB test (12).
+
+| test | method | q | recall | up | down | AUPRC | false calls / donor | clean calls / donor | excess p < 1e-4 |
+|---|---|---|---|---|---|---|---|---|---|
+| MAIT (511 genes, 557 donors) | OUTRIDER, own q | 93 | 0.09 | 0.12 | 0.07 | 0.20 | 0.02 | 0.03 | 0.9 |
+| | OUTRIDER, selected q | 10 | **0.39** | 0.64 | 0.15 | **0.50** | 0.08 | 0.07 | 2.4 |
+| | NB-SVD + eQTL (the test) | 10 | 0.36 | 0.65 | 0.10 | 0.46 | 0.07 | 0.08 | 3.4 |
+| | NB-SVD | 10 | 0.34 | 0.62 | 0.08 | 0.44 | 0.10 | 0.11 | 3.5 |
+| CD14 Mono (2,196 genes, 810 donors) | OUTRIDER, own q | 133 | 0.27 | 0.34 | 0.18 | 0.34 | 0.06 | 0.06 | 0.7 |
+| | OUTRIDER, selected q | 20 | **0.46** | 0.69 | 0.20 | **0.54** | 0.08 | 0.07 | 1.5 |
+| | NB-SVD + eQTL (the test) | 20 | **0.46** | 0.69 | 0.19 | 0.49 | 0.11 | 0.10 | 1.9 |
+| | NB-SVD | 20 | 0.45 | 0.68 | 0.18 | 0.48 | 0.11 | 0.11 | 1.9 |
+| CD4 Naive (6,118 genes, 981 donors) | OUTRIDER, selected q | 20 | **0.44** | 0.69 | 0.18 | **0.32** | 0.22 | 0.21 | 1.5 |
+| | NB-SVD + eQTL (the test) | 20 | 0.43 | 0.68 | 0.16 | 0.31 | 0.28 | 0.28 | 1.8 |
+| | NB-SVD | 20 | 0.42 | 0.68 | 0.15 | 0.30 | 0.26 | 0.25 | 1.8 |
+
+- **OUTRIDER's own rank overshoots and absorbs the outliers**, like Gavish–Donoho (12): calibrated but nearly blind. OUTRIDER's own `findEncodingDim` (injected-outlier recovery) is the fair setting, and that is what "selected q" approximates.
+- **At the same rank OUTRIDER is equal or a little better** than the stand-in in all three cell types: recall +2 points in MAIT, equal in CD14 Mono, +1 in CD4 Naive (down-regulations +2–5 points); AUPRC +0.04–0.05 in MAIT and CD14 Mono, +0.01 in CD4 Naive; fewer false and clean calls and fewer small p-values on clean data. Its autoencoder is fitted on the NB likelihood, the stand-in's SVD on log counts. The clean call sets overlap 34–43 % (Jaccard) in MAIT and CD14 Mono, 53–69 % in CD4 Naive.
+- AUPRC is lower in CD4 Naive for every method because its 400 injections sit among 6 M gene × donor entries, against 0.3 M in MAIT; compare methods within a test, not across tests *(gen.)*.
+- **CD4 Naive:** OUTRIDER's fit stops in a decoder update of its autoencoder with `L-BFGS-B needs finite values of 'fn'` for one gene (RPL15) of the 6,118, in the clean and the injected matrix; the same gene fits in a 600-gene subset. `R/outrider.R` drops a gene that fails this way, refits (at most 5 times) and writes it to `dropped.txt`; such genes count as not called (column `genes_dropped`). Here RPL15 was the only one, and none of the 400 injections fell on it. OUTRIDER's own rank was not run for CD4 Naive (estimateBestQ ~2 h).
+- Run time on this Mac per fit: MAIT 1 min (q = 10) and 3 min (q = 93), CD14 Mono 3–3.5 min (q = 20) and 10–12 min (q = 133), CD4 Naive 9–16 min (q = 20, each with one failed attempt and a refit).
+
+## What open data cannot close
+
+- **Patients.** OneK1K donors are healthy. Two web searches (5 Dec 2026) found no open PBMC scRNA-seq with raw counts from patients with a known causal gene; the closest are a study of stimulated PBMCs from OAS–RNase L-deficient children (accession not found) and GSE277638 (EBV-stimulated PBMCs including some patients with inborn errors of immunity). A patient sequenced in another study also differs from OneK1K by a batch effect larger than most outliers, so a patient needs a reference sequenced the same way (17 sizes it) or a batch-robust reference. Patient single-cell data would have to come from a clinical collaboration.
+- **Rare variants.** TenK10K phase 1 (1,925 donors, WGS plus PBMC scRNA-seq) is on EGA under controlled access (DAC EGAC50000000931, UNSW); a request goes through an institution. AlphaGenome 2 (13) already says that low-frequency variants near the gene do not explain the calls.
+
 ## Next steps
 
-1. **Genotype-discordant calls:** the remaining 299 sit where a donor looks like another genotype group of the lead. Phased haplotypes or the fine-mapped credible set instead of lead variants may resolve some; for the rest, WGS (TenK10K) decides whether a rare variant undoes the eQTL. QC flags to carry: donors with > 10 % foreign cells (7), the genotype-mismatch candidate 814_815; the single-cell filter and the rank-stable tier. Ambient RNA (≤ 7 %) needs no correction.
-2. **Low counts:** a gene filter per cell type drops most genes in rare cell types. Test genes at lower expression, and share information across cell types (one autoencoder over all cell types).
-3. **Aberrant donors:** flag clonal / composition outliers before gene-level calls; a composition test.
-4. **Rare variants:** the open genotypes start at MAF 1 % and the enrichment is mostly known eQTLs; ask about TenK10K WGS access for the GTEx-style rare-variant check.
-5. **Reference size:** subsample donors (20, 50, 100, 981) to see how large a reference a clinic needs; OUTRIDER itself on a few cell types as a check of the NB-SVD stand-in.
-6. **Why is a donor an outlier?** AlphaGenome 2 predicts per-cell-type variant effects: do the variants an outlier donor carries move the called gene in the called cell type, with the call's sign, more than matched variants it doesn't carry (`18`, `19`)? Its sign is calibrated on the fine-mapped eQTLs first.
+1. **Genotype-discordant calls:** the remaining 299 sit where a donor looks like another genotype group of the lead. Phased haplotypes or the fine-mapped credible set instead of lead variants may resolve some; for the rest, WGS (TenK10K) decides whether a rare variant undoes the eQTL.
+2. **Aberrant donors (15):** test flagged donors against a reference fitted without them (project them onto its factors) and check with injected outliers whether the extra calls of the cleaner reference are real. Add an expansion flag on UMI shares that includes plasmablasts (436_437: 38 % of UMIs; 639_640: 24 %). Look at 813_814.
+3. **Low counts (16):** done; the ceiling holds over all 17 tests. The levers are depth and smaller BY families (candidate-gene lists per patient), not a lower gene filter or shared factors. Look at why CD8 TEM's own expectation gains from the stacked factors.
+4. **Clinic (17, 18):** OUTRIDER at a selected rank is equal or better in MAIT, CD14 Mono and CD4 Naive: use it (or fit the expectation on the NB likelihood) for the cell-type tests, with the rank still picked by injected-outlier recovery. A reference of ~200 same-protocol donors gets most of the recall; batch-robust expectations would lift that requirement.
+5. **Rare variants and patients:** TenK10K WGS access for the GTEx-style rare-variant check; patient scRNA-seq with known causal genes, sequenced with a matching reference. Both need a lab and a data-access agreement.
+6. ~~Why is a donor an outlier?~~ Done (13): low-frequency variants within ±10 kb do not explain the calls.
 
 ## Setup
 
@@ -308,9 +436,15 @@ curl -L -o data/raw/onek1k/onek1k_cellxgene.h5ad https://datasets.cellxgene.czis
 | `13_rank_stability.py` | real-data calls at the selected rank vs its grid neighbours and Gavish–Donoho, ~12 min | `results/rank_stability.csv`, `results/logs/13_rank_stability.log` |
 | `14_eqtl_leads.py` | up to 3 lead-eQTL variants per tested (cell type, gene) and their genotypes, ~1 min | `data/genotypes/eqtl_leads.parquet`, `eqtl_dosages.npz` |
 | `16_cis_encoding.py` | hard calls vs dosages, LD pruning and a heterozygote term for the genotype covariates: calls, genotype-discordant calls, AUPRC of separately injected outliers, ~40 min | `results/cis_encoding.csv`, `results/logs/16_cis_encoding.log` |
+| `17_effect_reach.py` | reach of detected outliers (one cell type, lineage, all) as an EM mixture over benchmark 2's injection patterns; validation on held-out seeds, bootstrap intervals; needs `07` seeds 0–2 (`--seed`) | `results/effect_reach.csv`, `effect_reach_fit.csv`, `effect_reach_validation.csv` |
 | `15_genotype_mismatch.py` | per-donor agreement of expression with genotypes over the 200 strongest eQTL genes, 3 cell types | `results/genotype_mismatch.csv`, `results/logs/15_genotype_mismatch.log` |
 | `18_alphagenome_scores.py` | AlphaGenome 2 scores (Gayoso 2026, API; key in `ALPHA_GENOME_API_KEY` or `~/.config/alphagenome/api_key`) for the 1–5 % variants an outlier donor carries within gene ±10 kb, plus 2 matched non-carried controls per call, in the called cell type's reference condition; primary call set of 17. `--dry-run` counts jobs (980 calls, 5,427 jobs; ~40 min at ~140 jobs / min), `--conditions` writes the cell-type → condition proposal, `--limit` pilots; resumes. `--eqtl`: calibration set, fine-mapped OneK1K eQTLs (PIP > 0.9, ≤ 30 per cell type, 367 jobs with a condition) | `data/alphagenome/`, `results/alphagenome_conditions.csv` |
 | `19_alphagenome_analysis.py` | reads 18 (10x 3′ track): eQTL sign check; per call, strongest carried vs control |effect| on the called gene (paired Wilcoxon); minor-allele sign vs call direction | `results/alphagenome_eqtl_sign.csv`, `alphagenome_calls.csv`, `alphagenome_summary.csv` |
+| `20_aberrant_donors.py` | donor flags (κ / λ, TRBC1 / TRBC2, lineage expansion, interferon score, gene burden), benchmark 1's injections by flag and their rank in the donor's list, ~20 s; `--refit`: clean tests without the flagged donors, ~5 min | `results/aberrant_donors.csv`, `aberrant_summary.csv`, `aberrant_refit.csv` |
+| `21_detectability.py` | detectability ceiling of complete loss, half loss and 5-fold gain from the fitted μ and θ; fold changes injected by gene mean count with a lower gene filter (`--low-umis 2`); calibration of the added genes; `--tests` for a subset, ~40 min for all 17 | `results/detectability.csv`, `detectability_ceiling.csv`, `low_counts_calibration.csv` |
+| `22_shared_factors.py` | donor factors from bulk or the four deepest cell types as covariates of the expectation (`nb_expression(shared=…)`), AUPRC on injected outliers (seed 3), ~25 min | `results/shared_factors.csv` |
+| `23_reference_size.py` | random references of 25–981 donors, recall and clean calls per donor, ~15 min | `results/reference_size.csv` |
+| `24_outrider_check.py` | OUTRIDER (`R/outrider.R`, Bioconductor install in `~/R/library-4.4`) on benchmark 1's clean and injected matrices at its own and the selected rank, vs NB-SVD; `--runs test:q,…`, `--compare-only`; a gene on which OUTRIDER's fit fails is dropped and refit (`dropped.txt`); ~1.5 h for the default runs | `data/outrider/`, `results/outrider_check.csv` |
 | 02 / 04 / 07 `--no-eqtl`, 05 / 06 `--suffix _noeqtl` | the tests without lead-eQTL genotypes, and the genotype analyses of their calls (comparison) | `*_noeqtl` files |
 | 02 / 04 / 07 `--gd` | the same tests at Gavish–Donoho ranks everywhere (comparison) | `*_gd` files next to the default ones |
 | 02 / 04 / 07 `--trim --gd --no-eqtl` | the same tests on counts minus their top cell, at Gavish–Donoho ranks without genotypes (comparison only, not adopted) | `*_trim_gd_noeqtl` files |

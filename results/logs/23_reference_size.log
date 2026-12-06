@@ -1,0 +1,172 @@
+references:   0%|          | 0/16 [00:00<?, ?ref/s].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                   references:   0%|          | 0/16 [00:01<?, ?ref/s]                                                   references:   0%|          | 0/16 [00:03<?, ?ref/s]                                                   references:   0%|          | 0/16 [00:03<?, ?ref/s]                                                   references:   0%|          | 0/16 [00:04<?, ?ref/s]                                                   references:   0%|          | 0/16 [00:04<?, ?ref/s]                                                   references:   0%|          | 0/16 [00:07<?, ?ref/s]references:   6%|▋         | 1/16 [00:07<01:48,  7.25s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:   6%|▋         | 1/16 [00:08<01:48,  7.25s/ref]                                                           references:   6%|▋         | 1/16 [00:10<01:48,  7.25s/ref]                                                           references:   6%|▋         | 1/16 [00:10<01:48,  7.25s/ref]                                                           references:   6%|▋         | 1/16 [00:11<01:48,  7.25s/ref]                                                           references:   6%|▋         | 1/16 [00:11<01:48,  7.25s/ref]                                                           references:   6%|▋         | 1/16 [00:13<01:48,  7.25s/ref]references:  12%|█▎        | 2/16 [00:13<01:35,  6.81s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:  12%|█▎        | 2/16 [00:15<01:35,  6.81s/ref]                                                           references:  12%|█▎        | 2/16 [00:16<01:35,  6.81s/ref]                                                           references:  12%|█▎        | 2/16 [00:16<01:35,  6.81s/ref]                                                           references:  12%|█▎        | 2/16 [00:17<01:35,  6.81s/ref]                                                           references:  12%|█▎        | 2/16 [00:17<01:35,  6.81s/ref]                                                           references:  12%|█▎        | 2/16 [00:19<01:35,  6.81s/ref]references:  19%|█▉        | 3/16 [00:19<01:24,  6.53s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:  19%|█▉        | 3/16 [00:22<01:24,  6.53s/ref]                                                           references:  19%|█▉        | 3/16 [00:24<01:24,  6.53s/ref]                                                           references:  19%|█▉        | 3/16 [00:25<01:24,  6.53s/ref]                                                           references:  19%|█▉        | 3/16 [00:26<01:24,  6.53s/ref]                                                           references:  19%|█▉        | 3/16 [00:26<01:24,  6.53s/ref]                                                           references:  19%|█▉        | 3/16 [00:31<01:24,  6.53s/ref]references:  25%|██▌       | 4/16 [00:31<01:40,  8.38s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:  25%|██▌       | 4/16 [00:33<01:40,  8.38s/ref]                                                           references:  25%|██▌       | 4/16 [00:35<01:40,  8.38s/ref]                                                           references:  25%|██▌       | 4/16 [00:36<01:40,  8.38s/ref]                                                           references:  25%|██▌       | 4/16 [00:37<01:40,  8.38s/ref]                                                           references:  25%|██▌       | 4/16 [00:37<01:40,  8.38s/ref]                                                           references:  25%|██▌       | 4/16 [00:41<01:40,  8.38s/ref]references:  31%|███▏      | 5/16 [00:41<01:39,  9.02s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:  31%|███▏      | 5/16 [00:43<01:39,  9.02s/ref]                                                           references:  31%|███▏      | 5/16 [00:45<01:39,  9.02s/ref]                                                           references:  31%|███▏      | 5/16 [00:46<01:39,  9.02s/ref]                                                           references:  31%|███▏      | 5/16 [00:47<01:39,  9.02s/ref]                                                           references:  31%|███▏      | 5/16 [00:47<01:39,  9.02s/ref]                                                           references:  31%|███▏      | 5/16 [00:51<01:39,  9.02s/ref]references:  38%|███▊      | 6/16 [00:51<01:35,  9.57s/ref]                                                           references:  38%|███▊      | 6/16 [00:57<01:35,  9.57s/ref]                                                           references:  38%|███▊      | 6/16 [01:00<01:35,  9.57s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:  38%|███▊      | 6/16 [01:02<01:35,  9.57s/ref]                                                           references:  38%|███▊      | 6/16 [01:03<01:35,  9.57s/ref]                                                           references:  38%|███▊      | 6/16 [01:03<01:35,  9.57s/ref]                                                           references:  38%|███▊      | 6/16 [01:12<01:35,  9.57s/ref]references:  44%|████▍     | 7/16 [01:12<01:59, 13.29s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:  44%|████▍     | 7/16 [01:18<01:59, 13.29s/ref]                                                           references:  44%|████▍     | 7/16 [01:22<01:59, 13.29s/ref]                                                           references:  44%|████▍     | 7/16 [01:23<01:59, 13.29s/ref]                                                           references:  44%|████▍     | 7/16 [01:25<01:59, 13.29s/ref]                                                           references:  44%|████▍     | 7/16 [01:25<01:59, 13.29s/ref]                                                           references:  44%|████▍     | 7/16 [01:34<01:59, 13.29s/ref]references:  50%|█████     | 8/16 [01:34<02:07, 16.00s/ref]                                                           references:  50%|█████     | 8/16 [01:40<02:07, 16.00s/ref]                                                           references:  50%|█████     | 8/16 [01:45<02:07, 16.00s/ref]                                                           references:  50%|█████     | 8/16 [01:46<02:07, 16.00s/ref]                                                           references:  50%|█████     | 8/16 [01:48<02:07, 16.00s/ref].venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+                                                           references:  50%|█████     | 8/16 [01:49<02:07, 16.00s/ref]                                                           references:  50%|█████     | 8/16 [01:59<02:07, 16.00s/ref]references:  56%|█████▋    | 9/16 [01:59<02:11, 18.72s/ref]                                                           references:  56%|█████▋    | 9/16 [02:12<02:11, 18.72s/ref]                                                           references:  56%|█████▋    | 9/16 [02:21<02:11, 18.72s/ref]                                                           references:  56%|█████▋    | 9/16 [02:24<02:11, 18.72s/ref]                                                           references:  56%|█████▋    | 9/16 [02:28<02:11, 18.72s/ref]                                                           references:  56%|█████▋    | 9/16 [02:28<02:11, 18.72s/ref]                                                           references:  56%|█████▋    | 9/16 [02:47<02:11, 18.72s/ref]references:  62%|██████▎   | 10/16 [02:47<02:46, 27.76s/ref]                                                            references:  62%|██████▎   | 10/16 [02:58<02:46, 27.76s/ref]                                                            references:  62%|██████▎   | 10/16 [03:06<02:46, 27.76s/ref]                                                            references:  62%|██████▎   | 10/16 [03:09<02:46, 27.76s/ref]                                                            references:  62%|██████▎   | 10/16 [03:11<02:46, 27.76s/ref]                                                            references:  62%|██████▎   | 10/16 [03:12<02:46, 27.76s/ref]                                                            references:  62%|██████▎   | 10/16 [03:29<02:46, 27.76s/ref]references:  69%|██████▉   | 11/16 [03:29<02:41, 32.23s/ref]                                                            references:  69%|██████▉   | 11/16 [03:40<02:41, 32.23s/ref]                                                            references:  69%|██████▉   | 11/16 [03:48<02:41, 32.23s/ref]                                                            references:  69%|██████▉   | 11/16 [03:50<02:41, 32.23s/ref]                                                            references:  69%|██████▉   | 11/16 [03:53<02:41, 32.23s/ref]                                                            references:  69%|██████▉   | 11/16 [03:54<02:41, 32.23s/ref]                                                            references:  69%|██████▉   | 11/16 [04:12<02:41, 32.23s/ref]references:  75%|███████▌  | 12/16 [04:12<02:21, 35.28s/ref]                                                            references:  75%|███████▌  | 12/16 [04:34<02:21, 35.28s/ref]                                                            references:  75%|███████▌  | 12/16 [04:50<02:21, 35.28s/ref]                                                            references:  75%|███████▌  | 12/16 [04:56<02:21, 35.28s/ref]                                                            references:  75%|███████▌  | 12/16 [05:02<02:21, 35.28s/ref]                                                            references:  75%|███████▌  | 12/16 [05:02<02:21, 35.28s/ref]                                                            references:  75%|███████▌  | 12/16 [05:38<02:21, 35.28s/ref]references:  81%|████████▏ | 13/16 [05:38<02:32, 50.85s/ref]                                                            references:  81%|████████▏ | 13/16 [06:01<02:32, 50.85s/ref]                                                            references:  81%|████████▏ | 13/16 [06:18<02:32, 50.85s/ref]                                                            references:  81%|████████▏ | 13/16 [06:23<02:32, 50.85s/ref]                                                            references:  81%|████████▏ | 13/16 [06:29<02:32, 50.85s/ref]                                                            references:  81%|████████▏ | 13/16 [06:30<02:32, 50.85s/ref]                                                            references:  81%|████████▏ | 13/16 [07:05<02:32, 50.85s/ref]references:  88%|████████▊ | 14/16 [07:05<02:03, 61.73s/ref]                                                            references:  88%|████████▊ | 14/16 [07:27<02:03, 61.73s/ref]                                                            references:  88%|████████▊ | 14/16 [07:44<02:03, 61.73s/ref]                                                            references:  88%|████████▊ | 14/16 [07:50<02:03, 61.73s/ref]                                                            references:  88%|████████▊ | 14/16 [07:56<02:03, 61.73s/ref]                                                            references:  88%|████████▊ | 14/16 [07:57<02:03, 61.73s/ref]                                                            references:  88%|████████▊ | 14/16 [08:35<02:03, 61.73s/ref]references:  94%|█████████▍| 15/16 [08:35<01:10, 70.38s/ref]                                                            references:  94%|█████████▍| 15/16 [09:35<01:10, 70.38s/ref]                                                            references:  94%|█████████▍| 15/16 [10:16<01:10, 70.38s/ref]                                                            references:  94%|█████████▍| 15/16 [10:32<01:10, 70.38s/ref]                                                            references:  94%|█████████▍| 15/16 [10:48<01:10, 70.38s/ref]                                                            references:  94%|█████████▍| 15/16 [10:50<01:10, 70.38s/ref]                                                            references:  94%|█████████▍| 15/16 [12:18<01:10, 70.38s/ref]references: 100%|██████████| 16/16 [12:18<00:00, 116.29s/ref]references: 100%|██████████| 16/16 [12:18<00:00, 46.18s/ref] 
+N 25 draw 0 CD4 Naive: 25 donors, 5666 genes, q 8, recall 0.24, clean calls / donor 2.40, 2 s
+N 25 draw 0 NK: 25 donors, 4869 genes, q 8, recall 0.21, clean calls / donor 0.88, 1 s
+N 25 draw 0 CD14 Mono: 21 donors, 3138 genes, q 7, recall 0.29, clean calls / donor 3.43, 1 s
+N 25 draw 0 B naive: 25 donors, 2079 genes, q 8, recall 0.23, clean calls / donor 1.64, 1 s
+N 25 draw 0 MAIT: 14 donors, 579 genes, q 4, recall 0.13, clean calls / donor 0.14, 0 s
+N 25 draw 0 bulk: 25 donors, 11007 genes, q 4, recall 0.25, clean calls / donor 6.24, 3 s
+N 25 draw 1 CD4 Naive: 25 donors, 6195 genes, q 8, recall 0.27, clean calls / donor 1.68, 2 s
+N 25 draw 1 NK: 25 donors, 4795 genes, q 8, recall 0.21, clean calls / donor 1.56, 1 s
+N 25 draw 1 CD14 Mono: 21 donors, 2427 genes, q 7, recall 0.25, clean calls / donor 1.95, 1 s
+N 25 draw 1 B naive: 24 donors, 2046 genes, q 8, recall 0.24, clean calls / donor 1.12, 1 s
+N 25 draw 1 MAIT: 14 donors, 630 genes, q 4, recall 0.19, clean calls / donor 0.50, 0 s
+N 25 draw 1 bulk: 25 donors, 11110 genes, q 5, recall 0.22, clean calls / donor 4.32, 3 s
+N 25 draw 2 CD4 Naive: 25 donors, 5574 genes, q 8, recall 0.18, clean calls / donor 0.40, 1 s
+N 25 draw 2 NK: 25 donors, 4951 genes, q 8, recall 0.18, clean calls / donor 0.84, 1 s
+N 25 draw 2 CD14 Mono: 22 donors, 2845 genes, q 7, recall 0.29, clean calls / donor 1.91, 1 s
+N 25 draw 2 B naive: 24 donors, 1529 genes, q 8, recall 0.15, clean calls / donor 0.96, 0 s
+N 25 draw 2 MAIT: 13 donors, 617 genes, q 4, recall 0.17, clean calls / donor 0.46, 0 s
+N 25 draw 2 bulk: 25 donors, 11026 genes, q 4, recall 0.18, clean calls / donor 1.20, 2 s
+N 50 draw 0 CD4 Naive: 50 donors, 6330 genes, q 16, recall 0.20, clean calls / donor 0.56, 3 s
+N 50 draw 0 NK: 50 donors, 5269 genes, q 16, recall 0.21, clean calls / donor 0.48, 2 s
+N 50 draw 0 CD14 Mono: 41 donors, 2307 genes, q 13, recall 0.28, clean calls / donor 0.39, 1 s
+N 50 draw 0 B naive: 50 donors, 1825 genes, q 16, recall 0.29, clean calls / donor 0.52, 1 s
+N 50 draw 0 MAIT: 25 donors, 456 genes, q 8, recall 0.17, clean calls / donor 0.12, 0 s
+N 50 draw 0 bulk: 50 donors, 11275 genes, q 8, recall 0.27, clean calls / donor 1.36, 5 s
+N 50 draw 1 CD4 Naive: 50 donors, 5315 genes, q 16, recall 0.22, clean calls / donor 0.48, 2 s
+N 50 draw 1 NK: 50 donors, 4939 genes, q 16, recall 0.18, clean calls / donor 0.58, 2 s
+N 50 draw 1 CD14 Mono: 46 donors, 2264 genes, q 15, recall 0.27, clean calls / donor 0.57, 1 s
+N 50 draw 1 B naive: 49 donors, 1744 genes, q 16, recall 0.32, clean calls / donor 0.31, 1 s
+N 50 draw 1 MAIT: 29 donors, 371 genes, q 9, recall 0.14, clean calls / donor 0.34, 0 s
+N 50 draw 1 bulk: 50 donors, 11032 genes, q 8, recall 0.26, clean calls / donor 1.30, 4 s
+N 50 draw 2 CD4 Naive: 50 donors, 5872 genes, q 16, recall 0.36, clean calls / donor 1.14, 2 s
+N 50 draw 2 NK: 50 donors, 4831 genes, q 16, recall 0.17, clean calls / donor 2.26, 2 s
+N 50 draw 2 CD14 Mono: 44 donors, 2545 genes, q 14, recall 0.28, clean calls / donor 1.36, 1 s
+N 50 draw 2 B naive: 49 donors, 2311 genes, q 16, recall 0.28, clean calls / donor 0.41, 1 s
+N 50 draw 2 MAIT: 23 donors, 559 genes, q 7, recall 0.18, clean calls / donor 0.17, 0 s
+N 50 draw 2 bulk: 50 donors, 11151 genes, q 8, recall 0.31, clean calls / donor 1.58, 4 s
+N 100 draw 0 CD4 Naive: 100 donors, 6335 genes, q 20, recall 0.35, clean calls / donor 0.53, 5 s
+N 100 draw 0 NK: 100 donors, 4884 genes, q 30, recall 0.21, clean calls / donor 0.62, 4 s
+N 100 draw 0 CD14 Mono: 79 donors, 2261 genes, q 20, recall 0.31, clean calls / donor 0.24, 1 s
+N 100 draw 0 B naive: 100 donors, 1762 genes, q 20, recall 0.31, clean calls / donor 0.40, 1 s
+N 100 draw 0 MAIT: 54 donors, 454 genes, q 10, recall 0.25, clean calls / donor 0.07, 0 s
+N 100 draw 0 bulk: 100 donors, 11256 genes, q 16, recall 0.30, clean calls / donor 1.72, 9 s
+N 100 draw 1 CD4 Naive: 100 donors, 6409 genes, q 20, recall 0.39, clean calls / donor 0.84, 5 s
+N 100 draw 1 NK: 100 donors, 5341 genes, q 30, recall 0.21, clean calls / donor 0.41, 4 s
+N 100 draw 1 CD14 Mono: 87 donors, 2201 genes, q 20, recall 0.32, clean calls / donor 0.24, 1 s
+N 100 draw 1 B naive: 98 donors, 1777 genes, q 20, recall 0.33, clean calls / donor 0.55, 1 s
+N 100 draw 1 MAIT: 54 donors, 463 genes, q 10, recall 0.22, clean calls / donor 0.09, 0 s
+N 100 draw 1 bulk: 100 donors, 11269 genes, q 15, recall 0.32, clean calls / donor 2.21, 9 s
+N 100 draw 2 CD4 Naive: 100 donors, 6239 genes, q 20, recall 0.36, clean calls / donor 0.47, 5 s
+N 100 draw 2 NK: 100 donors, 5218 genes, q 30, recall 0.23, clean calls / donor 0.46, 5 s
+N 100 draw 2 CD14 Mono: 84 donors, 2512 genes, q 20, recall 0.34, clean calls / donor 0.42, 2 s
+N 100 draw 2 B naive: 100 donors, 2135 genes, q 20, recall 0.32, clean calls / donor 0.41, 2 s
+N 100 draw 2 MAIT: 55 donors, 536 genes, q 10, recall 0.23, clean calls / donor 0.16, 0 s
+N 100 draw 2 bulk: 100 donors, 11221 genes, q 17, recall 0.34, clean calls / donor 0.93, 10 s
+N 200 draw 0 CD4 Naive: 200 donors, 6198 genes, q 20, recall 0.41, clean calls / donor 0.40, 12 s
+N 200 draw 0 NK: 200 donors, 5183 genes, q 30, recall 0.32, clean calls / donor 0.29, 9 s
+N 200 draw 0 CD14 Mono: 165 donors, 2117 genes, q 20, recall 0.35, clean calls / donor 0.11, 3 s
+N 200 draw 0 B naive: 196 donors, 2057 genes, q 20, recall 0.31, clean calls / donor 0.17, 3 s
+N 200 draw 0 MAIT: 108 donors, 540 genes, q 10, recall 0.33, clean calls / donor 0.07, 1 s
+N 200 draw 0 bulk: 200 donors, 11187 genes, q 25, recall 0.34, clean calls / donor 1.07, 19 s
+N 200 draw 1 CD4 Naive: 200 donors, 6052 genes, q 20, recall 0.39, clean calls / donor 0.44, 10 s
+N 200 draw 1 NK: 200 donors, 5096 genes, q 30, recall 0.32, clean calls / donor 0.24, 8 s
+N 200 draw 1 CD14 Mono: 162 donors, 2107 genes, q 20, recall 0.36, clean calls / donor 0.13, 2 s
+N 200 draw 1 B naive: 195 donors, 1861 genes, q 20, recall 0.33, clean calls / donor 0.68, 3 s
+N 200 draw 1 MAIT: 114 donors, 572 genes, q 10, recall 0.27, clean calls / donor 0.07, 0 s
+N 200 draw 1 bulk: 200 donors, 11102 genes, q 25, recall 0.37, clean calls / donor 1.24, 17 s
+N 200 draw 2 CD4 Naive: 200 donors, 6083 genes, q 20, recall 0.32, clean calls / donor 0.41, 10 s
+N 200 draw 2 NK: 199 donors, 4989 genes, q 30, recall 0.26, clean calls / donor 0.28, 8 s
+N 200 draw 2 CD14 Mono: 165 donors, 2223 genes, q 20, recall 0.33, clean calls / donor 0.06, 3 s
+N 200 draw 2 B naive: 197 donors, 2125 genes, q 20, recall 0.33, clean calls / donor 0.75, 3 s
+N 200 draw 2 MAIT: 104 donors, 481 genes, q 10, recall 0.30, clean calls / donor 0.04, 0 s
+N 200 draw 2 bulk: 200 donors, 11153 genes, q 25, recall 0.41, clean calls / donor 1.67, 18 s
+N 400 draw 0 CD4 Naive: 400 donors, 5939 genes, q 20, recall 0.44, clean calls / donor 0.28, 20 s
+N 400 draw 0 NK: 399 donors, 4946 genes, q 30, recall 0.36, clean calls / donor 0.23, 16 s
+N 400 draw 0 CD14 Mono: 335 donors, 2280 genes, q 20, recall 0.41, clean calls / donor 0.10, 6 s
+N 400 draw 0 B naive: 395 donors, 1820 genes, q 20, recall 0.39, clean calls / donor 0.82, 6 s
+N 400 draw 0 MAIT: 228 donors, 508 genes, q 10, recall 0.29, clean calls / donor 0.10, 1 s
+N 400 draw 0 bulk: 400 donors, 11133 genes, q 42, recall 0.34, clean calls / donor 1.70, 36 s
+N 400 draw 1 CD4 Naive: 400 donors, 6160 genes, q 20, recall 0.36, clean calls / donor 0.23, 20 s
+N 400 draw 1 NK: 399 donors, 5175 genes, q 30, recall 0.33, clean calls / donor 0.27, 17 s
+N 400 draw 1 CD14 Mono: 316 donors, 2199 genes, q 20, recall 0.45, clean calls / donor 0.08, 5 s
+N 400 draw 1 B naive: 395 donors, 1940 genes, q 20, recall 0.44, clean calls / donor 0.53, 6 s
+N 400 draw 1 MAIT: 212 donors, 505 genes, q 10, recall 0.34, clean calls / donor 0.08, 1 s
+N 400 draw 1 bulk: 400 donors, 11134 genes, q 41, recall 0.39, clean calls / donor 1.52, 35 s
+N 400 draw 2 CD4 Naive: 400 donors, 6160 genes, q 20, recall 0.39, clean calls / donor 0.32, 20 s
+N 400 draw 2 NK: 400 donors, 4979 genes, q 30, recall 0.31, clean calls / donor 0.21, 16 s
+N 400 draw 2 CD14 Mono: 331 donors, 2003 genes, q 20, recall 0.39, clean calls / donor 0.12, 6 s
+N 400 draw 2 B naive: 395 donors, 1946 genes, q 20, recall 0.36, clean calls / donor 0.46, 7 s
+N 400 draw 2 MAIT: 228 donors, 473 genes, q 10, recall 0.29, clean calls / donor 0.04, 1 s
+N 400 draw 2 bulk: 400 donors, 11119 genes, q 40, recall 0.40, clean calls / donor 1.47, 38 s
+N 981 draw 0 CD4 Naive: 981 donors, 6118 genes, q 20, recall 0.41, clean calls / donor 0.28, 50 s
+N 981 draw 0 NK: 980 donors, 5072 genes, q 30, recall 0.25, clean calls / donor 0.21, 42 s
+N 981 draw 0 CD14 Mono: 810 donors, 2196 genes, q 20, recall 0.44, clean calls / donor 0.10, 15 s
+N 981 draw 0 B naive: 965 donors, 1891 genes, q 20, recall 0.39, clean calls / donor 0.41, 16 s
+N 981 draw 0 MAIT: 557 donors, 511 genes, q 10, recall 0.29, clean calls / donor 0.08, 2 s
+N 981 draw 0 bulk: 981 donors, 11142 genes, q 82, recall 0.41, clean calls / donor 1.43, 88 s
+
+                donors     genes  recall  recall_up  recall_down  calls_per_donor  excess
+test      size                                                                           
+B naive   25     24.33   1884.67    0.21       0.39         0.03             1.24   11.06
+          50     49.33   1960.00    0.30       0.50         0.07             0.41    5.71
+          100    99.33   1891.33    0.32       0.55         0.07             0.45    4.48
+          200   196.00   2014.33    0.32       0.56         0.11             0.53    4.18
+          400   395.00   1902.00    0.40       0.64         0.10             0.60    4.26
+          981   965.00   1891.00    0.39       0.71         0.09             0.41    3.32
+CD14 Mono 25     21.33   2803.33    0.28       0.51         0.05             2.43   14.06
+          50     43.67   2372.00    0.28       0.48         0.08             0.77    6.97
+          100    83.33   2324.67    0.32       0.53         0.09             0.30    4.33
+          200   164.00   2149.00    0.35       0.58         0.14             0.10    2.80
+          400   327.33   2160.67    0.42       0.66         0.16             0.10    2.15
+          981   810.00   2196.00    0.44       0.70         0.18             0.10    1.89
+CD4 Naive 25     25.00   5811.67    0.23       0.42         0.04             1.49    6.61
+          50     50.00   5839.00    0.26       0.48         0.07             0.73    4.76
+          100   100.00   6327.67    0.37       0.61         0.13             0.61    3.69
+          200   200.00   6111.00    0.37       0.62         0.09             0.42    2.63
+          400   400.00   6086.33    0.40       0.61         0.17             0.27    2.03
+          981   981.00   6118.00    0.41       0.70         0.09             0.28    1.83
+MAIT      25     13.67    608.67    0.16       0.30         0.01             0.37   13.27
+          50     25.67    462.00    0.17       0.27         0.05             0.21    7.34
+          100    54.33    484.33    0.23       0.43         0.03             0.11    5.18
+          200   108.67    531.00    0.30       0.51         0.08             0.06    2.90
+          400   222.67    495.33    0.31       0.49         0.12             0.08    3.84
+          981   557.00    511.00    0.29       0.53         0.06             0.08    3.44
+NK        25     25.00   4871.67    0.20       0.37         0.02             1.09    6.26
+          50     50.00   5013.00    0.18       0.31         0.05             1.11    5.55
+          100   100.00   5147.67    0.22       0.37         0.07             0.50    3.56
+          200   199.67   5089.33    0.30       0.53         0.09             0.27    2.77
+          400   399.33   5033.33    0.33       0.58         0.09             0.24    2.19
+          981   980.00   5072.00    0.25       0.46         0.10             0.21    1.82
+bulk      25     25.00  11047.67    0.22       0.37         0.06             3.92    9.60
+          50     50.00  11152.67    0.28       0.45         0.10             1.41    5.70
+          100   100.00  11248.67    0.32       0.52         0.13             1.62    5.05
+          200   200.00  11147.33    0.37       0.53         0.21             1.33    4.12
+          400   400.00  11128.67    0.37       0.59         0.18             1.56    4.13
+          981   981.00  11142.00    0.41       0.59         0.24             1.43    3.82
