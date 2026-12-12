@@ -1,0 +1,39 @@
+experiment,claim,estimate,lo,hi,method,n
+1,"recall, cell-type test",0.37529411764705883,0.36376764848761434,0.3869276191991532,Clopper-Pearson,6800.0
+1,"recall, bulk",0.039264705882352945,0.03477339273270029,0.044156357266771876,Clopper-Pearson,6800.0
+1,"recall, cell-type test minus bulk",0.3360294117647059,0.3242307565249978,0.34817117510180334,paired bootstrap over donors,6800.0
+1,called in bulk but not in the cell-type test,0.0004411764705882353,9.099043697547792e-05,0.0012887582163889186,Clopper-Pearson,6800.0
+1,"down-regulations called in bulk, all cell types",0.0008971291866028708,0.00018504783142918476,0.0026195321829427898,Clopper-Pearson,3344.0
+1,"down-regulations called in bulk, CD14 Mono",0.01092896174863388,0.0013262991988929847,0.03891959658344577,Clopper-Pearson,183.0
+1,"down-regulations called in bulk, CD4 CTL",0.004975124378109453,0.0001259513111704597,0.027406429803410393,Clopper-Pearson,201.0
+1,"up-regulations called in bulk, cell type <= 1 % of UMIs",0.0012987012987012987,3.287972955931063e-05,0.007214456525126323,Clopper-Pearson,770.0
+1,"up-regulations called in bulk, cell type <= 3 % of UMIs",0.0079247152055473,0.004536246945188225,0.01283741836510956,Clopper-Pearson,2019.0
+1,"up-regulations called in bulk, cell type > 20 % of UMIs",0.33,0.2770386867688894,0.3863588453159599,Clopper-Pearson,300.0
+11,recall gain from lead-eQTL genotypes,0.011323529411764732,0.00801493491376402,0.014728012851641046,paired bootstrap over donors,6800.0
+2,global up-regulation: bulk minus pooled cell-type tests,0.041158536585365835,0.024351272510584044,0.05919465537383175,paired bootstrap over donors,656.0
+2,global down-regulation: bulk minus pooled cell-type tests,0.20772058823529416,0.17173290524123566,0.24412402076481798,paired bootstrap over donors,544.0
+5,"Spearman, male-cell share vs calls (women)",-0.021936726855195467,-0.10423784304089061,0.06066278607208866,Fisher z,565.0
+13,calls with carried > control,0.47680412371134023,0.4261603257867105,0.5278043784475154,Clopper-Pearson,388.0
+13,"sign agreement, strong carried variants",0.35294117647058826,0.22430620333569712,0.49931802088325306,Clopper-Pearson,51.0
+15,"called injection in its donor's top 10, flagged donors",0.875,0.8049562181387006,0.9268339218286344,Clopper-Pearson,128.0
+15,"recall, flagged donors",0.3526170798898072,0.3034686833396035,0.40419198341312407,Clopper-Pearson,363.0
+15,"called injection in its donor's top 10, other donors",0.9818706221672847,0.9757378796174528,0.9867970465673702,Clopper-Pearson,2427.0
+15,"recall, other donors",0.3770389933198695,0.3651798506721148,0.38900964583972114,Clopper-Pearson,6437.0
+17,recall at 100 donors / at 981,0.8101729032393795,0.7346122870518158,0.8922140755993124,bootstrap over draws + binomial over injections,
+17,recall at 200 donors / at 981,0.9175734991685088,0.8271983234024667,1.0182513078572777,bootstrap over draws + binomial over injections,
+17,recall at 400 donors / at 981,1.010136878494586,0.9141757499731157,1.1152576274942214,bootstrap over draws + binomial over injections,
+18,"MAIT: recall, OUTRIDER minus NB-SVD + eQTL",0.0225,0.0,0.04646047470008347,paired bootstrap over donors,557.0
+18,"MAIT: recall, down, OUTRIDER minus NB-SVD + eQTL",0.05263157894736842,0.02192211948790896,0.08823529411764706,paired bootstrap over donors,557.0
+18,"MAIT: false calls per donor, OUTRIDER minus NB-SVD + eQTL",0.005385996409335727,-0.019748653500897665,0.03590664272890485,paired bootstrap over donors,557.0
+18,"MAIT: clean calls per donor, OUTRIDER minus NB-SVD + eQTL",-0.005385996409335727,-0.03052064631956912,0.019748653500897665,paired bootstrap over donors,557.0
+18,"MAIT: AUPRC, OUTRIDER minus NB-SVD + eQTL",0.03900208653388565,0.022306808479019696,0.06177962102703449,paired bootstrap over donors (400),557.0
+18,"CD14 Mono: recall, OUTRIDER minus NB-SVD + eQTL",0.0025,-0.01932601660334881,0.026378896882494004,paired bootstrap over donors,810.0
+18,"CD14 Mono: recall, down, OUTRIDER minus NB-SVD + eQTL",0.01092896174863388,-0.021860925959286615,0.04569257249547811,paired bootstrap over donors,810.0
+18,"CD14 Mono: false calls per donor, OUTRIDER minus NB-SVD + eQTL",-0.030864197530864196,-0.05432098765432099,-0.008641975308641974,paired bootstrap over donors,810.0
+18,"CD14 Mono: clean calls per donor, OUTRIDER minus NB-SVD + eQTL",-0.03333333333333333,-0.05555555555555555,-0.011111111111111112,paired bootstrap over donors,810.0
+18,"CD14 Mono: AUPRC, OUTRIDER minus NB-SVD + eQTL",0.04612721551777765,0.0271588415446829,0.06387874275050004,paired bootstrap over donors (400),810.0
+18,"CD4 Naive: recall, OUTRIDER minus NB-SVD + eQTL",0.015,0.0,0.031027798731250066,paired bootstrap over donors,981.0
+18,"CD4 Naive: recall, down, OUTRIDER minus NB-SVD + eQTL",0.025906735751295335,0.0,0.053763440860215055,paired bootstrap over donors,981.0
+18,"CD4 Naive: false calls per donor, OUTRIDER minus NB-SVD + eQTL",-0.06218144750254842,-0.10705912334352702,-0.0254841997961264,paired bootstrap over donors,981.0
+18,"CD4 Naive: clean calls per donor, OUTRIDER minus NB-SVD + eQTL",-0.0652395514780836,-0.10909785932721713,-0.02854230377166157,paired bootstrap over donors,981.0
+18,"CD4 Naive: AUPRC, OUTRIDER minus NB-SVD + eQTL",0.007374121112524112,-0.00793853698094319,0.023076994263218104,paired bootstrap over donors (400),981.0
